@@ -4,7 +4,7 @@ Türkiye ve Avrupa'nın **herkese açık, ücretsiz yayın yapan** televizyon ka
 
 ## İndir
 
-👉 **[En son sürümü indir](https://github.com/gokhankemecc-sys/tivibul/releases/latest)**: `SerbestTV-Kurulum-x.y.z.exe` dosyasını indirip çalıştırın.
+👉 **[En son sürümü indir](https://github.com/gokhankemecc-sys/tivibul/releases/latest)**: `TiviBul-Kurulum-x.y.z.exe` dosyasını indirip çalıştırın.
 
 - Windows 10 ve 11 (32 ve 64 bit) desteklenir.
 - Kurulum dosyası dijital olarak imzalı olmadığı için Windows SmartScreen uyarı verebilir: **Ek bilgi → Yine de çalıştır**.
