@@ -1,0 +1,52 @@
+#EXTM3U
+# TiviBul - Türkiye ek kanal listesi
+# Yalnızca yayıncıların kendi sitelerinde veya resmi YouTube kanallarında herkese açık sundukları yayınlar.
+# Güncelleme: 2026-11-27
+
+# Kaynak: teve2.com.tr/canli-yayin
+#EXTINF:-1 tvg-id="Teve2.tr" tvg-name="teve2" tvg-logo="https://image.tv2.com.tr/i/tv2/100/1200x630/5890a385f5ac760b48129abd.jpg" group-title="Entertainment",teve2
+https://demiroren.daioncdn.net/teve2/teve2.m3u8?ce=3&app=6aab838a-437e-4a1b-bbd0-e30f79cdbbbd
+
+# Kaynak: showturk.com.tr/canli-yayin
+#EXTINF:-1 tvg-id="ShowTurk.tr" tvg-name="Show Türk" tvg-logo="https://yt3.googleusercontent.com/ytc/AIdro_n-RfGXYk4z7dKMOci_pVxZZIzUM2edD-Me9Rhqd32reg=s176-c-k-c0x00ffffff-no-rj" group-title="Entertainment",Show Türk
+https://ciner.daioncdn.net/showturk/showturk.m3u8?app=web
+
+# Kaynak: tvnet.com.tr/canli-yayin
+#EXTINF:-1 tvg-id="TVNET.tr" tvg-name="TVNET" tvg-logo="https://yt3.googleusercontent.com/WJm8IMexX9Atd0eOkmHFXagUieCC43mZO1B-TQAhBYm8iR4H5do0Go_kYWz_g-bSYxx6yXZPycI=s176-c-k-c0x00ffffff-no-rj" group-title="News",TVNET
+https://tvnet-live.lg.mncdn.com/tvnet-live/tvnet/playlist.m3u8
+
+# Kaynak: YouTube (tv100.com/canli-yayin)
+#EXTINF:-1 tvg-id="TV100.tr" tvg-name="tv100" tvg-logo="https://yt3.googleusercontent.com/WXUY70sBchgInLUF54mdesskQBEiBZVi6Pxg96vgd7hg5NjvWx9K9E7ezbwmP4IhH5M6gj9h_JU=s176-c-k-c0x00ffffff-no-rj" group-title="News",tv100
+https://www.youtube.com/channel/UCndsdUW_oPLqpQJY9J8oIRg/live
+
+# Kaynak: YouTube
+#EXTINF:-1 tvg-id="UlkeTV.tr" tvg-name="Ülke TV" tvg-logo="https://yt3.googleusercontent.com/PU7e5TS6A8xnGNoOEdyCLz1GQAPJopPZN9_fZmftBx8x4Tn-oEcgdL9FI3GH_uAGKAqJSb8m=s176-c-k-c0x00ffffff-no-rj" group-title="News",Ülke TV
+https://www.youtube.com/channel/UCi65FGbYYj-OzJm2luB_fNQ/live
+
+# Kaynak: YouTube (akittv.com.tr/canli-yayin)
+#EXTINF:-1 tvg-id="AkitTV.tr" tvg-name="Akit TV" tvg-logo="https://yt3.googleusercontent.com/u7W_zTezWfYi6zwkO9et9XLITXUXsb636AhT36NuqVDoutG08Rdy9uoNmchMcuC7wNbjP89oBQ=s176-c-k-c0x00ffffff-no-rj" group-title="News",Akit TV
+https://www.youtube.com/channel/UCbaLyHJp6S9Lsj6oT9aJsQw/live
+
+# Kaynak: YouTube
+#EXTINF:-1 tvg-id="LiderHaber.tr" tvg-name="Lider Haber" tvg-logo="https://yt3.googleusercontent.com/DoLur4YdFRdLssX1BzYCnTGcEM0Ar56R5cv1eJcBNoocyUI-_aJD0B4NMi_3HYDUTFcmqECR=s176-c-k-c0x00ffffff-no-rj" group-title="News",Lider Haber
+https://www.youtube.com/channel/UCgH3Vo5DVMsrbDSUoSecm0Q/live
+
+# Kaynak: YouTube (apara.com.tr/canli-yayin)
+#EXTINF:-1 tvg-id="APara.tr" tvg-name="A Para" tvg-logo="https://yt3.googleusercontent.com/kVN8qF1qB-cXhjjKrwdWJ3IGOdZAy_nXBCtBEHu7xs2Wsqu_0nWyKX1hIBPxuGC9HkCPsAR6=s176-c-k-c0x00ffffff-no-rj" group-title="Business",A Para
+https://www.youtube.com/channel/UCzrGg6iyRDuUSnO0cQ5oLcA/live
+
+# Kaynak: YouTube yedek
+#EXTINF:-1 tvg-id="TVNET.tr" tvg-name="TVNET" tvg-logo="https://yt3.googleusercontent.com/WJm8IMexX9Atd0eOkmHFXagUieCC43mZO1B-TQAhBYm8iR4H5do0Go_kYWz_g-bSYxx6yXZPycI=s176-c-k-c0x00ffffff-no-rj" group-title="News",TVNET (YouTube)
+https://www.youtube.com/channel/UC8rh34IlJTN0lDZlTwzWzjg/live
+
+# Kaynak: DMAX Türkiye YouTube 7/24 yayını (TV yayını değil)
+#EXTINF:-1 tvg-id="" tvg-name="DMAX 7/24" tvg-logo="https://yt3.googleusercontent.com/7caGBnut6H9aFvL71oqhRbMEy1sE0VIO3oOvuhONRRdQKNzjNqjLW3ySJr-8NR1dnjKcNI62_g=s176-c-k-c0x00ffffff-no-rj" group-title="Documentary",DMAX 7/24
+https://www.youtube.com/channel/UCuEgo07zsZr_FTcNTETRS5Q/live
+
+# Kaynak: TLC Türkiye YouTube 7/24 yayını (TV yayını değil)
+#EXTINF:-1 tvg-id="" tvg-name="TLC 7/24" tvg-logo="https://yt3.googleusercontent.com/q7kJg54BepILiDH74dz5cQ9HoExt0Q7cW9s2gqbmzayrrK1IYEC3bkDxPHxJthmnFmj1--JY6g=s176-c-k-c0x00ffffff-no-rj" group-title="Lifestyle",TLC 7/24
+https://www.youtube.com/channel/UCFRlf6tcfcWl1R1yQvR1IrA/live
+
+# Kaynak: Show TV YouTube 7/24 yayını (TV yayını değil)
+#EXTINF:-1 tvg-id="" tvg-name="Show MAX" tvg-logo="https://yt3.googleusercontent.com/cLKgkpYAa2ebb0i0r0tRIrEwsytAyj9NEq6al0OQuhVh4QoVuClFzF1ODvSigcOpiXCyuo15Ew=s176-c-k-c0x00ffffff-no-rj" group-title="Entertainment",Show MAX
+https://www.youtube.com/channel/UC9JMe_We017gYrRc7kZHgmg/live
