@@ -1,14 +1,22 @@
 # TiviBul
 
-Türkiye ve Avrupa'nın **herkese açık, ücretsiz yayın yapan** televizyon kanallarını izlemek için Windows IPTV oynatıcısı.
+Türkiye ve Avrupa'nın **herkese açık, ücretsiz yayın yapan** televizyon kanallarını izlemek için Windows ve Android IPTV oynatıcısı.
 
 ## İndir
 
+### Windows
 👉 **[En son sürümü indir](https://github.com/gokhankemecc-sys/tivibul/releases/latest)**: `TiviBul-Kurulum-x.y.z.exe` dosyasını indirip çalıştırın.
 
 - Windows 10 ve 11 (32 ve 64 bit) desteklenir.
 - Kurulum dosyası dijital olarak imzalı olmadığı için Windows SmartScreen uyarı verebilir: **Ek bilgi → Yine de çalıştır**.
 - Uygulama kurulduktan sonra yeni sürümleri **kendisi indirip kurar**.
+
+### Android
+👉 **[TiviBul Android'i indir](https://github.com/gokhankemecc-sys/tivibul/releases/download/android-v1.0.0/TiviBul-Android-1.0.0.apk)** (APK, 6 MB)
+
+- Android 7.0 ve üzeri desteklenir.
+- APK'yı telefonda açın; "Bilinmeyen uygulamaları yükle" izni istenirse verin, Play Protect uyarısında **Yine de yükle** deyin.
+- Yeni Android sürümü çıkınca uygulama içinde bildirim görünür.
 
 ## Özellikler
 
