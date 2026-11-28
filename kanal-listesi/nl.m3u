@@ -1,0 +1,81 @@
+#EXTM3U
+# TiviBul - Hollanda ek kanal listesi
+# Yalnızca yayıncıların kendi sitelerinde veya resmi YouTube kanallarında herkese açık sundukları yayınlar.
+# Güncelleme: 2026-11-28
+
+# Kaynak: site https://rtvideaal.nl/ideaaltv/
+#EXTINF:-1 tvg-id="IdeaalTV.nl" tvg-name="Ideaal TV" tvg-logo="https://i.imgur.com/JLYQFoX.png" group-title="General",Ideaal TV
+https://ms2.mx-cd.net/tv/236-2051366/Ideaal_TV.smil/playlist.m3u8
+
+# Kaynak: site https://www.ktotv.com/
+#EXTINF:-1 tvg-id="KTO.fr" tvg-name="KTO" tvg-logo="https://i.imgur.com/EY6TsdV.png" group-title="Religious",KTO
+https://livekto.akamaized.net/hls/live/20000018/ktotv/master.m3u8
+
+# Kaynak: site https://loemedia.nl/contact
+#EXTINF:-1 tvg-id="LOETV.nl" tvg-name="LOE TV" tvg-logo="https://i.imgur.com/8i6OwaS.png" group-title="General",LOE TV
+https://highvolume02.streampartner.nl/loemedia/loemedia/chunklist_w1918899855.m3u8
+
+# Kaynak: site http://www.linqmedia.nl/
+#EXTINF:-1 tvg-id="LINQTV.nl" tvg-name="LINQ TV" tvg-logo="https://i.imgur.com/0DgP3vu.png" group-title="General",LINQ TV
+https://ms2.mx-cd.net/dtv-11/246-2090022/Linq_Media_TV.smil/playlist.m3u8
+
+# Kaynak: site https://rtvparkstad.nl/
+#EXTINF:-1 tvg-id="RTVParkstad.nl" tvg-name="RTV Parkstad" tvg-logo="https://i.imgur.com/zsTuF9y.png" group-title="General",RTV Parkstad
+https://live.streamteam.eu/live/bijdlh.m3u8
+
+# Kaynak: site https://www.zfmzoetermeer.nl/
+#EXTINF:-1 tvg-id="ZFMZoetermeerTV.nl" tvg-name="ZFM Zoetermeer TV" tvg-logo="https://i.imgur.com/vrjACvy.png" group-title="Music",ZFM Zoetermeer TV
+https://stream.streekomroepzoetermeerlansingerland.nl/ZFMzoetermeer/index.m3u8
+
+# ---- Yayını bulunamayan kanallar (listeden kaldırılır) ----
+#TIVIBUL-GIZLE:br6tv.nl  BR6 TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:canalplusactioneurope.nl  Canal+ Action Europe (yayın bulunamadı)
+#TIVIBUL-GIZLE:deephousedistrict.nl  Deep House District (yayın bulunamadı)
+#TIVIBUL-GIZLE:bbcnl.nl  BBC NL (yayın bulunamadı)
+#TIVIBUL-GIZLE:espn.nl  ESPN (Netherlands) (yayın bulunamadı)
+#TIVIBUL-GIZLE:discoverychannel.nl  Discovery Channel (Netherlands) (yayın bulunamadı)
+#TIVIBUL-GIZLE:denhaagtv.nl  Den Haag TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:espn2.nl  ESPN 2 (Netherlands) (yayın bulunamadı)
+#TIVIBUL-GIZLE:espn3.nl  ESPN 3 (Netherlands) (yayın bulunamadı)
+#TIVIBUL-GIZLE:feelgoodtv.nl  Feel Good TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:espn4.nl  ESPN 4 (Netherlands) (yayın bulunamadı)
+#TIVIBUL-GIZLE:fomixtv.nl  FomixTV (yayın bulunamadı)
+#TIVIBUL-GIZLE:htrtv.nl  HTR TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:history.nl  History (Netherlands) (yayın bulunamadı)
+#TIVIBUL-GIZLE:meertv.nl  Meer TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:lokaleomroepzeewolde.nl  Lokale Omroep Zeewolde (yayın bulunamadı)
+#TIVIBUL-GIZLE:nationalgeographic.nl  National Geographic (Netherlands) (canlı yayın değil (kayıtlı video ya da açılmıyor))
+#TIVIBUL-GIZLE:mtv.nl  MTV (Netherlands) (yayın bulunamadı)
+#TIVIBUL-GIZLE:ml5tv.nl  ML5 TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:nickelodeon.nl  Nickelodeon (Netherlands) (yayın bulunamadı)
+#TIVIBUL-GIZLE:npo1.nl  NPO 1 (yayın bulunamadı)
+#TIVIBUL-GIZLE:npo2.nl  NPO 2 HD (yayın bulunamadı)
+#TIVIBUL-GIZLE:npo3.nl  NPO 3 HD (yayın bulunamadı)
+#TIVIBUL-GIZLE:omroephulst.nl  Omroep Hulst (yayın bulunamadı)
+#TIVIBUL-GIZLE:omroepmeierijstad.nl  Omroep Meierijstad (yayın bulunamadı)
+#TIVIBUL-GIZLE:omropfryslantv.nl  Omrop Fryslân (yayın bulunamadı)
+#TIVIBUL-GIZLE:omroeponswestbrabant.nl  Omroep Ons West Brabant (yayın bulunamadı)
+#TIVIBUL-GIZLE:omroepcentraaltv.nl  Omroep Centraal TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:radiostaddenhaag.nl  Radio Stad den Haag (yayın bulunamadı)
+#TIVIBUL-GIZLE:rararadio.nl  Rararadio (yayın bulunamadı)
+#TIVIBUL-GIZLE:regiotvnieuws.nl  Regio TV Nieuws (yayın bulunamadı)
+#TIVIBUL-GIZLE:regiotvdebilt.nl  Regio TV De Bilt (yayın bulunamadı)
+#TIVIBUL-GIZLE:rtvarnhemtv.nl  RTV Arnhem TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:rtvgo.nl  RTV GO! (yayın bulunamadı)
+#TIVIBUL-GIZLE:rtvnoordoostfriesland.nl  RTV Noordoost Friesland (yayın bulunamadı)
+#TIVIBUL-GIZLE:rtvnofachtkarspelentytsjerksteradiel.nl  RTV NOF Achtkarspelen & Tytsjerksteradiel (yayın bulunamadı)
+#TIVIBUL-GIZLE:rtvslos.nl  RTV SLOS (yayın bulunamadı)
+#TIVIBUL-GIZLE:rtvwesterwolde.nl  RTV Westerwolde (yayın bulunamadı)
+#TIVIBUL-GIZLE:rtvrijnmondextra.nl  RTV Rijnmond Extra (yayın bulunamadı)
+#TIVIBUL-GIZLE:salto4.nl  Salto 4 (yayın bulunamadı)
+#TIVIBUL-GIZLE:saltoade.nl  Salto ADE (yayın bulunamadı)
+#TIVIBUL-GIZLE:saltobrasamusic.nl  Salto Brasa Music (yayın bulunamadı)
+#TIVIBUL-GIZLE:slotstadtv.nl  Slotstad TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:siristv.nl  Siris TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:starchannel.nl  STAR Channel (Netherlands) (yayın bulunamadı)
+#TIVIBUL-GIZLE:sol2.nl  SOL2 (yayın bulunamadı)
+#TIVIBUL-GIZLE:thechatshowchannel.uk  The Chat Show Channel (yayın bulunamadı)
+#TIVIBUL-GIZLE:tipik.be  Tipik (yayın bulunamadı)
+#TIVIBUL-GIZLE:veronicadisneyjr.nl  Veronica / Disney Jr. (yayın bulunamadı)
+#TIVIBUL-GIZLE:tweedekamertilanuskamer.nl  Tweede Kamer: Tilanuskamer (yayın bulunamadı)
+#TIVIBUL-GIZLE:xon.nl  XON (yayın bulunamadı)
