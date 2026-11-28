@@ -1,0 +1,97 @@
+#EXTM3U
+# TiviBul - Almanya ek kanal listesi
+# Yalnızca yayıncıların kendi sitelerinde veya resmi YouTube kanallarında herkese açık sundukları yayınlar.
+# Güncelleme: 2026-11-28
+
+# Kaynak: site https://baden-tv.com/
+#EXTINF:-1 tvg-id="BadenTV.de" tvg-name="Baden TV" tvg-logo="https://i.imgur.com/L6vE9Bz.png" group-title="General",Baden TV
+https://stream04.welocal.stream/stream/fhd-badentv_231351/ngrp:stream_all/playlist.m3u8
+
+# Kaynak: site https://www.sprembergtv.de/
+#EXTINF:-1 tvg-id="Kanal12SprembergTV.de" tvg-name="Kanal12 Spremberg TV" tvg-logo="https://i.ibb.co/1LzJz7Y/Channels4-profile-7.jpg" group-title="General",Kanal12 Spremberg TV
+https://sdn-global-live-streaming-packager-cache.3qsdn.com/132729/132729_264_live.m3u8
+
+# Kaynak: site https://www.ardmediathek.de/one/
+#EXTINF:-1 tvg-id="One.de" tvg-name="ONE" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/One_2022.svg/500px-One_2022.svg.png" group-title="Germany",ONE
+https://daserste-live.ard-mcdn.de/daserste/live/hls/de/master.m3u8
+
+# Kaynak: site https://www.rfo.de/
+#EXTINF:-1 tvg-id="RFO.de" tvg-name="RFO" tvg-logo="https://i.imgur.com/902BHGL.png" group-title="General",RFO
+https://stream01.welocal.stream/stream/fhd-rfo_66876/ngrp:stream_all/playlist.m3u8
+
+# Kaynak: site https://www.srf-online.de/
+#EXTINF:-1 tvg-id="SRF.de" tvg-name="SRF" tvg-logo="https://i.imgur.com/92XNBmr.png" group-title="General",SRF
+https://sdn-global-live-streaming-packager-cache.3qsdn.com/130695/130695_264_live.m3u8
+
+# ---- Yayını bulunamayan kanallar (listeden kaldırılır) ----
+#TIVIBUL-GIZLE:123tv.de  1-2-3.tv (kapanmış (2026-04-28))
+#TIVIBUL-GIZLE:animalkingdom.de  ANIMAL KINGDOM (YouTube eşleşmesi başka bir kanal)
+#TIVIBUL-GIZLE:anixehdserie.de  Anixe HD Serie (yayın bulunamadı)
+#TIVIBUL-GIZLE:anixeplus.de  Anixe + (yayın bulunamadı)
+#TIVIBUL-GIZLE:aristotv.de  Aristo TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:artedeutsch.de  ARTE (yayın bulunamadı)
+#TIVIBUL-GIZLE:cartoonnetworkcee.uk  Cartoon Network CEE Germany (yayın bulunamadı)
+#TIVIBUL-GIZLE:dazn1.uk  DAZN 1 Germany (yayın bulunamadı)
+#TIVIBUL-GIZLE:dazn2.uk  DAZN 2 Germany (yayın bulunamadı)
+#TIVIBUL-GIZLE:blkregionaltv.de  BLK Regional TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:euronewsgerman.fr  Euronews Deutsch (yayın bulunamadı)
+#TIVIBUL-GIZLE:hamburg1.de  Hamburg 1 (yayın bulunamadı)
+#TIVIBUL-GIZLE:hopechannelgerman.de  Hope Channel German (yayın bulunamadı)
+#TIVIBUL-GIZLE:frasierberuhmtegaste.de  Frasier: Beruhmte Gaste (yayın bulunamadı)
+#TIVIBUL-GIZLE:istuff.de  iSTUFF (yayın bulunamadı)
+#TIVIBUL-GIZLE:lovetheplanet.es  Love The Planet DE (yayın bulunamadı)
+#TIVIBUL-GIZLE:labor14.de  labor14 (yayın bulunamadı)
+#TIVIBUL-GIZLE:mdrfernsehensachsen.de  MDR Sachsen (yayın bulunamadı)
+#TIVIBUL-GIZLE:magentamusik360.de  MagentaMusik 360 (yayın bulunamadı)
+#TIVIBUL-GIZLE:mdrfernsehensachsenanhalt.de  MDR Sachsen-Anhalt (yayın bulunamadı)
+#TIVIBUL-GIZLE:mdrfernsehenthuringen.de  MDR Thüringen (yayın bulunamadı)
+#TIVIBUL-GIZLE:nickjr.de  Nick Jr. (Germany) (yayın bulunamadı)
+#TIVIBUL-GIZLE:oftvoffenbach.de  OF-TV Offenbach (yayın bulunamadı)
+#TIVIBUL-GIZLE:nicktoons.de  Nicktoons (Germany) (yayın bulunamadı)
+#TIVIBUL-GIZLE:okkaiserslautern.de  OK Kaiserslautern (yayın bulunamadı)
+#TIVIBUL-GIZLE:okkassel.de  OK Kassel (yayın bulunamadı)
+#TIVIBUL-GIZLE:oktvludwigshafen.de  OK-TV Ludwigshafen (kapanmış (2025-10-01))
+#TIVIBUL-GIZLE:okrheinmain.de  OK Rhein-Main (yayın bulunamadı)
+#TIVIBUL-GIZLE:okweinstrasseneustadt.de  OK Weinstrasse Neustadt (yayın bulunamadı)
+#TIVIBUL-GIZLE:oktrier.de  OK Trier (yayın bulunamadı)
+#TIVIBUL-GIZLE:ok4.de  OK4 (yayın bulunamadı)
+#TIVIBUL-GIZLE:ostwest24.de  Ost West 24 (yayın bulunamadı)
+#TIVIBUL-GIZLE:ok54.de  OK54 (yayın bulunamadı)
+#TIVIBUL-GIZLE:parlamentsfernsehen2.de  Parlamentsfernsehen 2 (yayın bulunamadı)
+#TIVIBUL-GIZLE:parlamentsfernsehen4.de  Parlamentsfernsehen 4 (yayın bulunamadı)
+#TIVIBUL-GIZLE:parlamentsfernsehen3.de  Parlamentsfernsehen 3 (yayın bulunamadı)
+#TIVIBUL-GIZLE:phoenix.de  phoenix (yayın bulunamadı)
+#TIVIBUL-GIZLE:plutotvcomedytherapie.de  Pluto TV Comedy Therapie (yayın bulunamadı)
+#TIVIBUL-GIZLE:plutotvfranbestemamamomente.de  Pluto TV Fran: Beste Mama-Momente (yayın bulunamadı)
+#TIVIBUL-GIZLE:plutotvfernegalaxien.de  Pluto TV Ferne Galaxien (yayın bulunamadı)
+#TIVIBUL-GIZLE:plutotvhistorischeserien.de  Pluto TV Historische Serien (yayın bulunamadı)
+#TIVIBUL-GIZLE:plutotvlaughsinspanish.de  Pluto TV Laughs in Spanish (yayın bulunamadı)
+#TIVIBUL-GIZLE:plutotvnordiccrime.de  Pluto TV Nordic Crime (yayın bulunamadı)
+#TIVIBUL-GIZLE:plutotvweihnachtenimsommer.de  Pluto TV Weihnachten im Sommer (yayın bulunamadı)
+#TIVIBUL-GIZLE:plutotvreportagen.de  Pluto TV Reportagen (yayın bulunamadı)
+#TIVIBUL-GIZLE:radio21tv.de  Radio 21 TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:radiowesertvbremen.de  Radio Weser TV Bremen (yayın bulunamadı)
+#TIVIBUL-GIZLE:plutotvworstofbundy.de  Pluto TV Worst of Bundy (yayın bulunamadı)
+#TIVIBUL-GIZLE:rakutentvactionmovies.es  Rakuten TV Action Movies Germany (yayın bulunamadı)
+#TIVIBUL-GIZLE:radiobremenfernsehen.de  Radio Bremen Fernsehen (yayın bulunamadı)
+#TIVIBUL-GIZLE:rakutentvcomedymovies.es  Rakuten TV Comedy Movies Germany (yayın bulunamadı)
+#TIVIBUL-GIZLE:rakutentvdramamovies.es  Rakuten TV Drama Movies Germany (yayın bulunamadı)
+#TIVIBUL-GIZLE:rakutentvfamilymovies.es  Rakuten TV Family Movies Germany (yayın bulunamadı)
+#TIVIBUL-GIZLE:rakutentvtopmovies.es  Rakuten TV Top Movies Germany (yayın bulunamadı)
+#TIVIBUL-GIZLE:rbbberlin.de  RBB Berlin (yayın bulunamadı)
+#TIVIBUL-GIZLE:rbbbrandenburg.de  RBB Brandenburg (yayın bulunamadı)
+#TIVIBUL-GIZLE:rocklandtv.de  Rockland TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:salvetv.de  Salve TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:skysportf1.de  Sky Sport F1 (Germany) (yayın bulunamadı)
+#TIVIBUL-GIZLE:skysportgolf.de  Sky Sport Golf (yayın bulunamadı)
+#TIVIBUL-GIZLE:skysportmix.de  Sky Sport Mix (yayın bulunamadı)
+#TIVIBUL-GIZLE:schlagerdeluxe.de  SCHLAGER DELUXE (yayın bulunamadı)
+#TIVIBUL-GIZLE:skysporttopevent.de  Sky Sport Top Event (yayın bulunamadı)
+#TIVIBUL-GIZLE:skysporttennis.de  Sky Sport Tennis (yayın bulunamadı)
+#TIVIBUL-GIZLE:skysportnews.de  Sky Sport News (yayın bulunamadı)
+#TIVIBUL-GIZLE:sonusfm.de  Sonus FM (yayın bulunamadı)
+#TIVIBUL-GIZLE:tidetv.de  Tide TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:swrfernsehenbadenwurttemberg.de  SWR Fernsehen Baden-Wurttemberg (yayın bulunamadı)
+#TIVIBUL-GIZLE:swrfernsehenrheinlandpfalz.de  SWR Fernsehen Rheinland-Pfalz (yayın bulunamadı)
+#TIVIBUL-GIZLE:unserding.de  Unserding (yayın bulunamadı)
+#TIVIBUL-GIZLE:tntinternational.ru  TNT International (yayın bulunamadı)
