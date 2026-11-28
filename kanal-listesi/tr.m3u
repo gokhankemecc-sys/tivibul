@@ -50,3 +50,69 @@ https://www.youtube.com/channel/UCFRlf6tcfcWl1R1yQvR1IrA/live
 # Kaynak: Show TV YouTube 7/24 yayını (TV yayını değil)
 #EXTINF:-1 tvg-id="" tvg-name="Show MAX" tvg-logo="https://yt3.googleusercontent.com/cLKgkpYAa2ebb0i0r0tRIrEwsytAyj9NEq6al0OQuhVh4QoVuClFzF1ODvSigcOpiXCyuo15Ew=s176-c-k-c0x00ffffff-no-rj" group-title="Entertainment",Show MAX
 https://www.youtube.com/channel/UC9JMe_We017gYrRc7kZHgmg/live
+
+# Kaynak: YouTube (beinsports.com.tr/canli-yayin)
+#EXTINF:-1 tvg-id="beINSportsHaber.tr" tvg-name="beIN SPORTS HABER" tvg-logo="https://yt3.googleusercontent.com/_vs7K9u3pS-C7flO0cVIkxqgLsIkjElGL6izCYFzI0COAYKda5g2J9DRB9-EHsfTXwA_ayi72g=s176-c-k-c0x00ffffff-no-rj" group-title="Sports",beIN SPORTS HABER
+https://www.youtube.com/channel/UCPe9vNjHF1kEExT5kHwc7aw/live
+
+# Kaynak: YouTube
+#EXTINF:-1 tvg-id="UlusalKanal.tr" tvg-name="Ulusal Kanal" tvg-logo="https://yt3.googleusercontent.com/EDcyi5hZ1hX_gPI-QQGKqcBwsQlvuuD3hz-N8utLebWL0uLE9pqTzpS8jXW7J-lsUmEICR5K3w=s176-c-k-c0x00ffffff-no-rj" group-title="News",Ulusal Kanal
+https://www.youtube.com/channel/UC6T0L26KS1NHMPbTwI1L4Eg/live
+
+# Kaynak: TJK TV YouTube (yurt dışı yarışlar)
+#EXTINF:-1 tvg-id="TJKTV2.tr" tvg-name="TJK TV 2" tvg-logo="https://yt3.googleusercontent.com/ytc/AIdro_nHSKFStnIjdMil38RGvlbpMPATSHd7TjRgKRH88iEV5Y8=s176-c-k-c0x00ffffff-no-rj" group-title="Sports",TJK TV 2
+https://www.youtube.com/channel/UCNLO4lpteIloZ4IKb9L2DoA/live
+
+# Kaynak: YouTube
+#EXTINF:-1 tvg-id="BursaTV.tr" tvg-name="Bursa TV" tvg-logo="https://yt3.googleusercontent.com/GR7iZbLyxc8qP0qQ75_InzMj4OysE9U55vMHKSY2wBGbsJlBm2Plqj3bHYaMRy97Yh6NAeMaEg=s176-c-k-c0x00ffffff-no-rj" group-title="General",Bursa TV
+https://www.youtube.com/channel/UCSe1AE8e84G6859VHeryhbg/live
+
+# Kaynak: YouTube
+#EXTINF:-1 tvg-id="IcelTV.tr" tvg-name="İçel TV" tvg-logo="https://yt3.googleusercontent.com/SQF3wdm7o68YeFs6DECYNmadXLAnM7_pSBRtXg7R5g4ZKMtpbd95Eyn3zGHlmMTUham8fjIE_Q=s176-c-k-c0x00ffffff-no-rj" group-title="General",İçel TV
+https://www.youtube.com/channel/UCynonDcv_n0z9d-MRcPbgVw/live
+
+# Kaynak: YouTube (kanal33.com.tr)
+#EXTINF:-1 tvg-id="Kanal33.tr" tvg-name="Kanal 33" tvg-logo="https://yt3.googleusercontent.com/pi306lxoVpHysI462RcaOjeWhbgC_Sy3BsZA10cQIk6z5pzSCuyYBw9zT2pi9xRGP3KJJrZsEjs=s176-c-k-c0x00ffffff-no-rj" group-title="General",Kanal 33
+https://www.youtube.com/channel/UCdTDkqGlMgO_rUvYyD0tpOw/live
+
+# Kaynak: gzt.com/canli-yayin
+#EXTINF:-1 tvg-id="GZT.tr" tvg-name="GZT" tvg-logo="" group-title="News",GZT
+https://gzttv-live.lg.mncdn.com/gzttv-live/gzttv/playlist.m3u8
+
+# Kaynak: tv42.com.tr
+#EXTINF:-1 tvg-id="TV42.tr" tvg-name="TV 42" tvg-logo="" group-title="General",TV 42
+https://canliyayin.tv42.com.tr/memfs/0c8c4bc7-550a-4239-8e3d-6f4d768391bb.m3u8
+
+# Kaynak: turkhabertv.com/canli-yayin
+#EXTINF:-1 tvg-id="TurkHaberTV.tr" tvg-name="TürkHaber TV" tvg-logo="" group-title="News",TürkHaber TV
+https://edge.taksimbilisim.com/turkhaber/bant1/playlist.m3u8
+
+# ---- Yayını bulunamayan kanallar (listeden kaldırılır) ----
+#TIVIBUL-GIZLE:afroturktv.tr  Afroturk TV
+#TIVIBUL-GIZLE:alrafidaintv.tr  Al-Rafidain TV
+#TIVIBUL-GIZLE:altastv.tr  Altaş TV
+#TIVIBUL-GIZLE:atvavrupa.tr  ATV Avrupa
+#TIVIBUL-GIZLE:bbcearth.uk  BBC Earth Türkiye (ücretli)
+#TIVIBUL-GIZLE:beinsports1turk.tr  beIN Sports 1 (ücretli)
+#TIVIBUL-GIZLE:beyaztv.tr  Beyaz TV
+#TIVIBUL-GIZLE:caytv.tr  Çay TV
+#TIVIBUL-GIZLE:cekmekoytv.tr  Çekmeköy TV
+#TIVIBUL-GIZLE:etvmanisa.tr  ETV Manisa
+#TIVIBUL-GIZLE:eurosport2.fr  Eurosport 2 (ücretli)
+#TIVIBUL-GIZLE:guneydogutv.tr  Güneydoğu TV
+#TIVIBUL-GIZLE:kanal32.tr  Kanal 32
+#TIVIBUL-GIZLE:kanal34.tr  Kanal 34
+#TIVIBUL-GIZLE:kanalhayat.tr  Kanal Hayat
+#TIVIBUL-GIZLE:linetv.tr  Line TV
+#TIVIBUL-GIZLE:moviesmartturk.tr  MovieSmart Türk (ücretli)
+#TIVIBUL-GIZLE:mturktv.tr  MTürk TV
+#TIVIBUL-GIZLE:naturaltv.tr  Natural TV
+#TIVIBUL-GIZLE:on4tv.tr  On4 TV
+#TIVIBUL-GIZLE:qaftv.tr  Qaf TV
+#TIVIBUL-GIZLE:ssport2.tr  S Sport 2 (ücretli)
+#TIVIBUL-GIZLE:tele1.tr  Tele 1
+#TIVIBUL-GIZLE:torba  Torba TV
+#TIVIBUL-GIZLE:turksattanitim.tr  Türksat Tanıtım
+#TIVIBUL-GIZLE:tv1.tr  TV 1
+#TIVIBUL-GIZLE:tv52.tr  TV 52
+#TIVIBUL-GIZLE:viasathistory.tr  Viasat History (ücretli)
