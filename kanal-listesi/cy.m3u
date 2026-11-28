@@ -1,0 +1,15 @@
+#EXTM3U
+# TiviBul - Kıbrıs ek kanal listesi
+# Yalnızca yayıncıların kendi sitelerinde veya resmi YouTube kanallarında herkese açık sundukları yayınlar.
+# Güncelleme: 2026-11-28
+
+# ---- Yayını bulunamayan kanallar (listeden kaldırılır) ----
+#TIVIBUL-GIZLE:citychannel.cy  City Channel (kapanmış (2012-03-13))
+#TIVIBUL-GIZLE:ertcosmoscyprus.cy  ERT Cosmos Cyprus (yayın bulunamadı)
+#TIVIBUL-GIZLE:adatv.cy  Ada TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:alfasport.cy  Alfa Sport (yayın bulunamadı)
+#TIVIBUL-GIZLE:rikhd.cy  RIK HD (yayın bulunamadı)
+#TIVIBUL-GIZLE:tv2020.cy  TV 2020 (yayın bulunamadı)
+#TIVIBUL-GIZLE:voulitv.cy  Vouli TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:rik1.cy  RIK 1 (yayın bulunamadı)
+#TIVIBUL-GIZLE:rik2.cy  RIK 2 (yayın bulunamadı)
