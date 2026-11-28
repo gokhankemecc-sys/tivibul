@@ -1,0 +1,36 @@
+#EXTM3U
+# TiviBul - Yunanistan ek kanal listesi
+# Yalnızca yayıncıların kendi sitelerinde veya resmi YouTube kanallarında herkese açık sundukları yayınlar.
+# Güncelleme: 2026-11-28
+
+# Kaynak: site→YouTube https://arttv.gr/
+#EXTINF:-1 tvg-id="ARTTV.gr" tvg-name="ART TV" tvg-logo="https://i.imgur.com/8uS0sib.png" group-title="General",ART TV
+https://www.youtube.com/channel/UC9yIOkVdsafCw9yVH0VJQ0w/live
+
+# ---- Yayını bulunamayan kanallar (listeden kaldırılır) ----
+#TIVIBUL-GIZLE:ant1.gr  ANT1 (yayın bulunamadı)
+#TIVIBUL-GIZLE:ant1satellite.gr  ANT1 Satellite (yayın bulunamadı)
+#TIVIBUL-GIZLE:aeolostv.gr  Aeolos TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:art.gr  ART (Greece) (yayın bulunamadı)
+#TIVIBUL-GIZLE:epirustv1.gr  Epirus TV1 (yayın bulunamadı)
+#TIVIBUL-GIZLE:diontv.gr  Dion TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:ert1.gr  ERT 1 (yayın bulunamadı)
+#TIVIBUL-GIZLE:ert2.gr  ERT 2 (yayın bulunamadı)
+#TIVIBUL-GIZLE:ertkids.gr  ERT Kids (yayın bulunamadı)
+#TIVIBUL-GIZLE:ertsports4.gr  ERT Sports 4 (yayın bulunamadı)
+#TIVIBUL-GIZLE:ert3.gr  ERT3 (yayın bulunamadı)
+#TIVIBUL-GIZLE:ertsports1.gr  ERT Sports 1 (yayın bulunamadı)
+#TIVIBUL-GIZLE:ertsports2.gr  ERT Sports 2 (yayın bulunamadı)
+#TIVIBUL-GIZLE:ertsports3.gr  ERT Sports 3 (yayın bulunamadı)
+#TIVIBUL-GIZLE:hlektra.gr  Hlektra (yayın bulunamadı)
+#TIVIBUL-GIZLE:mad.gr  Mad (yayın bulunamadı)
+#TIVIBUL-GIZLE:euronewsgreek.fr  Euronews Greek (yayın bulunamadı)
+#TIVIBUL-GIZLE:maktv.gr  MAK TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:eurotv.gr  Euro TV (Greece) (yayın bulunamadı)
+#TIVIBUL-GIZLE:netmaxtv.gr  Netmax TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:pontostv.gr  Pontos (yayın bulunamadı)
+#TIVIBUL-GIZLE:starttv.gr  Start TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:mesogeiostv.gr  Mesogeios TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:thessaliatv.gr  Thessalia (yayın bulunamadı)
+#TIVIBUL-GIZLE:thrakinettv.gr  Thraki Net TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:telekriti.gr  Telekriti (yayın bulunamadı)
