@@ -1,7 +1,7 @@
 #EXTM3U
 # TiviBul - Türkiye ek kanal listesi
 # Yalnızca yayıncıların kendi sitelerinde veya resmi YouTube kanallarında herkese açık sundukları yayınlar.
-# Güncelleme: 2026-11-27
+# Güncelleme: 2026-11-28
 
 # Kaynak: teve2.com.tr/canli-yayin
 #EXTINF:-1 tvg-id="Teve2.tr" tvg-name="teve2" tvg-logo="https://image.tv2.com.tr/i/tv2/100/1200x630/5890a385f5ac760b48129abd.jpg" group-title="Entertainment",teve2
@@ -86,6 +86,26 @@ https://canliyayin.tv42.com.tr/memfs/0c8c4bc7-550a-4239-8e3d-6f4d768391bb.m3u8
 # Kaynak: turkhabertv.com/canli-yayin
 #EXTINF:-1 tvg-id="TurkHaberTV.tr" tvg-name="TürkHaber TV" tvg-logo="" group-title="News",TürkHaber TV
 https://edge.taksimbilisim.com/turkhaber/bant1/playlist.m3u8
+
+# Kaynak: FB TV güvenli (https) adres; iPhone ve web sürümü http adresini açamıyor
+#EXTINF:-1 tvg-id="FBTV.tr" tvg-name="FB TV" tvg-logo="" group-title="Sports",FB TV
+https://1hskrdto.rocketcdn.com/fenerbahcetv.smil/playlist.m3u8
+
+# Kaynak: Turkuvaz (bu sunucu bazen yavaş)
+#EXTINF:-1 tvg-id="AHaber.tr" tvg-name="A Haber" tvg-logo="" group-title="News",A Haber
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/ahaber/ahaber.m3u8
+
+# Kaynak: A Haber resmi YouTube canlı yayını (yedek)
+#EXTINF:-1 tvg-id="AHaber.tr" tvg-name="A Haber" tvg-logo="" group-title="News",A Haber
+https://www.youtube.com/channel/UCKQhfw-lzz0uKnE1fY1PsAA/live
+
+# Kaynak: Turkuvaz (bu sunucu bazen yavaş)
+#EXTINF:-1 tvg-id="ASpor.tr" tvg-name="A Spor" tvg-logo="" group-title="Sports",A Spor
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8
+
+# Kaynak: A Spor resmi YouTube canlı yayını (yedek)
+#EXTINF:-1 tvg-id="ASpor.tr" tvg-name="A Spor" tvg-logo="" group-title="Sports",A Spor
+https://www.youtube.com/channel/UCJElRTCNEmLemgirqvsW63Q/live
 
 # ---- Yayını bulunamayan kanallar (listeden kaldırılır) ----
 #TIVIBUL-GIZLE:afroturktv.tr  Afroturk TV
