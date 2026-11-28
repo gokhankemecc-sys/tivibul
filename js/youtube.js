@@ -1,0 +1,47 @@
+// YouTube canlı yayınları: kanalın o anki canlı videosunu bulur ve resmi
+// gömülü oynatıcıda açar (yayın adresi YouTube'dan çıkarılmaz).
+import { getText, canBypassCors } from './net.js';
+
+export const isYouTube = url => /(^|\.)youtube\.com\/|youtu\.be\//.test(url || '');
+
+export async function resolve(url) {
+  const w = /[?&]v=([\w-]{11})/.exec(url) || /youtu\.be\/([\w-]{11})/.exec(url);
+  if (w) return { live: true, videoId: w[1] };
+  const m = /youtube\.com\/(channel\/UC[\w-]{22}|@[\w.-]+)/.exec(url);
+  if (!m) return { live: false };
+  // Saf web/PWA: youtube.com sayfası okunamıyor; YouTube'un "kanalın canlı yayını" gömme adresi kullanılır
+  if (!canBypassCors) {
+    const cid = /channel\/(UC[\w-]{22})/.exec(url);
+    return cid ? { live: true, videoId: 'live_stream?channel=' + cid[1], unknown: true } : { live: false };
+  }
+  try {
+    // youtube.com tarayıcı isteklerine (CORS) izin vermiyor: yerel ağ katmanı kullanılır
+    const html = await getText(`https://www.youtube.com/${m[1]}/live`, { preferNative: true, timeout: 15000 });
+    const vid = (html.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/) || [])[1];
+    const live = /"isLiveNow":true|"isLive":true/.test(html) && !/"isUpcoming":true/.test(html);
+    return { live: !!(vid && live), videoId: vid || null };
+  } catch {
+    return { live: false, error: true };
+  }
+}
+
+// Tam ekran gömülü oynatıcı; kapatılınca çözülür
+export function play({ title, subtitle, videoId }) {
+  return new Promise(resolveDone => {
+    const box = document.createElement('div');
+    box.className = 'webplayer yt';
+    box.innerHTML = `<div class="wp-top"><button class="wp-close" aria-label="Kapat">✕</button>
+      <div><b></b><small></small></div></div>
+      <iframe allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    box.querySelector('b').textContent = title;
+    box.querySelector('small').textContent = subtitle || 'YouTube canlı yayını';
+    const sep = videoId.includes('?') ? '&' : '?';
+    box.querySelector('iframe').src = `https://www.youtube.com/embed/${videoId}${sep}autoplay=1&rel=0&playsinline=1`;
+    document.body.appendChild(box);
+    const close = () => { box.remove(); window.removeEventListener('tivibul-back', close); resolveDone({ ok: true, index: 0 }); };
+    box.querySelector('.wp-close').onclick = close;
+    // Android geri tuşu
+    window.addEventListener('tivibul-back', close);
+  });
+}

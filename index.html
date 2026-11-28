@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="color-scheme" content="dark light">
+  <title>TiviBul</title>
+  <meta name="description" content="Türkiye ve Avrupa'nın herkese açık, ücretsiz TV kanalları">
+  <meta name="theme-color" content="#0f1115">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="TiviBul">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header id="top">
+    <div class="brand"><span class="logo"><svg viewBox="0 0 100 100" width="70%" height="70%" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M36 17 50 33 64 17"/><rect x="17" y="33" width="66" height="47" rx="10"/><path d="M43 47v21l18-10.5z" fill="currentColor" stroke-width="3"/></svg></span><b>TiviBul</b></div>
+    <button id="listPick" class="pick">
+      <span id="listTitle">Türkiye</span><span class="caret">▾</span>
+    </button>
+    <button id="refreshBtn" class="icon" aria-label="Listeyi yenile">⟳</button>
+  </header>
+
+  <!-- ===== Kanallar / Favoriler ===== -->
+  <main id="pageChannels" class="page active">
+    <div class="tools">
+      <input id="search" type="search" placeholder="Kanal veya program ara…" autocomplete="off">
+      <div id="groupBar" class="chips"></div>
+      <div class="status-row">
+        <span id="listStatus"></span>
+        <button id="hideDeadBtn" class="chip small" hidden>Çalışmayanları gizle</button>
+      </div>
+    </div>
+    <ul id="channelList"></ul>
+  </main>
+
+  <!-- ===== Listelerim ===== -->
+  <main id="pagePlaylists" class="page">
+    <section class="card">
+      <h2>Playlist ekle</h2>
+      <p class="muted small">Kendi yasal M3U / M3U8 listeni ekle. Verdiğin ad, liste seçicide en üstte görünür.</p>
+      <label class="lbl" for="plName">Liste adı</label>
+      <input id="plName" maxlength="40" placeholder="Örn. Evdeki listem">
+      <div class="seg" id="plTypeSeg">
+        <button data-v="url" class="on">🌐 İnternet adresi</button>
+        <button data-v="file">📁 Dosyadan</button>
+      </div>
+      <input id="plUrl" type="url" inputmode="url" placeholder="https://…/liste.m3u">
+      <div id="plFileRow" class="row" hidden>
+        <label class="btn ghost" for="plFile">Dosya seç…</label>
+        <input id="plFile" type="file" accept=".m3u,.m3u8,.txt,audio/x-mpegurl,application/vnd.apple.mpegurl,text/plain" hidden>
+        <span id="plFileName" class="muted small">Dosya seçilmedi</span>
+      </div>
+      <button id="plAdd" class="btn primary wide">Listeyi ekle</button>
+      <p id="plMsg" class="small"></p>
+    </section>
+    <h3 class="sec">Eklenen listeler</h3>
+    <div id="plTable"></div>
+  </main>
+
+  <!-- ===== Ayarlar ===== -->
+  <main id="pageSettings" class="page">
+    <section class="card">
+      <h2>Görünüm</h2>
+      <label class="lbl">Tema</label>
+      <div class="seg" id="themeSeg">
+        <button data-v="dark">🌙 Koyu</button><button data-v="light">☀ Açık</button><button data-v="system">📱 Sistem</button>
+      </div>
+      <label class="lbl">Vurgu rengi</label>
+      <div id="swatches" class="swatches"></div>
+      <label class="lbl">Yazı boyutu</label>
+      <div class="seg" id="fontSeg">
+        <button data-v="14">Küçük</button><button data-v="15">Normal</button><button data-v="17">Büyük</button>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Kanal listesi</h2>
+      <label class="switch"><input type="checkbox" id="showLogos"><span>Kanal logolarını göster</span></label>
+      <label class="switch"><input type="checkbox" id="showNow"><span>Şu an ne yayınlandığını göster (yayın akışı)</span></label>
+      <label class="switch"><input type="checkbox" id="healthCheck"><span>Kanalları arka planda kontrol et</span></label>
+    </section>
+    <section class="card">
+      <h2>İnternet hız testi</h2>
+      <p class="muted small">Bağlantının canlı yayın için yeterli olup olmadığını ölçer (yaklaşık 15 sn).</p>
+      <div class="gauges">
+        <div class="gauge"><span>Ping</span><b id="gPing">–</b><small>ms</small></div>
+        <div class="gauge"><span>İndirme</span><b id="gDown">–</b><small>Mbps</small></div>
+        <div class="gauge"><span>Yükleme</span><b id="gUp">–</b><small>Mbps</small></div>
+      </div>
+      <div class="progress"><i id="speedBar"></i></div>
+      <button id="speedStart" class="btn primary wide">Testi başlat</button>
+      <p id="speedMsg" class="muted small"></p>
+      <div id="speedVerdict"></div>
+    </section>
+    <section class="card">
+      <h2>Hakkında</h2>
+      <p>TiviBul <b id="aboutVer"></b></p>
+      <p class="muted small">Türkiye ve Avrupa'nın herkese açık, ücretsiz yayın yapan kanalları. Listeler iptv-org ve Free-TV/IPTV
+        projelerinden alınır, 6 saatte bir yenilenir. Yayın akışı: epgshare01.</p>
+      <div id="updateBox" hidden>
+        <button id="updCheck" class="btn ghost wide">Güncellemeleri denetle</button>
+        <p id="updMsg" class="muted small"></p>
+      </div>
+      <button id="clearCache" class="btn ghost wide">Kanal önbelleğini temizle</button>
+      <button id="clearFails" class="btn ghost wide">“Çalışmıyor” işaretlerini sıfırla</button>
+      <p id="aboutMsg" class="muted small"></p>
+    </section>
+  </main>
+
+  <nav id="tabs">
+    <button data-page="pageChannels" data-mode="list" class="active"><span>📺</span>Kanallar</button>
+    <button data-page="pageChannels" data-mode="fav"><span>★</span>Favoriler</button>
+    <button data-page="pagePlaylists"><span>📋</span>Listelerim</button>
+    <button data-page="pageSettings"><span>⚙</span>Ayarlar</button>
+  </nav>
+
+  <!-- Alt sayfa (liste seçici, yayın akışı) -->
+  <div id="sheetBack" hidden></div>
+  <div id="sheet" hidden><div class="grab"></div><div id="sheetBody"></div></div>
+
+  <div id="banner" hidden></div>
+  <div id="toast" hidden></div>
+
+  <script src="vendor/hls.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
