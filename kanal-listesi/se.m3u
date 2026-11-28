@@ -1,0 +1,25 @@
+#EXTM3U
+# TiviBul - İsveç ek kanal listesi
+# Yalnızca yayıncıların kendi sitelerinde veya resmi YouTube kanallarında herkese açık sundukları yayınlar.
+# Güncelleme: 2026-11-28
+
+# Kaynak: site http://suryoyosat.com/
+#EXTINF:-1 tvg-id="SuryoyoSat.se" tvg-name="Suryoyo Sat" tvg-logo="https://i.imgur.com/naCNjaB.png" group-title="Sweden",Suryoyo Sat
+https://stream-hls.castr.net/66c326077b2f5e54001a1b38/live_e7ebb6206aa411efb410076c4d9f632e/index.m3u8
+
+# ---- Yayını bulunamayan kanallar (listeden kaldırılır) ----
+#TIVIBUL-GIZLE:kanal10asia.se  Kanal 10 Asia (yayın bulunamadı)
+#TIVIBUL-GIZLE:aznewstv.se  Azerbaijan News TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:ltvu.se  Lokal-TV Uddevalla / Fyrbodal-TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:nrksuper.no  NRK Super (1080i) (yayın bulunamadı)
+#TIVIBUL-GIZLE:crazyexgirlfriend.se  Crazy Ex-Girlfriend (yayın bulunamadı)
+#TIVIBUL-GIZLE:kunskapskanalen.se  Kunskapskanalen HD (yayın bulunamadı)
+#TIVIBUL-GIZLE:nrk2.no  NRK2 (1080i) (yayın bulunamadı)
+#TIVIBUL-GIZLE:nrk3.no  NRK3 (1080i) (yayın bulunamadı)
+#TIVIBUL-GIZLE:oppnakanalenskovde.se  Öppna Kanalen Skövde (yayın bulunamadı)
+#TIVIBUL-GIZLE:svt24.se  SVT 24 (yayın bulunamadı)
+#TIVIBUL-GIZLE:aryentv.se  Aryen TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:svtbarnsvt24.se  SVT Barn/SVT24 (yayın bulunamadı)
+#TIVIBUL-GIZLE:svt1.se  SVT1 HD (yayın bulunamadı)
+#TIVIBUL-GIZLE:svt2.se  SVT2 HD (yayın bulunamadı)
+#TIVIBUL-GIZLE:vastmanlandstv.se  Västmanlands TV (yayın bulunamadı)
