@@ -1,0 +1,25 @@
+#EXTM3U
+# TiviBul - Slovenya ek kanal listesi
+# Yalnızca yayıncıların kendi sitelerinde veya resmi YouTube kanallarında herkese açık sundukları yayınlar.
+# Güncelleme: 2026-11-28
+
+# Kaynak: site https://www.exodus.si/
+#EXTINF:-1 tvg-id="ExodusTV.si" tvg-name="Exodus TV" tvg-logo="https://i.imgur.com/WKr5ncQ.png" group-title="Religious",Exodus TV
+https://live.exodus.si/vzivo.m3u8
+
+# ---- Yayını bulunamayan kanallar (listeden kaldırılır) ----
+#TIVIBUL-GIZLE:history.si  History (Slovenia) (yayın bulunamadı)
+#TIVIBUL-GIZLE:h2hd.si  H2 HD (yayın bulunamadı)
+#TIVIBUL-GIZLE:kanala.si  Kanal A (yayın bulunamadı)
+#TIVIBUL-GIZLE:arenasport1premium.si  Arena Sport 1 Premium (yayın bulunamadı)
+#TIVIBUL-GIZLE:starcrime.si  Star Crime (Slovenia) (yayın bulunamadı)
+#TIVIBUL-GIZLE:starchannel.si  Star Channel (Slovenia) (yayın bulunamadı)
+#TIVIBUL-GIZLE:starlife.si  Star Life (Slovenia) (yayın bulunamadı)
+#TIVIBUL-GIZLE:starmovies.si  Star Movies (Slovenia) (yayın bulunamadı)
+#TIVIBUL-GIZLE:trzictv.si  Trzic TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:televizijaurslja.si  Televizija Urslja (yayın bulunamadı)
+#TIVIBUL-GIZLE:tvslo3.si  TV SLO 3 (yayın bulunamadı)
+#TIVIBUL-GIZLE:viasatexplore.si  Viasat Explore (Slovenia) (yayın bulunamadı)
+#TIVIBUL-GIZLE:viasathistory.si  Viasat History (Slovenia) (yayın bulunamadı)
+#TIVIBUL-GIZLE:viasatkino.ua  Viasat Kino Balkan (yayın bulunamadı)
+#TIVIBUL-GIZLE:viasatnature.si  Viasat Nature (Slovenia) (yayın bulunamadı)
