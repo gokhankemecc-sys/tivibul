@@ -1,0 +1,14 @@
+#EXTM3U
+# TiviBul - Norveç ek kanal listesi
+# Yalnızca yayıncıların kendi sitelerinde veya resmi YouTube kanallarında herkese açık sundukları yayınlar.
+# Güncelleme: 2026-11-28
+
+# ---- Yayını bulunamayan kanallar (listeden kaldırılır) ----
+#TIVIBUL-GIZLE:frikanalen.no  Frikanalen (yayın bulunamadı)
+#TIVIBUL-GIZLE:kanal10asia.se  Kanal 10 Asia (yayın bulunamadı)
+#TIVIBUL-GIZLE:nrksuper.no  NRK Super (1080i) (yayın bulunamadı)
+#TIVIBUL-GIZLE:nrktegnsprak.no  NRK Tegnsprak (1080i) (yayın bulunamadı)
+#TIVIBUL-GIZLE:crazyexgirlfriend.se  Crazy Ex-Girlfriend NO (yayın bulunamadı)
+#TIVIBUL-GIZLE:nrk3.no  NRK3 (1080i) (yayın bulunamadı)
+#TIVIBUL-GIZLE:nrk2.no  NRK2 (1080i) (yayın bulunamadı)
+#TIVIBUL-GIZLE:kanal10norway.no  Kanal 10 Norge (yayın bulunamadı)
