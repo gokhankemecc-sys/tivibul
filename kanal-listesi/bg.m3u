@@ -1,0 +1,16 @@
+#EXTM3U
+# TiviBul - Bulgaristan ek kanal listesi
+# Yalnızca yayıncıların kendi sitelerinde veya resmi YouTube kanallarında herkese açık sundukları yayınlar.
+# Güncelleme: 2026-11-28
+
+# ---- Yayını bulunamayan kanallar (listeden kaldırılır) ----
+#TIVIBUL-GIZLE:100automototv.bg  100% Auto Moto TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:eurocom.bg  Eurocom (yayın bulunamadı)
+#TIVIBUL-GIZLE:hopechannelbulgaria.bg  Hope Channel Bulgaria (yayın bulunamadı)
+#TIVIBUL-GIZLE:tvzagora.bg  TV Zagora (yayın bulunamadı)
+#TIVIBUL-GIZLE:axncee.es  AXN CEE Bulgary (yayın bulunamadı)
+#TIVIBUL-GIZLE:tv1000.bg  TV1000 (yayın bulunamadı)
+#TIVIBUL-GIZLE:tvrodina.bg  TV Rodina (yayın bulunamadı)
+#TIVIBUL-GIZLE:viasatexplore.bg  Viasat Explore (Bulgaria) (yayın bulunamadı)
+#TIVIBUL-GIZLE:viasatnature.bg  Viasat Nature (Bulgaria) (yayın bulunamadı)
+#TIVIBUL-GIZLE:viasathistory.bg  Viasat History (Bulgaria) (yayın bulunamadı)
