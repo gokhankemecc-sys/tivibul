@@ -1,0 +1,25 @@
+#EXTM3U
+# TiviBul - Azerbaycan ek kanal listesi
+# Yalnızca yayıncıların kendi sitelerinde veya resmi YouTube kanallarında herkese açık sundukları yayınlar.
+# Güncelleme: 2026-11-28
+
+# Kaynak: site https://dunyatv.az/
+#EXTINF:-1 tvg-id="DunyaTV.az" tvg-name="Dunya TV" tvg-logo="" group-title="",Dunya TV
+https://stream.dunyatv.az/live/dunyatv.m3u8
+
+# Kaynak: site https://www.xezerxeber.az/
+#EXTINF:-1 tvg-id="XezerXeber.az" tvg-name="Xəzər Xəbər" tvg-logo="https://i.imgur.com/AuB8bnq.png" group-title="Azerbaijan",Xəzər Xəbər
+https://xezer.tvstream.az/hls/stream/index.m3u8
+
+# ---- Yayını bulunamayan kanallar (listeden kaldırılır) ----
+#TIVIBUL-GIZLE:arbgunesh.az  ARB Gunesh (yayın bulunamadı)
+#TIVIBUL-GIZLE:diginetcinema.az  DigiNet Cinema (yayın bulunamadı)
+#TIVIBUL-GIZLE:cbc.az  CBC (yayın bulunamadı)
+#TIVIBUL-GIZLE:cbcsport.az  CBC Sport (yayın bulunamadı)
+#TIVIBUL-GIZLE:mtvazerbaijan.az  MTV Azerbaijan Ⓢ (yayın bulunamadı)
+#TIVIBUL-GIZLE:ictimaitv.az  Ictimai TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:muztv.az  Muz TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:radiotmbtv.az  Radio TMB TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:medeniyyettv.az  Medeniyyet TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:realtv.az  Real TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:tv1.az  TV 1 (yayın bulunamadı)
