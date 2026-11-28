@@ -1,0 +1,236 @@
+#EXTM3U
+# TiviBul - İtalya ek kanal listesi
+# Yalnızca yayıncıların kendi sitelerinde veya resmi YouTube kanallarında herkese açık sundukları yayınlar.
+# Güncelleme: 2026-11-28
+
+# Kaynak: site https://etvmarche.it/
+#EXTINF:-1 tvg-id="eTvMarche.it" tvg-name="eTv Marche" tvg-logo="https://i.imgur.com/U6OW577.png" group-title="News",eTv Marche
+https://5f11919dca3bd.streamlock.net:443/E-TvMarche/_definst_/myStream/playlist.m3u8
+
+# Kaynak: site https://www.go-tv.org/it/
+#EXTINF:-1 tvg-id="GOTVCanale163.it" tvg-name="GO-TV Canale 163" tvg-logo="https://i.imgur.com/11V0QSp.png" group-title="General",GO-TV Canale 163
+https://64b16f23efbee.streamlock.net:443/gooo/gooo/playlist.m3u8
+
+# Kaynak: site https://www.grupposciscione.it/gold-tv-sat/
+#EXTINF:-1 tvg-id="GoldTVSat.it" tvg-name="Gold TV Sat" tvg-logo="https://i.imgur.com/gQzNIg5.png" group-title="Entertainment",Gold TV Sat
+https://5f11919dca3bd.streamlock.net:443/marcopolotravel/_definst_/marcopolotravel/playlist.m3u8
+
+# Kaynak: site https://www.ottochannel.tv/
+#EXTINF:-1 tvg-id="OttoChannel.it" tvg-name="Otto Channel" tvg-logo="https://i.imgur.com/zxdwM4f.png" group-title="General",Otto Channel
+https://load-balancer.azotosolutions.com/cdnedge/smil:live.smil/playlist.m3u8
+
+# Kaynak: site https://www.primantenna.tv/
+#EXTINF:-1 tvg-id="PrimAntennaTV.it" tvg-name="PrimAntenna TV" tvg-logo="https://i.imgur.com/4Bx2321.png" group-title="General",PrimAntenna TV
+https://64b16f23efbee.streamlock.net:443/primantenna14/primantenna14/playlist.m3u8
+
+# Kaynak: site https://www.promovideotv.com/
+#EXTINF:-1 tvg-id="PromovideoTV.it" tvg-name="Promovideo TV" tvg-logo="https://i.imgur.com/eKpS5Ck.png" group-title="General",Promovideo TV
+https://stream10.xdevel.com/video29s975955-2653/stream/playlist.m3u8
+
+# Kaynak: site http://www.supertvoristano.it/diretta-tv/
+#EXTINF:-1 tvg-id="SuperTVOristano.it" tvg-name="Super TV Oristano" tvg-logo="https://upload.wikimedia.org/wikipedia/it/2/22/Logosupertvoristano.png" group-title="General",Super TV Oristano
+https://video2.azotosolutions.com:1936/supertvoristano/supertvoristano/playlist.m3u8
+
+# Kaynak: site https://www.grupposciscione.it/t9-2/
+#EXTINF:-1 tvg-id="T9.it" tvg-name="T9" tvg-logo="https://i.imgur.com/kQKzpYj.png" group-title="General",T9
+https://5f11919dca3bd.streamlock.net/tnove/_definst_/tnove/playlist.m3u8
+
+# Kaynak: site https://www.telejato.it/
+#EXTINF:-1 tvg-id="Telejato.it" tvg-name="Telejato" tvg-logo="https://i.imgur.com/2EJdCJO.png" group-title="News",Telejato
+https://648026e87a75e.streamlock.net:443/telejato/telejato/playlist.m3u8
+
+# Kaynak: site https://telenord.it/
+#EXTINF:-1 tvg-id="Telenord.it" tvg-name="Telenord (Italy)" tvg-logo="https://telenord.it/assets/images/logo.png" group-title="Undefined",Telenord (Italy)
+https://64b16f23efbee.streamlock.net:443/telenord/telenord/playlist.m3u8
+
+# Kaynak: site https://www.televallo.it/
+#EXTINF:-1 tvg-id="Televallo.it" tvg-name="Televallo" tvg-logo="https://i.imgur.com/SfGVu6a.png" group-title="General",Televallo
+https://64b16f23efbee.streamlock.net/televallo/televallo/playlist.m3u8
+
+# Kaynak: site https://www.trentinotv.it/
+#EXTINF:-1 tvg-id="TrentinoTV.it" tvg-name="Trentino TV" tvg-logo="https://i.imgur.com/Xcw3TRB.png" group-title="Undefined",Trentino TV
+https://tntv.fluid.stream/TrentinoTV/livestream/playlist.m3u8?FLID=1
+
+# Kaynak: site→YouTube https://www.trmtv.it/
+#EXTINF:-1 tvg-id="TRMh24.it" tvg-name="TRM h24" tvg-logo="https://i.imgur.com/d47CdYU.png" group-title="Italy",TRM h24
+https://www.youtube.com/channel/UCWxP-YJ_4OVmcKuwzmhW42Q/live
+
+# Kaynak: site https://www.tvsei.it/
+#EXTINF:-1 tvg-id="TVSei.it" tvg-name="TV Sei" tvg-logo="https://i.imgur.com/H8fklOG.png" group-title="Undefined",TV Sei
+https://654be07bf207c.streamlock.net:443/TvSeiHBBTV/_definst_/tvseiWebPresenter/playlist.m3u8
+
+# Kaynak: site https://www.weddingtv.it/
+#EXTINF:-1 tvg-id="WeddingTV.it" tvg-name="Wedding TV" tvg-logo="https://i.imgur.com/dFCrfbk.png" group-title="Culture",Wedding TV
+https://604e46ac2bdee.streamlock.net:1936/marcorenzi/marcorenzi/playlist.m3u8
+
+# ---- Yayını bulunamayan kanallar (listeden kaldırılır) ----
+#TIVIBUL-GIZLE:27.twentyseven.it  27 Twentyseven (yayın bulunamadı)
+#TIVIBUL-GIZLE:50canale.it  50 Canale (yayın bulunamadı)
+#TIVIBUL-GIZLE:20.it  20 (yayın bulunamadı)
+#TIVIBUL-GIZLE:abc  Abc Tv (yayın bulunamadı)
+#TIVIBUL-GIZLE:abchannel.it  AB Channel (yayın bulunamadı)
+#TIVIBUL-GIZLE:antenna3massa  Antenna 3 Massa (yayın bulunamadı)
+#TIVIBUL-GIZLE:adnkronos.it  Adnkronos (yayın bulunamadı)
+#TIVIBUL-GIZLE:antennatrenordest.it  Antenna 3 Veneto Nord Est (yayın bulunamadı)
+#TIVIBUL-GIZLE:basilicata1  Basilicata 1 Tv (yayın bulunamadı)
+#TIVIBUL-GIZLE:byoblu  ByoBlu (yayın bulunamadı)
+#TIVIBUL-GIZLE:7radiovisione.it  7 RadioVisione (yayın bulunamadı)
+#TIVIBUL-GIZLE:calabriauno  Calabria Uno Tv (yayın bulunamadı)
+#TIVIBUL-GIZLE:canale74sicilia  Canale 74 Sicilia (yayın bulunamadı)
+#TIVIBUL-GIZLE:antennatre.it  Antenna Tre (yayın bulunamadı)
+#TIVIBUL-GIZLE:cielo.it  Cielo (canlı yayın değil (kayıtlı video ya da açılmıyor))
+#TIVIBUL-GIZLE:carina  Carina Tv (yayın bulunamadı)
+#TIVIBUL-GIZLE:canaledieci.it  Canale Dieci (yayın bulunamadı)
+#TIVIBUL-GIZLE:cine34.it  Cine34 (yayın bulunamadı)
+#TIVIBUL-GIZLE:cartoonnetwork.it  Cartoon Network (Italy) (yayın bulunamadı)
+#TIVIBUL-GIZLE:cusanonews7  Cusano News 7 (yayın bulunamadı)
+#TIVIBUL-GIZLE:dtelevisionantenna10  D Television (Antenna 10) (yayın bulunamadı)
+#TIVIBUL-GIZLE:di92  Di.Tv 92 (yayın bulunamadı)
+#TIVIBUL-GIZLE:deakids.it  DeA Kids (yayın bulunamadı)
+#TIVIBUL-GIZLE:marche  è Tv Marche (yayın bulunamadı)
+#TIVIBUL-GIZLE:donnashopping  Donna Shopping Tv (yayın bulunamadı)
+#TIVIBUL-GIZLE:equtv  EQUtv (yayın bulunamadı)
+#TIVIBUL-GIZLE:equos  Equos Tv (yayın bulunamadı)
+#TIVIBUL-GIZLE:euronewsitalian.fr  Euronews Italian (yayın bulunamadı)
+#TIVIBUL-GIZLE:etvrete7.it  eTv Rete 7 (yayın bulunamadı)
+#TIVIBUL-GIZLE:fmmarche  FM Tv Marche (yayın bulunamadı)
+#TIVIBUL-GIZLE:garganotv  GarganoTv (yayın bulunamadı)
+#TIVIBUL-GIZLE:focus.it  Focus (yayın bulunamadı)
+#TIVIBUL-GIZLE:giovannipaolotv.it  Giovanni Paolo TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:gschannel  GS Channel (yayın bulunamadı)
+#TIVIBUL-GIZLE:ideaplus  Idea Plus (yayın bulunamadı)
+#TIVIBUL-GIZLE:iris.it  Iris (yayın bulunamadı)
+#TIVIBUL-GIZLE:italia7.it  Italia 7 (yayın bulunamadı)
+#TIVIBUL-GIZLE:italia8prestige  Italia 8 Prestige (yayın bulunamadı)
+#TIVIBUL-GIZLE:la7d.it  LA7d (kapanmış (2025-10-01))
+#TIVIBUL-GIZLE:la5.it  La5 (yayın bulunamadı)
+#TIVIBUL-GIZLE:loveinvenice  Love in Venice (yayın bulunamadı)
+#TIVIBUL-GIZLE:lanuovatv.it  La Nuova TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:italiachannel.it  Italia Channel (yayın bulunamadı)
+#TIVIBUL-GIZLE:lucania  Lucania Tv (yayın bulunamadı)
+#TIVIBUL-GIZLE:matrix  Matrix Tv (yayın bulunamadı)
+#TIVIBUL-GIZLE:mediterranea  Mediterranea Tv (yayın bulunamadı)
+#TIVIBUL-GIZLE:lovetheplanet.es  Love The Planet IT (yayın bulunamadı)
+#TIVIBUL-GIZLE:mediterraniatv.it  MediterraniaTV (yayın bulunamadı)
+#TIVIBUL-GIZLE:news24city  News24 City (yayın bulunamadı)
+#TIVIBUL-GIZLE:medjugorjepuglia  Medjugorje Tv Puglia (yayın bulunamadı)
+#TIVIBUL-GIZLE:nickelodeon.it  Nickelodeon (Italy) (yayın bulunamadı)
+#TIVIBUL-GIZLE:nuova2  Nuova Tv 2 (yayın bulunamadı)
+#TIVIBUL-GIZLE:ora  Ora Tv (yayın bulunamadı)
+#TIVIBUL-GIZLE:ofanto  Ofanto Tv (yayın bulunamadı)
+#TIVIBUL-GIZLE:passionelotto.it  Passione Lotto (yayın bulunamadı)
+#TIVIBUL-GIZLE:paradisetv.it  Paradise TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:plutotvfilmancorapiuromantici.de  Pluto TV Film Ancora Piu Romantici (yayın bulunamadı)
+#TIVIBUL-GIZLE:pop  Pop Tv (yayın bulunamadı)
+#TIVIBUL-GIZLE:plutotvnottiditerrore.de  Pluto TV Notti di Terrore (yayın bulunamadı)
+#TIVIBUL-GIZLE:plutotvnottidisangue.de  Pluto TV Notti di Sangue (yayın bulunamadı)
+#TIVIBUL-GIZLE:primantennatorino  Primantenna Torino (yayın bulunamadı)
+#TIVIBUL-GIZLE:radiocolonna  Radio Colonna Tv (yayın bulunamadı)
+#TIVIBUL-GIZLE:radiojukebox  Radio Juke Box TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:radioradicale  Radio Radicale TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:radioroma  Radio Roma (yayın bulunamadı)
+#TIVIBUL-GIZLE:radioromatelevision  Radio Roma Television (yayın bulunamadı)
+#TIVIBUL-GIZLE:raisport2  Rai Sport 2 (yayın bulunamadı)
+#TIVIBUL-GIZLE:rai4k.it  Rai 4K (yayın bulunamadı)
+#TIVIBUL-GIZLE:rakutentvactionmovies.es  Rakuten TV Action Movies Italy (yayın bulunamadı)
+#TIVIBUL-GIZLE:rakutentvcomedymovies.es  Rakuten TV Comedy Movies Italy (yayın bulunamadı)
+#TIVIBUL-GIZLE:rakutentvdramamovies.es  Rakuten TV Drama Movies Italy (yayın bulunamadı)
+#TIVIBUL-GIZLE:rakutentvfamilymovies.es  Rakuten TV Family Movies Italy (yayın bulunamadı)
+#TIVIBUL-GIZLE:rakutentvtopmovies.es  Rakuten TV Top Movies Italy (yayın bulunamadı)
+#TIVIBUL-GIZLE:rde  RDE Tv (yayın bulunamadı)
+#TIVIBUL-GIZLE:reteveneta.it  Reteveneta (yayın bulunamadı)
+#TIVIBUL-GIZLE:rei  Rei Tv (yayın bulunamadı)
+#TIVIBUL-GIZLE:roma82  Roma Tv 82 (yayın bulunamadı)
+#TIVIBUL-GIZLE:rticalabria  RTI Calabria (yayın bulunamadı)
+#TIVIBUL-GIZLE:rtr99  RTR99 Tv (yayın bulunamadı)
+#TIVIBUL-GIZLE:sardegna1  Sardegna 1 (yayın bulunamadı)
+#TIVIBUL-GIZLE:sestarete  Sesta Rete (yayın bulunamadı)
+#TIVIBUL-GIZLE:sicilia  Sicilia Tv (yayın bulunamadı)
+#TIVIBUL-GIZLE:skycinemaaction.it  Sky Cinema Action (yayın bulunamadı)
+#TIVIBUL-GIZLE:skycinemacollection.it  Sky Cinema Collection (yayın bulunamadı)
+#TIVIBUL-GIZLE:skycinemadue.it  Sky Cinema Due (yayın bulunamadı)
+#TIVIBUL-GIZLE:skycinemafamily.it  Sky Cinema Family (yayın bulunamadı)
+#TIVIBUL-GIZLE:skycinemauno.it  Sky Cinema Uno (yayın bulunamadı)
+#TIVIBUL-GIZLE:skycinemasuspense.it  Sky Cinema Suspense (yayın bulunamadı)
+#TIVIBUL-GIZLE:skysportf1.it  Sky Sport F1 (Italy) (yayın bulunamadı)
+#TIVIBUL-GIZLE:sportitalia24.it  Sportitalia 24 (kapanmış (2013-11-01))
+#TIVIBUL-GIZLE:sky.tg24.it  Sky TG24 (yayın bulunamadı)
+#TIVIBUL-GIZLE:steuropechannel  ST Europe Channel (yayın bulunamadı)
+#TIVIBUL-GIZLE:sportitalia.it  Sportitalia (yayın bulunamadı)
+#TIVIBUL-GIZLE:sportitaliamotori.it  Sportitalia Motori (yayın bulunamadı)
+#TIVIBUL-GIZLE:sl48  SL 48 Tv (yayın bulunamadı)
+#TIVIBUL-GIZLE:superjtvteramo.it  Super J TV Teramo (yayın bulunamadı)
+#TIVIBUL-GIZLE:tci  Tci (yayın bulunamadı)
+#TIVIBUL-GIZLE:telea  Tele A (yayın bulunamadı)
+#TIVIBUL-GIZLE:teleestense  Tele Estense (yayın bulunamadı)
+#TIVIBUL-GIZLE:telejonio  Tele Jonio (yayın bulunamadı)
+#TIVIBUL-GIZLE:supertennis.it  SuperTennis (yayın bulunamadı)
+#TIVIBUL-GIZLE:telenostra  Tele Nostra (yayın bulunamadı)
+#TIVIBUL-GIZLE:teleoccidente  Tele Occidente (yayın bulunamadı)
+#TIVIBUL-GIZLE:teleoltre  Tele Oltre (yayın bulunamadı)
+#TIVIBUL-GIZLE:telepegaso  Tele Pegaso (yayın bulunamadı)
+#TIVIBUL-GIZLE:telepegasocatania.it  Tele Pegaso Catania (yayın bulunamadı)
+#TIVIBUL-GIZLE:telepordenone  Tele Pordenone (yayın bulunamadı)
+#TIVIBUL-GIZLE:telequattro.it  Tele Quattro (yayın bulunamadı)
+#TIVIBUL-GIZLE:telequattrotrieste  Tele Quattro Trieste (yayın bulunamadı)
+#TIVIBUL-GIZLE:teleradioorte  Tele Radio Orte (yayın bulunamadı)
+#TIVIBUL-GIZLE:teleradiosciacca.it  Tele Radio Sciacca (yayın bulunamadı)
+#TIVIBUL-GIZLE:telesirio  Tele Sirio (yayın bulunamadı)
+#TIVIBUL-GIZLE:telespaziomessina  Tele Spazio Messina (yayın bulunamadı)
+#TIVIBUL-GIZLE:telestabiagigli  Tele Stabia / Gigli TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:telesudpuglia  Tele Sud Puglia (yayın bulunamadı)
+#TIVIBUL-GIZLE:teletutto  Tele Tutto (yayın bulunamadı)
+#TIVIBUL-GIZLE:teletutto2  Tele Tutto 2 (yayın bulunamadı)
+#TIVIBUL-GIZLE:teletutto24  Tele Tutto 24 (yayın bulunamadı)
+#TIVIBUL-GIZLE:televideoagrigentotva  Tele Video Agrigento (T.V.A.) (yayın bulunamadı)
+#TIVIBUL-GIZLE:tele8  Tele8 Tv (yayın bulunamadı)
+#TIVIBUL-GIZLE:teleambiente  TeleAmbiente (yayın bulunamadı)
+#TIVIBUL-GIZLE:telecampione  TeleCampione (yayın bulunamadı)
+#TIVIBUL-GIZLE:telecittpadova  Telecittà Padova (yayın bulunamadı)
+#TIVIBUL-GIZLE:telecostasmeralda  TeleCostaSmeralda (yayın bulunamadı)
+#TIVIBUL-GIZLE:teleformula  TeleFormula (yayın bulunamadı)
+#TIVIBUL-GIZLE:teleitalia41  Teleitalia 41 (yayın bulunamadı)
+#TIVIBUL-GIZLE:telegranda.it  Telegranda (yayın bulunamadı)
+#TIVIBUL-GIZLE:telemolise.it  Telemolise (yayın bulunamadı)
+#TIVIBUL-GIZLE:telemonteneve.it  teleMonteneve (yayın bulunamadı)
+#TIVIBUL-GIZLE:telepavia.it  Telepavia (yayın bulunamadı)
+#TIVIBUL-GIZLE:teleradiostereo  TeleRadioStereo (yayın bulunamadı)
+#TIVIBUL-GIZLE:teleliberta.it  Teleliberta (yayın bulunamadı)
+#TIVIBUL-GIZLE:teleregione  TeleRegione (yayın bulunamadı)
+#TIVIBUL-GIZLE:teleregione118  TeleRegione 118 (yayın bulunamadı)
+#TIVIBUL-GIZLE:teleregionecolor  TeleRegione Color (yayın bulunamadı)
+#TIVIBUL-GIZLE:teleregionelive  TeleRegione Live (yayın bulunamadı)
+#TIVIBUL-GIZLE:telereporter  Telereporter (yayın bulunamadı)
+#TIVIBUL-GIZLE:teleroma56  Teleroma 56 (yayın bulunamadı)
+#TIVIBUL-GIZLE:telesudtrapani.it  Telesud Trapani (yayın bulunamadı)
+#TIVIBUL-GIZLE:telesveva  Telesveva (yayın bulunamadı)
+#TIVIBUL-GIZLE:telestense.it  Telestense (yayın bulunamadı)
+#TIVIBUL-GIZLE:televenezia.it  TeleVenezia (yayın bulunamadı)
+#TIVIBUL-GIZLE:topcalcio24  Top Calcio 24 (yayın bulunamadı)
+#TIVIBUL-GIZLE:tremedia  Tremedia Tv (yayın bulunamadı)
+#TIVIBUL-GIZLE:topcrime.it  Top Crime (yayın bulunamadı)
+#TIVIBUL-GIZLE:12  Tv 12 (yayın bulunamadı)
+#TIVIBUL-GIZLE:campiflegrei  Tv Campi Flegrei (yayın bulunamadı)
+#TIVIBUL-GIZLE:yes  Tv Yes (yayın bulunamadı)
+#TIVIBUL-GIZLE:uno  Tv Uno (yayın bulunamadı)
+#TIVIBUL-GIZLE:tvyesitalia.it  TV Yes Italia (yayın bulunamadı)
+#TIVIBUL-GIZLE:tv7meteo  TV7 Meteo (yayın bulunamadı)
+#TIVIBUL-GIZLE:tv7triveneta.it  TV7 Triveneta (yayın bulunamadı)
+#TIVIBUL-GIZLE:tv8.hd.it  TV8 (yayın bulunamadı)
+#TIVIBUL-GIZLE:tvl.it  TVL (yayın bulunamadı)
+#TIVIBUL-GIZLE:tvrsicilia  TVR Sicilia HD (yayın bulunamadı)
+#TIVIBUL-GIZLE:tvrxenon  Tvr Xenon (yayın bulunamadı)
+#TIVIBUL-GIZLE:umbriatrt  Umbria+ TRT (yayın bulunamadı)
+#TIVIBUL-GIZLE:twentyseven.it  Twentyseven HD (yayın bulunamadı)
+#TIVIBUL-GIZLE:vb33  VB33 (yayın bulunamadı)
+#TIVIBUL-GIZLE:videonola  Video Nola (yayın bulunamadı)
+#TIVIBUL-GIZLE:videorola.it  Video Rola (yayın bulunamadı)
+#TIVIBUL-GIZLE:videostarsicilia  Video Star Tv Sicilia (yayın bulunamadı)
+#TIVIBUL-GIZLE:videotouring  Video Touring Tv (yayın bulunamadı)
+#TIVIBUL-GIZLE:videolina  Videolina (yayın bulunamadı)
+#TIVIBUL-GIZLE:videolinasardegna.it  Videolina Sardegna (yayın bulunamadı)
+#TIVIBUL-GIZLE:visualradio.it  Visual Radio (yayın bulunamadı)
+#TIVIBUL-GIZLE:vuemme  Vuemme Tv (yayın bulunamadı)
+#TIVIBUL-GIZLE:webcom  Webcom Tv (yayın bulunamadı)
+#TIVIBUL-GIZLE:yvii  Yvii Tv (yayın bulunamadı)
+#TIVIBUL-GIZLE:zerounomusic  Zerouno Tv Music (yayın bulunamadı)
