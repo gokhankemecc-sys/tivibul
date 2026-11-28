@@ -1,0 +1,32 @@
+#EXTM3U
+# TiviBul - Slovakya ek kanal listesi
+# Yalnızca yayıncıların kendi sitelerinde veya resmi YouTube kanallarında herkese açık sundukları yayınlar.
+# Güncelleme: 2026-11-28
+
+# Kaynak: site http://www.tvmyjava.sk/
+#EXTINF:-1 tvg-id="TVMyjava.sk" tvg-name="TV Myjava" tvg-logo="https://i.imgur.com/9f9VmvF.png" group-title="General",TV Myjava
+https://cdnsk003.panaccess.com/local/TV_MYJAVA_DC/index.m3u8
+
+# Kaynak: site http://www.tvpoprad.sk/
+#EXTINF:-1 tvg-id="TVPoprad.sk" tvg-name="TV Poprad" tvg-logo="https://i.imgur.com/x6ZvOp6.png" group-title="General",TV Poprad
+https://cdnsk003.panaccess.com/local/Poprad/index.m3u8
+
+# Kaynak: site https://www.tvr.sk/
+#EXTINF:-1 tvg-id="TVRuzinov.sk" tvg-name="TV Ruzinov" tvg-logo="https://i.imgur.com/bUGuntH.png" group-title="Undefined",TV Ruzinov
+https://cdnsk003.panaccess.com/local/Ruzinov/index.m3u8
+
+# ---- Yayını bulunamayan kanallar (listeden kaldırılır) ----
+#TIVIBUL-GIZLE:tvbrezova.sk  TV Brezova (aynı adres başka kanallara da verilmiş)
+#TIVIBUL-GIZLE:canalplusactioneurope.nl  Canal+ Action Europe Czechia (yayın bulunamadı)
+#TIVIBUL-GIZLE:senzi.sk  Senzi (yayın bulunamadı)
+#TIVIBUL-GIZLE:tvlocall.sk  TV LocAll (yayın bulunamadı)
+#TIVIBUL-GIZLE:tvcentral.sk  TV Central (yayın bulunamadı)
+#TIVIBUL-GIZLE:tvsen.sk  TV Sen (aynı adres başka kanallara da verilmiş)
+#TIVIBUL-GIZLE:tvraj.sk  TV Raj (yayın bulunamadı)
+#TIVIBUL-GIZLE:tvstaratura.sk  TV Stara Tura (aynı adres başka kanallara da verilmiş)
+#TIVIBUL-GIZLE:tvseverka.sk  TV Severka (yayın bulunamadı)
+#TIVIBUL-GIZLE:tvskalica.sk  TV Skalica (yayın bulunamadı)
+#TIVIBUL-GIZLE:tvvega.sk  TV Vega (yayın bulunamadı)
+#TIVIBUL-GIZLE:tvvita.sk  TV Vita (yayın bulunamadı)
+#TIVIBUL-GIZLE:viotv.sk  VIO TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:regiotv.sk  Regio TV (yayın bulunamadı)
