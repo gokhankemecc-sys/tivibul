@@ -1,0 +1,20 @@
+#EXTM3U
+# TiviBul - Danimarka ek kanal listesi
+# Yalnızca yayıncıların kendi sitelerinde veya resmi YouTube kanallarında herkese açık sundukları yayınlar.
+# Güncelleme: 2026-11-28
+
+# Kaynak: site https://www.ktotv.com/
+#EXTINF:-1 tvg-id="KTO.fr" tvg-name="KTO" tvg-logo="https://i.imgur.com/EY6TsdV.png" group-title="Religious",KTO
+https://livekto.akamaized.net/hls/live/20000018/ktotv/master.m3u8
+
+# ---- Yayını bulunamayan kanallar (listeden kaldırılır) ----
+#TIVIBUL-GIZLE:deungemodre.se  De unge modre (yayın bulunamadı)
+#TIVIBUL-GIZLE:breinholts.se  Breinholts (yayın bulunamadı)
+#TIVIBUL-GIZLE:crazyexgirlfriend.se  Crazy Ex-Girlfriend DK (yayın bulunamadı)
+#TIVIBUL-GIZLE:detseneshowmedchristianfuhlendorff.se  Det sene show med Christian Fuhlendorff (yayın bulunamadı)
+#TIVIBUL-GIZLE:dr1.dk  DR1 (canlı yayın değil (kayıtlı video ya da açılmıyor))
+#TIVIBUL-GIZLE:dr2.dk  DR2 (canlı yayın değil (kayıtlı video ya da açılmıyor))
+#TIVIBUL-GIZLE:drramasjang.dk  DR Ramasjang (yayın bulunamadı)
+#TIVIBUL-GIZLE:kkrtv.dk  KKRtv (yayın bulunamadı)
+#TIVIBUL-GIZLE:tv2fyn.dk  TV 2 Fyn (yayın bulunamadı)
+#TIVIBUL-GIZLE:tvstorbyen.dk  TV Storbyen (yayın bulunamadı)
