@@ -1,0 +1,32 @@
+#EXTM3U
+# TiviBul - Arnavutluk ek kanal listesi
+# Yalnızca yayıncıların kendi sitelerinde veya resmi YouTube kanallarında herkese açık sundukları yayınlar.
+# Güncelleme: 2026-11-28
+
+# Kaynak: site https://euronews.al/
+#EXTINF:-1 tvg-id="EuronewsAlbania.al" tvg-name="Euronews Albania" tvg-logo="https://i.imgur.com/Skf6vdi.png" group-title="Albania",Euronews Albania
+http://80.90.86.194:1935/live/inradio/playlist.m3u8
+
+# Kaynak: YouTube araması: A2 CNN
+#EXTINF:-1 tvg-id="A2CNN.al" tvg-name="A2 CNN" tvg-logo="https://i.imgur.com/TgO3Lzi.png" group-title="News",A2 CNN
+https://www.youtube.com/channel/UCO-B2zbHROkxpMLjwQX6C8A/live
+
+# Kaynak: site https://shqiptarja.com/
+#EXTINF:-1 tvg-id="ReportTV.al" tvg-name="Report TV" tvg-logo="https://i.imgur.com/C9lM1KP.png" group-title="News",Report TV
+https://sh-stream.duckdns.org/hls/stream.m3u8
+
+# Kaynak: site https://tv7.al/
+#EXTINF:-1 tvg-id="TV7Albania.al" tvg-name="TV 7 Albania" tvg-logo="https://i.imgur.com/tL1n9mh.png" group-title="Religious",TV 7 Albania
+https://rpn3.tulixcdn.com/albaniatv/Med7-TV7Tirana/index.m3u8
+
+# ---- Yayını bulunamayan kanallar (listeden kaldırılır) ----
+#TIVIBUL-GIZLE:abcnewsalbania.al  ABC News Albania (yayın bulunamadı)
+#TIVIBUL-GIZLE:kanali7.al  Kanali 7 (yayın bulunamadı)
+#TIVIBUL-GIZLE:panoramatv.al  Panorama TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:rtsh1.al  RTSH 1 (yayın bulunamadı)
+#TIVIBUL-GIZLE:alpotv.al  Alpo TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:rtsh2.al  RTSH 2 (yayın bulunamadı)
+#TIVIBUL-GIZLE:rtshshqip.al  RTSH Shqip (yayın bulunamadı)
+#TIVIBUL-GIZLE:rtsh24.al  RTSH 24 (yayın bulunamadı)
+#TIVIBUL-GIZLE:rtshsport.al  RTSH Sport (yayın bulunamadı)
+#TIVIBUL-GIZLE:topnews.al  Top News (yayın bulunamadı)
