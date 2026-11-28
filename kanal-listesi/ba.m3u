@@ -1,0 +1,17 @@
+#EXTM3U
+# TiviBul - Bosna-Hersek ek kanal listesi
+# Yalnızca yayıncıların kendi sitelerinde veya resmi YouTube kanallarında herkese açık sundukları yayınlar.
+# Güncelleme: 2026-11-28
+
+# ---- Yayını bulunamayan kanallar (listeden kaldırılır) ----
+#TIVIBUL-GIZLE:bhrt.ba  BHRT (yayın bulunamadı)
+#TIVIBUL-GIZLE:bht1.ba  BHT 1 (yayın bulunamadı)
+#TIVIBUL-GIZLE:federalnatelevizija.ba  Federalna televizija (yayın bulunamadı)
+#TIVIBUL-GIZLE:mezzolive.fr  Mezzo Live (yayın bulunamadı)
+#TIVIBUL-GIZLE:nicktoonsadria.hr  Nicktoons Adria (yayın bulunamadı)
+#TIVIBUL-GIZLE:kanal6.ba  Kanal 6 (yayın bulunamadı)
+#TIVIBUL-GIZLE:rtvglasdrine.ba  RTV Glas Drine (yayın bulunamadı)
+#TIVIBUL-GIZLE:televizijam.ba  Televizija M (yayın bulunamadı)
+#TIVIBUL-GIZLE:supertv.ba  Super TV (Bosnia and Herzegovina) (yayın bulunamadı)
+#TIVIBUL-GIZLE:tvslonextra.ba  TV Slon Extra (yayın bulunamadı)
+#TIVIBUL-GIZLE:tntkidstv.ba  TNT Kids TV (yayın bulunamadı)
