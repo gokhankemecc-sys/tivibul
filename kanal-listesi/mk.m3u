@@ -1,0 +1,28 @@
+#EXTM3U
+# TiviBul - Kuzey Makedonya ek kanal listesi
+# Yalnızca yayıncıların kendi sitelerinde veya resmi YouTube kanallarında herkese açık sundukları yayınlar.
+# Güncelleme: 2026-11-28
+
+# ---- Yayını bulunamayan kanallar (listeden kaldırılır) ----
+#TIVIBUL-GIZLE:arenasportpremiumm2.mk  Arena Sport Premium M2 (yayın bulunamadı)
+#TIVIBUL-GIZLE:arenasportpremiumm1.mk  Arena Sport Premium M1 (yayın bulunamadı)
+#TIVIBUL-GIZLE:arenasportpremiumm3.mk  Arena Sport Premium M3 (yayın bulunamadı)
+#TIVIBUL-GIZLE:alsat.mk  Alsat (yayın bulunamadı)
+#TIVIBUL-GIZLE:mnetinfo.mk  M-Net Info (yayın bulunamadı)
+#TIVIBUL-GIZLE:mnetkids.mk  M-Net Kids (yayın bulunamadı)
+#TIVIBUL-GIZLE:mnetsport.mk  M-Net Sport (yayın bulunamadı)
+#TIVIBUL-GIZLE:mnethd.mk  M-Net HD (yayın bulunamadı)
+#TIVIBUL-GIZLE:mrt2.mk  MRT 2 (yayın bulunamadı)
+#TIVIBUL-GIZLE:mrt1sat.mk  MRT Sat (yayın bulunamadı)
+#TIVIBUL-GIZLE:mrt2sat.mk  MRT 2 Sat (yayın bulunamadı)
+#TIVIBUL-GIZLE:mrtsobraniskikanal.mk  MRT Sobraniski kanal (yayın bulunamadı)
+#TIVIBUL-GIZLE:mrt1.mk  MRT1 (yayın bulunamadı)
+#TIVIBUL-GIZLE:mrt4.mk  MRT4 (yayın bulunamadı)
+#TIVIBUL-GIZLE:mrt3.mk  MRT3 (yayın bulunamadı)
+#TIVIBUL-GIZLE:mrt5.mk  MRT5 (yayın bulunamadı)
+#TIVIBUL-GIZLE:suteltv.mk  Sutel TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:starplustelevizija.mk  Star Plus Televizija (yayın bulunamadı)
+#TIVIBUL-GIZLE:tvera.mk  TV ERA (yayın bulunamadı)
+#TIVIBUL-GIZLE:tvshenja.mk  TV Shenja (yayın bulunamadı)
+#TIVIBUL-GIZLE:mtm.mk  MTM (yayın bulunamadı)
+#TIVIBUL-GIZLE:zona m1  ЗОНА М1 ТВ (yayın bulunamadı)
