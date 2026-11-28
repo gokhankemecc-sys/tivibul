@@ -35,13 +35,13 @@ function webPlay({ title, subtitle, streams }) {
       if (idx >= streams.length) return cleanup({ ok: false, failed });
       msg.textContent = `Açılıyor… (kaynak ${idx + 1}/${streams.length})`;
       clearTimeout(timer);
-      timer = setTimeout(next, 15000);
+      timer = setTimeout(next, 40000); // bazı sunucular yayın listesini 10+ sn geç veriyor
       const url = streams[idx].url;
       // iPhone/Safari: tarayıcının kendi HLS oynatıcısı (CORS kısıtı yok, pil dostu)
       const nativeHls = !!video.canPlayType('application/vnd.apple.mpegurl');
       if (location.protocol === 'https:' && url.startsWith('http:')) { next(); return; } // güvenli sayfada http yayın açılamaz
       if (!nativeHls && window.Hls && Hls.isSupported() && !/\.(mp4|webm)(\?|$)/i.test(url)) {
-        hls = new Hls();
+        hls = new Hls({ manifestLoadingTimeOut: 30000, manifestLoadingMaxRetry: 3, levelLoadingTimeOut: 30000, levelLoadingMaxRetry: 6, fragLoadingTimeOut: 30000, fragLoadingMaxRetry: 6 });
         hls.on(Hls.Events.ERROR, (_e, d) => { if (d.fatal && !played) next(); });
         hls.loadSource(url);
         hls.attachMedia(video);

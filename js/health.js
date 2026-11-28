@@ -48,7 +48,7 @@ export async function checkList(channels, onResult, onDone) {
       const direct = items.map((it, j) => [it, j]).filter(([it]) => !isYouTube(it.url));
       const yt = items.map((it, j) => [it, j]).filter(([it]) => isYouTube(it.url));
       await Promise.all([
-        direct.length ? P.probe({ items: direct.map(([it]) => it), timeout: 8000 })
+        direct.length ? P.probe({ items: direct.map(([it]) => it), timeout: 15000 })
           .then(r => (r.results || []).forEach((ok, k) => (res[direct[k][1]] = !!ok))).catch(() => {}) : null,
         ...yt.map(([it, j]) => resolve(it.url).then(r => (res[j] = !!r.live)))
       ]);

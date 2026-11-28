@@ -1,7 +1,7 @@
 // TiviBul PWA service worker: uygulama dosyalarını önbelleğe alır, internet yokken de açılır.
 // Uygulama dosyaları için önce ağ, olmazsa önbellek kullanılır (yeni sürüm hemen gelsin diye).
 // Kanal listeleri, yayınlar ve başka sitelerin istekleri önbelleğe alınmaz.
-const CACHE = 'tivibul-v2';
+const CACHE = 'tivibul-v3';
 const SHELL = [
   './', 'index.html', 'app.css', 'manifest.webmanifest', 'vendor/hls.min.js',
   'js/app.js', 'js/config.js', 'js/epg.js', 'js/health.js', 'js/lists.js', 'js/m3u.js', 'js/net.js',
