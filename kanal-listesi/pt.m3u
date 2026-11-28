@@ -1,0 +1,72 @@
+#EXTM3U
+# TiviBul - Portekiz ek kanal listesi
+# Yalnızca yayıncıların kendi sitelerinde veya resmi YouTube kanallarında herkese açık sundukları yayınlar.
+# Güncelleme: 2026-11-28
+
+# Kaynak: site https://live.adburaca.org/
+#EXTINF:-1 tvg-id="ADBTV.pt" tvg-name="ADB TV" tvg-logo="https://i.ibb.co/HGfTJwt/ADBTV.jpg" group-title="Religious",ADB TV
+https://adbtvstream.b-cdn.net/adbtv/adbtv/playlist.m3u8
+
+# Kaynak: site https://www.ktotv.com/
+#EXTINF:-1 tvg-id="KTO.fr" tvg-name="KTO" tvg-logo="https://i.imgur.com/EY6TsdV.png" group-title="Religious",KTO
+https://livekto.akamaized.net/hls/live/20000018/ktotv/master.m3u8
+
+# Kaynak: site https://kuriakos-kids.com/
+#EXTINF:-1 tvg-id="KuriakosKids.pt" tvg-name="Kuriakos Kids" tvg-logo="https://i.imgur.com/SRX6EPY.png" group-title="Animation;Kids;Religious",Kuriakos Kids
+https://w2.manasat.com:443/kkids/smil:kkids.smil/playlist.m3u8
+
+# Kaynak: site http://www.igreja-online.co.uk/
+#EXTINF:-1 tvg-id="ManaChurchOnline.pt" tvg-name="Mana Church Online" tvg-logo="https://i.imgur.com/FRDJSim.png" group-title="Religious",Mana Church Online
+https://w2.manasat.com:443/church-online/smil:church-online.smil/playlist.m3u8
+
+# Kaynak: site http://cirkev-online.sk/
+#EXTINF:-1 tvg-id="ManaCirkevOnline.pt" tvg-name="Mana Cirkev Online" tvg-logo="https://i.imgur.com/tYhXeRq.png" group-title="Religious",Mana Cirkev Online
+https://w2.manasat.com:443/cirkev-online/smil:cirkev-online.smil/playlist.m3u8
+
+# Kaynak: site http://www.iglesia-online.es/
+#EXTINF:-1 tvg-id="ManaIglesiaOnline.pt" tvg-name="Mana Iglesia Online" tvg-logo="https://i.imgur.com/0IUvfcJ.png" group-title="Religious",Mana Iglesia Online
+https://w2.manasat.com:443/iglesia-online/smil:iglesia-online.smil/playlist.m3u8
+
+# Kaynak: site http://eglise-online.tv/
+#EXTINF:-1 tvg-id="ManaEgliseOnline.pt" tvg-name="Mana Eglise Online" tvg-logo="https://i.imgur.com/xQYly8O.png" group-title="Religious",Mana Eglise Online
+https://w2.manasat.com:443/eglise-online/smil:eglise-online.smil/playlist.m3u8
+
+# ---- Yayını bulunamayan kanallar (listeden kaldırılır) ----
+#TIVIBUL-GIZLE:cartoonnetworkwesterneurope.uk  Cartoon Network Western Europe Portugal (yayın bulunamadı)
+#TIVIBUL-GIZLE:dazn1.uk  DAZN 1 Portugal (yayın bulunamadı)
+#TIVIBUL-GIZLE:axn.pt  AXN (Portugal) (yayın bulunamadı)
+#TIVIBUL-GIZLE:axnwhite.us  AXN White (United States) Portugal (yayın bulunamadı)
+#TIVIBUL-GIZLE:eurosport1.fr  Eurosport 1 Portugal (yayın bulunamadı)
+#TIVIBUL-GIZLE:eurosport2.fr  Eurosport 2 Portugal (yayın bulunamadı)
+#TIVIBUL-GIZLE:disneychannel.pt  Disney Channel (Portugal) (yayın bulunamadı)
+#TIVIBUL-GIZLE:famatv.pt  Famatv (yayın bulunamadı)
+#TIVIBUL-GIZLE:kuriakoscine.pt  Kuriakos Cine (yayın bulunamadı)
+#TIVIBUL-GIZLE:mcmpop.fr  MCM Pop (kapanmış (2014-10-01))
+#TIVIBUL-GIZLE:manatserkovonlayn.pt  Mana Tserkov' Onlayn (yayın bulunamadı)
+#TIVIBUL-GIZLE:mcmtop.fr  MCM Top (France) (yayın bulunamadı)
+#TIVIBUL-GIZLE:rtpacores.pt  RTP Acores (canlı yayın değil (kayıtlı video ya da açılmıyor))
+#TIVIBUL-GIZLE:npcradioetv.pt  NPC Radio e TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:rtp1.pt  RTP 1 (yayın bulunamadı)
+#TIVIBUL-GIZLE:rtpmadeira.pt  RTP Madeira SD (canlı yayın değil (kayıtlı video ya da açılmıyor))
+#TIVIBUL-GIZLE:rtp2.pt  RTP 2 (yayın bulunamadı)
+#TIVIBUL-GIZLE:rtpafrica.pt  RTP África (yayın bulunamadı)
+#TIVIBUL-GIZLE:rtpmemoria.pt  RTP Memoria (yayın bulunamadı)
+#TIVIBUL-GIZLE:rtp3.pt  RTP3 (yayın bulunamadı)
+#TIVIBUL-GIZLE:rtpnoticias.pt  RTP Noticias (yayın bulunamadı)
+#TIVIBUL-GIZLE:sic.pt  SIC (yayın bulunamadı)
+#TIVIBUL-GIZLE:sicnoticias.pt  SIC Noticias (yayın bulunamadı)
+#TIVIBUL-GIZLE:sicmulher.pt  SIC Mulher (yayın bulunamadı)
+#TIVIBUL-GIZLE:sicaltadefinicao.pt  SIC Alta Definicao (yayın bulunamadı)
+#TIVIBUL-GIZLE:sporttvplus.pt  Sport TV+ (ücretli kanal)
+#TIVIBUL-GIZLE:sporttv1.pt  Sport TV1 (ücretli kanal)
+#TIVIBUL-GIZLE:sporttv2.pt  Sport TV2 (ücretli kanal)
+#TIVIBUL-GIZLE:sporttv5.pt  Sport TV5 (ücretli kanal)
+#TIVIBUL-GIZLE:sporttv6.pt  Sport TV6 (ücretli kanal)
+#TIVIBUL-GIZLE:sporttv7.pt  Sport TV7 (ücretli kanal)
+#TIVIBUL-GIZLE:sicradical.pt  SIC Radical (yayın bulunamadı)
+#TIVIBUL-GIZLE:starchannel.pt  Star Channel (Portugal) (yayın bulunamadı)
+#TIVIBUL-GIZLE:sicreplay.pt  SIC Replay (yayın bulunamadı)
+#TIVIBUL-GIZLE:starcomedy.pt  Star Comedy (yayın bulunamadı)
+#TIVIBUL-GIZLE:starcrime.pt  Star Crime (Portugal) (yayın bulunamadı)
+#TIVIBUL-GIZLE:starlife.pt  Star Life (Portugal) (yayın bulunamadı)
+#TIVIBUL-GIZLE:starmovies.pt  Star Movies (Portugal) (yayın bulunamadı)
