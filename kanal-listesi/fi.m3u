@@ -1,0 +1,25 @@
+#EXTM3U
+# TiviBul - Finlandiya ek kanal listesi
+# Yalnızca yayıncıların kendi sitelerinde veya resmi YouTube kanallarında herkese açık sundukları yayınlar.
+# Güncelleme: 2026-11-28
+
+# Kaynak: site→YouTube http://www.wortv.fi/
+#EXTINF:-1 tvg-id="WorTV.fi" tvg-name="Wör TV" tvg-logo="https://i.imgur.com/P9O1jo0.png" group-title="Finland",Wör TV
+https://www.youtube.com/channel/UCQ36NJ8-XNhBDvSSsh8gS2Q/live
+
+# ---- Yayını bulunamayan kanallar (listeden kaldırılır) ----
+#TIVIBUL-GIZLE:liv.fi  Liv (yayın bulunamadı)
+#TIVIBUL-GIZLE:jim.fi  Jim (yayın bulunamadı)
+#TIVIBUL-GIZLE:mtvava.fi  MTV Ava (yayın bulunamadı)
+#TIVIBUL-GIZLE:nationalgeographic.fi  National Geographic (Finland) (yayın bulunamadı)
+#TIVIBUL-GIZLE:rakutentvactionmovies.es  Rakuten TV Action Movies Finland (yayın bulunamadı)
+#TIVIBUL-GIZLE:rakutentvcomedymovies.es  Rakuten TV Comedy Movies Finland (yayın bulunamadı)
+#TIVIBUL-GIZLE:rakutentvdramamovies.es  Rakuten TV Drama Movies Finland (yayın bulunamadı)
+#TIVIBUL-GIZLE:nopolanews.fi  Nopola News (yayın bulunamadı)
+#TIVIBUL-GIZLE:rakutentvfamilymovies.es  Rakuten TV Family Movies Finland (yayın bulunamadı)
+#TIVIBUL-GIZLE:rakutentvnordicfilms.es  Rakuten TV Nordic Films (yayın bulunamadı)
+#TIVIBUL-GIZLE:rakutentvtopmovies.es  Rakuten TV Top Movies Finland (yayın bulunamadı)
+#TIVIBUL-GIZLE:tv5.fi  TV5 Finland (yayın bulunamadı)
+#TIVIBUL-GIZLE:viaplaytv.fi  Viaplay TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:sundomtv.fi  Sundom TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:ylex.fi  YleX (yayın bulunamadı)
