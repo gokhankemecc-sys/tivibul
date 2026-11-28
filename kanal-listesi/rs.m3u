@@ -1,0 +1,10 @@
+#EXTM3U
+# TiviBul - Sırbistan ek kanal listesi
+# Yalnızca yayıncıların kendi sitelerinde veya resmi YouTube kanallarında herkese açık sundukları yayınlar.
+# Güncelleme: 2026-11-28
+
+# ---- Yayını bulunamayan kanallar (listeden kaldırılır) ----
+#TIVIBUL-GIZLE:redtv.rs  Red TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:rtvbap.rs  RTV Bap (yayın bulunamadı)
+#TIVIBUL-GIZLE:eurosport1.fr  Eurosport 1 Serbia (yayın bulunamadı)
+#TIVIBUL-GIZLE:soskanalplus.rs  SOS Kanal Plus (yayın bulunamadı)
