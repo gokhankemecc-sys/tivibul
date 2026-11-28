@@ -1,0 +1,22 @@
+#EXTM3U
+# TiviBul - Romanya ek kanal listesi
+# Yalnızca yayıncıların kendi sitelerinde veya resmi YouTube kanallarında herkese açık sundukları yayınlar.
+# Güncelleme: 2026-11-28
+
+# Kaynak: site https://www.radioiasi.ro/
+#EXTINF:-1 tvg-id="RadioRomaniaIasi.ro" tvg-name="Radio Romania Iasi (576i)" tvg-logo="https://www.radioiasi.ro/wp-content/themes/radioiasi/images/custom/logo-iasi.svg" group-title="General;Music",Radio Romania Iasi (576i)
+https://stream3.srr.ro/live/radio-iasi/playlist.m3u8
+
+# ---- Yayını bulunamayan kanallar (listeden kaldırılır) ----
+#TIVIBUL-GIZLE:angelustv.ro  Angelus TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:bihortv.ro  Bihor TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:disneychannel.bg  Disney Channel (Bulgaria) (576i) (yayın bulunamadı)
+#TIVIBUL-GIZLE:filmboxplusemotion.pl  FILMBOX+ Emotion Romania (yayın bulunamadı)
+#TIVIBUL-GIZLE:discomix.ro  Disco Mix (576i) (yayın bulunamadı)
+#TIVIBUL-GIZLE:iasitvlife.ro  IasiTV Life (yayın bulunamadı)
+#TIVIBUL-GIZLE:quantumtv.ro  Quantum TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:moozdance.ro  Mooz Dance HD (1080i) (yayın bulunamadı)
+#TIVIBUL-GIZLE:radioromaniaresita.ro  Radio Romania Resita (yayın bulunamadı)
+#TIVIBUL-GIZLE:shopontv.ro  Shop On TV (576i) (yayın bulunamadı)
+#TIVIBUL-GIZLE:radiozu.ro  Radio ZU (yayın bulunamadı)
+#TIVIBUL-GIZLE:tvsud.ro  TV SUD (yayın bulunamadı)
