@@ -1,0 +1,52 @@
+#EXTM3U
+# TiviBul - Fransa ek kanal listesi
+# Yalnızca yayıncıların kendi sitelerinde veya resmi YouTube kanallarında herkese açık sundukları yayınlar.
+# Güncelleme: 2026-11-28
+
+# Kaynak: site→YouTube https://www.radiofrance.fr/franceinter
+#EXTINF:-1 tvg-id="FranceInter.fr" tvg-name="France Inter" tvg-logo="https://i.imgur.com/d9Ncl8m.png" group-title="France",France Inter
+https://www.youtube.com/channel/UCJldRgT_D7Am-ErRHQZ90uw/live
+
+# Kaynak: site https://www.ktotv.com/
+#EXTINF:-1 tvg-id="KTO.fr" tvg-name="KTO" tvg-logo="https://i.imgur.com/EY6TsdV.png" group-title="Religious",KTO
+https://livekto.akamaized.net/hls/live/20000018/ktotv/master.m3u8
+
+# ---- Yayını bulunamayan kanallar (listeden kaldırılır) ----
+#TIVIBUL-GIZLE:20minutestv.fr  20 Minutes TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:africanews.cg  Africanews (yayın bulunamadı)
+#TIVIBUL-GIZLE:africa24sport.fr  Africa 24 Sport (yayın bulunamadı)
+#TIVIBUL-GIZLE:africa24.fr  Africa 24 (yayın bulunamadı)
+#TIVIBUL-GIZLE:africa24english.fr  Africa 24 English (yayın bulunamadı)
+#TIVIBUL-GIZLE:alpedhueztv.fr  Alpe d'Huez TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:artefrench.fr  Arte (yayın bulunamadı)
+#TIVIBUL-GIZLE:canalj.fr  Canal J (yayın bulunamadı)
+#TIVIBUL-GIZLE:canalplus.fr  Canal+ (yayın bulunamadı)
+#TIVIBUL-GIZLE:cineplusclassic.fr  Cine+ Classic (yayın bulunamadı)
+#TIVIBUL-GIZLE:cineplusfrisson.fr  Cine+ Frisson (yayın bulunamadı)
+#TIVIBUL-GIZLE:disneyjr.fr  Disney Jr. (France) (kapanmış (2024-12-31))
+#TIVIBUL-GIZLE:clubbingtv.us  Clubbing TV France (yayın bulunamadı)
+#TIVIBUL-GIZLE:disneychannel.fr  Disney Channel (France) (yayın bulunamadı)
+#TIVIBUL-GIZLE:comedieplus.fr  Comedie+ (yayın bulunamadı)
+#TIVIBUL-GIZLE:eurosport.fr  Eurosport (yayın bulunamadı)
+#TIVIBUL-GIZLE:mcmpop.fr  MCM Pop (kapanmış (2014-10-01))
+#TIVIBUL-GIZLE:gong.fr  Gong (yayın bulunamadı)
+#TIVIBUL-GIZLE:francophonie24.fr  Francophonie24 (yayın bulunamadı)
+#TIVIBUL-GIZLE:mcmtop.fr  MCM Top (France) (yayın bulunamadı)
+#TIVIBUL-GIZLE:littoralfmtv.fr  Littoral FM TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:montecarlodigitaltelevision.fr  Monte Carlo Digital Television (yayın bulunamadı)
+#TIVIBUL-GIZLE:nrjhits.fr  NRJ Hits (yayın bulunamadı)
+#TIVIBUL-GIZLE:syfy.fr  Syfy (kapanmış (2026-03-17))
+#TIVIBUL-GIZLE:publicsenat.fr  Public Sénat (yayın bulunamadı)
+#TIVIBUL-GIZLE:museumtvfrench.fr  Museum TV French (yayın bulunamadı)
+#TIVIBUL-GIZLE:tivi5monde.fr  TiVi5 Monde (yayın bulunamadı)
+#TIVIBUL-GIZLE:telegohelle.fr  TeleGohelle (yayın bulunamadı)
+#TIVIBUL-GIZLE:tv5mondefrancebelgiumswitzerland.fr  TV5 Monde FBS (yayın bulunamadı)
+#TIVIBUL-GIZLE:tvmonaco.mc  TV Monaco (yayın bulunamadı)
+#TIVIBUL-GIZLE:moselletv.fr  Moselle TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:tv5mondelatinamerica.fr  TV5Monde Latin America (yayın bulunamadı)
+#TIVIBUL-GIZLE:tv5mondestyle.fr  TV5Monde Style (yayın bulunamadı)
+#TIVIBUL-GIZLE:tv5mondepacific.fr  TV5Monde Pacific (yayın bulunamadı)
+#TIVIBUL-GIZLE:tv78.fr  TV78 (yayın bulunamadı)
+#TIVIBUL-GIZLE:tvr.fr  TVR (France) (yayın bulunamadı)
+#TIVIBUL-GIZLE:viaoccitanie.fr  ViaOccitanie (yayın bulunamadı)
+#TIVIBUL-GIZLE:tzik.fr  TZiK (yayın bulunamadı)
