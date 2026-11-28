@@ -2,7 +2,7 @@
 // akış halinde açar ve kanallarla adlarına göre eşleştirir (masaüstüyle aynı mantık).
 
 import { nameKey } from './m3u.js';
-import { getBytes, canBypassCors } from './net.js';
+import { getBytes, canBypassCors, expoCall } from './net.js';
 import { idbGet, idbSet } from './store.js';
 import { loadList } from './lists.js';
 
@@ -17,7 +17,7 @@ const SUFFIX_TO_CODE = { uk: 'gb' };
 const PAST_MS = 3 * 3600e3, FUTURE_MS = 30 * 3600e3, TTL_MS = 12 * 3600e3;
 
 // Rehber sunucusu tarayıcı isteklerine (CORS) kapalı: yalnızca uygulama/Expo içinde çalışır
-export const supported = canBypassCors && typeof DecompressionStream !== 'undefined' && typeof TextDecoderStream !== 'undefined';
+export const supported = canBypassCors && (!!expoCall || (typeof DecompressionStream !== 'undefined' && typeof TextDecoderStream !== 'undefined'));
 
 function decode(s) {
   return s
@@ -110,6 +110,19 @@ export function getEpg(code, force = false) {
     const list = await loadList(code);
     const files = filesForList(code, list.channels || []);
     if (!files.length) return { time: Date.now(), programmes: {}, matched: 0, none: true };
+    // Expo: rehber dosyaları Expo tarafında indirilip ayrıştırılır, yalnızca bu listenin programları gelir
+    if (expoCall) {
+      try {
+        const chans = (list.channels || []).map(c => ({ id: c.id, name: c.name, tvgId: c.tvgId }));
+        const r = await expoCall('epg', { files, channels: chans }, 240000);
+        if (!r.matched && cached) return cached;
+        const data = { time: Date.now(), programmes: r.programmes || {}, matched: r.matched || 0 };
+        await idbSet(key, data);
+        return data;
+      } catch {
+        return cached || { time: Date.now(), programmes: {}, matched: 0, failed: true };
+      }
+    }
     const guide = {};
     let ok = false;
     for (const f of files) { try { await fetchGuide(f, guide); ok = true; } catch {} }

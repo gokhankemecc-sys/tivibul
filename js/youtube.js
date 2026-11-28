@@ -1,6 +1,6 @@
 // YouTube canlı yayınları: kanalın o anki canlı videosunu bulur ve resmi
 // gömülü oynatıcıda açar (yayın adresi YouTube'dan çıkarılmaz).
-import { getText, canBypassCors } from './net.js';
+import { getText, canBypassCors, expoCall } from './net.js';
 
 export const isYouTube = url => /(^|\.)youtube\.com\/|youtu\.be\//.test(url || '');
 
@@ -13,6 +13,11 @@ export async function resolve(url) {
   if (!canBypassCors) {
     const cid = /channel\/(UC[\w-]{22})/.exec(url);
     return cid ? { live: true, videoId: 'live_stream?channel=' + cid[1], unknown: true } : { live: false };
+  }
+  // Expo: sayfa Expo tarafında okunur, buraya yalnızca sonuç gelir (1,4 MB'lık sayfa WebView'ı kilitliyordu)
+  if (expoCall) {
+    try { const r = await expoCall('ytlive', { path: m[1] }, 20000); return { live: !!r.live, videoId: r.videoId || null }; }
+    catch { return { live: false, error: true }; }
   }
   try {
     // youtube.com tarayıcı isteklerine (CORS) izin vermiyor: yerel ağ katmanı kullanılır

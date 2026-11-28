@@ -28,6 +28,9 @@ function bridgeCall(type, payload, timeout) {
   });
 }
 
+// Expo tarafında yapılan ağır işler (YouTube canlı kontrolü, yayın akışı): sayfaya yalnızca küçük sonuç gelir
+export const expoCall = RN ? (type, payload, timeout = 60000) => bridgeCall(type, payload, timeout) : null;
+
 // Yerel HTTP katmanı var mı? (Capacitor ya da Expo köprüsü)
 const hasNativeHttp = !!(CapHttp || RN);
 
