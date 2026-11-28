@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TiviBul bağlantı testi</title>
+<style>
+  body { margin: 0; padding: 16px; background: #0f1115; color: #e8ebf0; font: 15px/1.4 -apple-system, system-ui, sans-serif; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .muted { color: #8b93a1; font-size: 13px; }
+  .net { background: #1e232c; border-radius: 12px; padding: 10px 12px; margin: 12px 0; font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  td { padding: 9px 4px; border-bottom: 1px solid #2a303b; vertical-align: top; font-size: 14px; }
+  td.s { width: 30px; font-size: 18px; }
+  .k { font-weight: 600; }
+  .d { color: #8b93a1; font-size: 12px; word-break: break-all; }
+  button { width: 100%; margin-top: 14px; padding: 12px; border: 0; border-radius: 12px; background: #e3302f; color: #fff; font-size: 16px; font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>TiviBul bağlantı testi</h1>
+<div class="muted">Bu sayfayı <b>mobil veriyle</b> açın (Wi-Fi kapalı). Bitince ekran görüntüsü alın.</div>
+<div class="net" id="net">Bağlantı bilgisi alınıyor…</div>
+<table id="t"></table>
+<button id="again">Tekrar test et</button>
+<script>
+const TESTS = [
+  ['ATV', 'https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_1080p.m3u8'],
+  ['A Haber', 'https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/ahaber/ahaber.m3u8'],
+  ['NOW', 'https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv.m3u8'],
+  ['FB TV (https)', 'https://1hskrdto.rocketcdn.com/fenerbahcetv.smil/playlist.m3u8'],
+  ['TRT 1', 'https://tv-trt1.medya.trt.com.tr/master.m3u8'],
+  ['Kanal D', 'https://demiroren.daioncdn.net/kanald/kanald.m3u8?app=kanald_web&ce=3'],
+  ['Show Türk', 'https://ciner.daioncdn.net/showturk/showturk.m3u8?app=web'],
+  ['TVNET', 'https://tvnet-live.lg.mncdn.com/tvnet-live/tvnet/playlist.m3u8']
+];
+const $ = s => document.querySelector(s);
+async function timed(url, ms = 12000) {
+  const ctrl = new AbortController(); const t0 = performance.now();
+  const timer = setTimeout(() => ctrl.abort(), ms);
+  try {
+    const r = await fetch(url, { signal: ctrl.signal, cache: 'no-store' });
+    const body = await r.arrayBuffer();
+    return { ok: r.ok, status: r.status, ms: Math.round(performance.now() - t0), bytes: body.byteLength, text: new TextDecoder().decode(body.slice(0, 20000)), url: r.url };
+  } catch (e) {
+    return { ok: false, status: e.name === 'AbortError' ? 'zaman aşımı' : 'bağlanamadı (' + e.message + ')', ms: Math.round(performance.now() - t0) };
+  } finally { clearTimeout(timer); }
+}
+const firstUri = (txt, base) => { const l = txt.split(/\r?\n/).find(x => x && !x.startsWith('#')); return l ? new URL(l.trim(), base).toString() : null; };
+async function test(name, url, row) {
+  const put = (s, msg) => { row.innerHTML = `<td class="s">${s}</td><td><div class="k">${name}</div><div class="d">${msg}</div></td>`; };
+  put('⏳', 'deneniyor…');
+  const a = await timed(url);
+  if (!a.ok) return put('❌', `liste: ${a.status} (${a.ms} ms)`);
+  let txt = a.text, base = a.url, steps = [`liste ${a.status} ${a.ms} ms`];
+  if (/#EXT-X-STREAM-INF/.test(txt)) {
+    const v = firstUri(txt, base);
+    const b = await timed(v);
+    if (!b.ok) return put('❌', steps.concat(`alt liste: ${b.status} (${b.ms} ms)`).join(' · '));
+    steps.push(`alt liste ${b.ms} ms`); txt = b.text; base = b.url;
+  }
+  const seg = firstUri(txt, base);
+  if (!seg) return put('⚠️', steps.concat('parça yok').join(' · '));
+  const c = await timed(seg, 15000);
+  if (!c.ok) return put('❌', steps.concat(`video parçası: ${c.status} (${c.ms} ms)`).join(' · '));
+  const kbps = Math.round((c.bytes * 8) / Math.max(1, c.ms));
+  put('✅', steps.concat(`video parçası ${Math.round(c.bytes / 1024)} KB, ${c.ms} ms (~${kbps} kbit/s)`).join(' · '));
+}
+async function run() {
+  $('#t').innerHTML = TESTS.map(() => '<tr></tr>').join('');
+  const rows = [...document.querySelectorAll('#t tr')];
+  fetch('https://ipinfo.io/json').then(r => r.json()).then(j => {
+    $('#net').innerHTML = `Ağ: <b>${j.org || '?'}</b><br>IP: ${j.ip} · ${j.city || ''} · ${navigator.connection ? navigator.connection.effectiveType || '' : ''}`;
+  }).catch(() => ($('#net').textContent = 'Ağ bilgisi alınamadı'));
+  for (let i = 0; i < TESTS.length; i++) await test(TESTS[i][0], TESTS[i][1], rows[i]);
+}
+$('#again').onclick = run;
+run();
+</script>
+</body>
+</html>
