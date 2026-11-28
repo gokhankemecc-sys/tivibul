@@ -1,0 +1,43 @@
+#EXTM3U
+# TiviBul - İsviçre ek kanal listesi
+# Yalnızca yayıncıların kendi sitelerinde veya resmi YouTube kanallarında herkese açık sundukları yayınlar.
+# Güncelleme: 2026-11-28
+
+# Kaynak: site https://www.ktotv.com/
+#EXTINF:-1 tvg-id="KTO.fr" tvg-name="KTO" tvg-logo="https://i.imgur.com/EY6TsdV.png" group-title="Religious",KTO
+https://livekto.akamaized.net/hls/live/20000018/ktotv/master.m3u8
+
+# Kaynak: site https://www.go-tv.org/it/
+#EXTINF:-1 tvg-id="GOTVCanale163.it" tvg-name="GO-TV Canale 163" tvg-logo="https://i.imgur.com/11V0QSp.png" group-title="General",GO-TV Canale 163
+https://64b16f23efbee.streamlock.net:443/gooo/gooo/playlist.m3u8
+
+# ---- Yayını bulunamayan kanallar (listeden kaldırılır) ----
+#TIVIBUL-GIZLE:cartoonnetworkcee.uk  Cartoon Network CEE Germany (yayın bulunamadı)
+#TIVIBUL-GIZLE:couleur3.ch  Couleur 3 (yayın bulunamadı)
+#TIVIBUL-GIZLE:canal9.ch  Canal 9 (yayın bulunamadı)
+#TIVIBUL-GIZLE:clubbingtv.us  Clubbing TV France (yayın bulunamadı)
+#TIVIBUL-GIZLE:disneychannel.fr  Disney Channel (France) (yayın bulunamadı)
+#TIVIBUL-GIZLE:mcmpop.fr  MCM Pop (kapanmış (2014-10-01))
+#TIVIBUL-GIZLE:lovetheplanet.es  Love The Planet DE (yayın bulunamadı)
+#TIVIBUL-GIZLE:lemanbleu.ch  Leman Bleu (yayın bulunamadı)
+#TIVIBUL-GIZLE:mcmtop.fr  MCM Top (France) (yayın bulunamadı)
+#TIVIBUL-GIZLE:frasierberuhmtegaste.de  Frasier: Beruhmte Gaste (yayın bulunamadı)
+#TIVIBUL-GIZLE:nickjr.de  Nick Jr. (Germany) (yayın bulunamadı)
+#TIVIBUL-GIZLE:nickschweiz.ch  Nick Schweiz (yayın bulunamadı)
+#TIVIBUL-GIZLE:plutotvcomedytherapie.de  Pluto TV Comedy Therapie (yayın bulunamadı)
+#TIVIBUL-GIZLE:plutotvfernegalaxien.de  Pluto TV Ferne Galaxien (yayın bulunamadı)
+#TIVIBUL-GIZLE:plutotvfranbestemamamomente.de  Pluto TV Fran: Beste Mama-Momente (yayın bulunamadı)
+#TIVIBUL-GIZLE:plutotvhistorischeserien.de  Pluto TV Historische Serien (yayın bulunamadı)
+#TIVIBUL-GIZLE:plutotvlaughsinspanish.de  Pluto TV Laughs in Spanish (yayın bulunamadı)
+#TIVIBUL-GIZLE:plutotvnordiccrime.de  Pluto TV Nordic Crime (yayın bulunamadı)
+#TIVIBUL-GIZLE:plutotvreportagen.de  Pluto TV Reportagen (yayın bulunamadı)
+#TIVIBUL-GIZLE:rakutentvfamilymovies.es  Rakuten TV Family Movies Switzerland (yayın bulunamadı)
+#TIVIBUL-GIZLE:plutotvweihnachtenimsommer.de  Pluto TV Weihnachten im Sommer (yayın bulunamadı)
+#TIVIBUL-GIZLE:plutotvworstofbundy.de  Pluto TV Worst of Bundy (yayın bulunamadı)
+#TIVIBUL-GIZLE:rhonetv.ch  Rhone TV (yayın bulunamadı)
+#TIVIBUL-GIZLE:rsila2.ch  RSI La 2 (yayın bulunamadı)
+#TIVIBUL-GIZLE:rtsinfo.ch  RTS Info (yayın bulunamadı)
+#TIVIBUL-GIZLE:rsila1.ch  RSI La 1 (yayın bulunamadı)
+#TIVIBUL-GIZLE:srf1.ch  SRF 1 (yayın bulunamadı)
+#TIVIBUL-GIZLE:telem1.ch  Tele M1 (yayın bulunamadı)
+#TIVIBUL-GIZLE:telezuri.ch  TeleZuri (yayın bulunamadı)
