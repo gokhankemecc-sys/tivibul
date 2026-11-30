@@ -30,6 +30,9 @@ export function parseM3U(text, sourceUrl) {
   // TiviBul listesindeki "#TIVIBUL-GIZLE:<kanal kimliği>" satırları: bu kanallar listeden kaldırılır
   const hide = [...text.matchAll(/^#TIVIBUL-GIZLE:\s*(\S+)/gm)].map(m => m[1].toLowerCase());
   if (hide.length) out.hide = hide;
+  // "#TIVIBUL-ENGELLE:<metin>" satırları: adresinde bu metin geçen yayınlar kullanılmaz
+  const block = [...text.matchAll(/^#TIVIBUL-ENGELLE:\s*(\S+)/gm)].map(m => m[1].toLowerCase()).filter(b => b.length > 4);
+  if (block.length) out.block = block;
   let cur = null;
   for (const raw of text.split(/\r?\n/)) {
     const line = raw.trim();
@@ -58,7 +61,9 @@ export function parseM3U(text, sourceUrl) {
 
 export function mergeEntries(entries, keepOrder = false) {
   const map = new Map();
+  const block = entries.block || [];
   for (const e of entries) {
+    if (block.length && block.some(b => e.url.toLowerCase().includes(b))) continue;
     const key = (e.tvgId && e.tvgId.split('@')[0].toLowerCase()) || nameKey(e.name);
     const k2 = nameKey(e.name);
     let ch = map.get(key) || map.get('n:' + k2);

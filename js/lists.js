@@ -109,7 +109,12 @@ async function doLoad(code, force, onUpdate) {
       const r = results[i];
       const ok = !!(r && r.length);
       if (ok) entries.push(...r);
-      if (r && r.hide) entries.hide = [...(entries.hide || []), ...r.hide]; // #TIVIBUL-GIZLE kuralları
+      // GIZLE/ENGELLE kuralları yalnızca en öncelikli kopyadan alınır; eski bir yedek kopya
+      // (ör. jsDelivr önbelleği) geri gelen kanalları yeniden gizlemesin
+      if (r && (r.hide || r.block) && !entries.hide && !entries.block) {
+        entries.hide = r.hide || [];
+        entries.block = r.block || [];
+      }
       return { url, ok };
     });
     return { entries, report };
