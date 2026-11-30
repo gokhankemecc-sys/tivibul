@@ -30,3 +30,7 @@ https://rpn3.tulixcdn.com/albaniatv/Med7-TV7Tirana/index.m3u8
 #TIVIBUL-GIZLE:rtsh24.al  RTSH 24 (yayın bulunamadı)
 #TIVIBUL-GIZLE:rtshsport.al  RTSH Sport (yayın bulunamadı)
 #TIVIBUL-GIZLE:topnews.al  Top News (yayın bulunamadı)
+
+# ---- 2026-11-30 kontrolü: açılmayan veya oynamayan kanallar ----
+#TIVIBUL-GIZLE:tvapollon.al  TV Apollon (yayın açılmadı)
+#TIVIBUL-GIZLE:zjarrtv.al  Zjarr TV (yayın açılmadı)

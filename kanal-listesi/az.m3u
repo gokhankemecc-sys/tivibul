@@ -23,3 +23,7 @@ https://xezer.tvstream.az/hls/stream/index.m3u8
 #TIVIBUL-GIZLE:medeniyyettv.az  Medeniyyet TV (yayın bulunamadı)
 #TIVIBUL-GIZLE:realtv.az  Real TV (yayın bulunamadı)
 #TIVIBUL-GIZLE:tv1.az  TV 1 (yayın bulunamadı)
+
+# ---- 2026-11-30 kontrolü: açılmayan veya oynamayan kanallar ----
+#TIVIBUL-GIZLE:xezertv.az  Xezer TV (yayın açılmadı)
+#TIVIBUL-GIZLE:xezerxeber.az  Xəzər Xəbər (yayın açılmadı)

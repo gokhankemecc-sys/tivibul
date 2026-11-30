@@ -23,3 +23,7 @@ https://live.exodus.si/vzivo.m3u8
 #TIVIBUL-GIZLE:viasathistory.si  Viasat History (Slovenia) (yayın bulunamadı)
 #TIVIBUL-GIZLE:viasatkino.ua  Viasat Kino Balkan (yayın bulunamadı)
 #TIVIBUL-GIZLE:viasatnature.si  Viasat Nature (Slovenia) (yayın bulunamadı)
+
+# ---- 2026-11-30 kontrolü: açılmayan veya oynamayan kanallar ----
+#TIVIBUL-GIZLE:cinemax2centraleurope.hu  Cinemax 2 Central Europe (yayın açılmadı)
+#TIVIBUL-GIZLE:cinemaxcentraleurope.hu  Cinemax Central Europe (yayın açılmadı)

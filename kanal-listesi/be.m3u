@@ -40,3 +40,6 @@ https://livekto.akamaized.net/hls/live/20000018/ktotv/master.m3u8
 #TIVIBUL-GIZLE:vtm3.be  VTM 3 (yayın bulunamadı)
 #TIVIBUL-GIZLE:vedia.be  Vedia (yayın bulunamadı)
 #TIVIBUL-GIZLE:vtm4.be  VTM 4 (yayın bulunamadı)
+
+# ---- 2026-11-30 kontrolü: açılmayan veya oynamayan kanallar ----
+#TIVIBUL-GIZLE:nickelodeonflanders.be  Nickelodeon Flanders (oynatıcıda oynamadı)

@@ -26,3 +26,8 @@
 #TIVIBUL-GIZLE:tvshenja.mk  TV Shenja (yayın bulunamadı)
 #TIVIBUL-GIZLE:mtm.mk  MTM (yayın bulunamadı)
 #TIVIBUL-GIZLE:zona m1  ЗОНА М1 ТВ (yayın bulunamadı)
+
+# ---- 2026-11-30 kontrolü: açılmayan veya oynamayan kanallar ----
+#TIVIBUL-GIZLE:tvnova12.mk  TV NOVA 12 (yayın açılmadı)
+#TIVIBUL-GIZLE:tv21.mk  TV21 (yayın açılmadı)
+#TIVIBUL-ENGELLE:zonam1.ddns.net  Zona M1 (yayın açılmadı; kimliğinde boşluk olduğu için GIZLE ile gizlenemiyor)

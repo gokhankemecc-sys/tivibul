@@ -15,3 +15,6 @@
 #TIVIBUL-GIZLE:supertv.ba  Super TV (Bosnia and Herzegovina) (yayın bulunamadı)
 #TIVIBUL-GIZLE:tvslonextra.ba  TV Slon Extra (yayın bulunamadı)
 #TIVIBUL-GIZLE:tntkidstv.ba  TNT Kids TV (yayın bulunamadı)
+
+# ---- 2026-11-30 kontrolü: açılmayan veya oynamayan kanallar ----
+#TIVIBUL-GIZLE:rtvzenica.ba  RTV Zenica (yayın açılmadı)

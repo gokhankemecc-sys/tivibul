@@ -8,3 +8,9 @@
 #TIVIBUL-GIZLE:rtvbap.rs  RTV Bap (yayın bulunamadı)
 #TIVIBUL-GIZLE:eurosport1.fr  Eurosport 1 Serbia (yayın bulunamadı)
 #TIVIBUL-GIZLE:soskanalplus.rs  SOS Kanal Plus (yayın bulunamadı)
+
+# ---- 2026-11-30 kontrolü: açılmayan veya oynamayan kanallar ----
+#TIVIBUL-GIZLE:dmsat.rs  DM Sat (oynatıcıda oynamadı)
+#TIVIBUL-GIZLE:kitchentv.rs  Kitchen TV (oynatıcıda oynamadı)
+#TIVIBUL-GIZLE:rtgint.ru  RTG int. (oynatıcıda oynamadı)
+#TIVIBUL-GIZLE:rts1.rs  RTS 1 (Serbia) (yayın açılmadı)

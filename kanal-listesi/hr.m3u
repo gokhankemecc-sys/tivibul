@@ -18,3 +18,9 @@
 #TIVIBUL-GIZLE:tvzapad.hr  TV Zapad (yayın bulunamadı)
 #TIVIBUL-GIZLE:trendtv.hr  Trend TV (yayın bulunamadı)
 #TIVIBUL-GIZLE:sportskatv.hr  Sportska televizija (yayın bulunamadı)
+
+# ---- 2026-11-30 kontrolü: açılmayan veya oynamayan kanallar ----
+#TIVIBUL-GIZLE:hrt1.hr  HRT 1 (yayın açılmadı)
+#TIVIBUL-GIZLE:hrt2.hr  HRT 2 (yayın açılmadı)
+#TIVIBUL-GIZLE:hrt3.hr  HRT 3 (yayın açılmadı)
+#TIVIBUL-GIZLE:rtgint.ru  RTG int. (oynatıcıda oynamadı)
