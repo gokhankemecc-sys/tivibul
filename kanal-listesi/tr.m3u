@@ -1,7 +1,7 @@
 #EXTM3U
 # TiviBul - Türkiye ek kanal listesi
 # Yalnızca yayıncıların kendi sitelerinde veya resmi YouTube kanallarında herkese açık sundukları yayınlar.
-# Güncelleme: 2026-11-28
+# Güncelleme: 2026-11-30
 
 # Kaynak: teve2.com.tr/canli-yayin
 #EXTINF:-1 tvg-id="Teve2.tr" tvg-name="teve2" tvg-logo="https://image.tv2.com.tr/i/tv2/100/1200x630/5890a385f5ac760b48129abd.jpg" group-title="Entertainment",teve2
@@ -59,17 +59,17 @@ https://www.youtube.com/channel/UCPe9vNjHF1kEExT5kHwc7aw/live
 #EXTINF:-1 tvg-id="UlusalKanal.tr" tvg-name="Ulusal Kanal" tvg-logo="https://yt3.googleusercontent.com/EDcyi5hZ1hX_gPI-QQGKqcBwsQlvuuD3hz-N8utLebWL0uLE9pqTzpS8jXW7J-lsUmEICR5K3w=s176-c-k-c0x00ffffff-no-rj" group-title="News",Ulusal Kanal
 https://www.youtube.com/channel/UC6T0L26KS1NHMPbTwI1L4Eg/live
 
-# Kaynak: TJK TV YouTube (yurt dışı yarışlar)
-#EXTINF:-1 tvg-id="TJKTV2.tr" tvg-name="TJK TV 2" tvg-logo="https://yt3.googleusercontent.com/ytc/AIdro_nHSKFStnIjdMil38RGvlbpMPATSHd7TjRgKRH88iEV5Y8=s176-c-k-c0x00ffffff-no-rj" group-title="Sports",TJK TV 2
-https://www.youtube.com/channel/UCNLO4lpteIloZ4IKb9L2DoA/live
-
-# Kaynak: YouTube
-#EXTINF:-1 tvg-id="BursaTV.tr" tvg-name="Bursa TV" tvg-logo="https://yt3.googleusercontent.com/GR7iZbLyxc8qP0qQ75_InzMj4OysE9U55vMHKSY2wBGbsJlBm2Plqj3bHYaMRy97Yh6NAeMaEg=s176-c-k-c0x00ffffff-no-rj" group-title="General",Bursa TV
-https://www.youtube.com/channel/UCSe1AE8e84G6859VHeryhbg/live
+# Kaynak: Yayın sağlayıcısının yeni sunucusu (logo doğrulandı)
+#EXTINF:-1 tvg-id="IcelTV.tr" tvg-name="İçel TV" tvg-logo="https://yt3.googleusercontent.com/SQF3wdm7o68YeFs6DECYNmadXLAnM7_pSBRtXg7R5g4ZKMtpbd95Eyn3zGHlmMTUham8fjIE_Q=s176-c-k-c0x00ffffff-no-rj" group-title="General",İçel TV
+https://edge.taksimbilisim.com/iceltv/bant1/playlist.m3u8
 
 # Kaynak: YouTube
 #EXTINF:-1 tvg-id="IcelTV.tr" tvg-name="İçel TV" tvg-logo="https://yt3.googleusercontent.com/SQF3wdm7o68YeFs6DECYNmadXLAnM7_pSBRtXg7R5g4ZKMtpbd95Eyn3zGHlmMTUham8fjIE_Q=s176-c-k-c0x00ffffff-no-rj" group-title="General",İçel TV
 https://www.youtube.com/channel/UCynonDcv_n0z9d-MRcPbgVw/live
+
+# Kaynak: Yayın sağlayıcısının yeni sunucusu (logo doğrulandı)
+#EXTINF:-1 tvg-id="Kanal33.tr" tvg-name="Kanal 33" tvg-logo="https://yt3.googleusercontent.com/pi306lxoVpHysI462RcaOjeWhbgC_Sy3BsZA10cQIk6z5pzSCuyYBw9zT2pi9xRGP3KJJrZsEjs=s176-c-k-c0x00ffffff-no-rj" group-title="General",Kanal 33
+https://edge.taksimbilisim.com/kanal33/bant1/playlist.m3u8
 
 # Kaynak: YouTube (kanal33.com.tr)
 #EXTINF:-1 tvg-id="Kanal33.tr" tvg-name="Kanal 33" tvg-logo="https://yt3.googleusercontent.com/pi306lxoVpHysI462RcaOjeWhbgC_Sy3BsZA10cQIk6z5pzSCuyYBw9zT2pi9xRGP3KJJrZsEjs=s176-c-k-c0x00ffffff-no-rj" group-title="General",Kanal 33
@@ -107,25 +107,105 @@ https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8
 #EXTINF:-1 tvg-id="ASpor.tr" tvg-name="A Spor" tvg-logo="" group-title="Sports",A Spor
 https://www.youtube.com/channel/UCJElRTCNEmLemgirqvsW63Q/live
 
+# Kaynak: linetv.com.tr
+#EXTINF:-1 tvg-id="LineTV.tr" tvg-name="Line TV" tvg-logo="" group-title="General",Line TV
+https://edge.taksimbilisim.com/linetv/bant1/playlist.m3u8
+
+# Kaynak: tv52.com.tr
+#EXTINF:-1 tvg-id="TV52.tr" tvg-name="TV 52" tvg-logo="" group-title="General",TV 52
+https://edge.taksimbilisim.com/tv52/bant1/playlist.m3u8
+
+# Kaynak: kanal32.com.tr
+#EXTINF:-1 tvg-id="Kanal32.tr" tvg-name="Kanal 32" tvg-logo="" group-title="General",Kanal 32
+https://edge.taksimbilisim.com/kanal32/bant1/playlist.m3u8
+
+# Kaynak: afroturktv.com (adreste naturaltv yazar, yayın Afroturk TV)
+#EXTINF:-1 tvg-id="AfroturkTV.tr" tvg-name="Afroturk TV" tvg-logo="" group-title="General",Afroturk TV
+https://edge.taksimbilisim.com/naturaltv/bant1/playlist.m3u8
+
+# Kaynak: Yayın sağlayıcısının yeni sunucusu (logo doğrulandı)
+#EXTINF:-1 tvg-id="AltasTV.tr" tvg-name="Altaş TV" tvg-logo="" group-title="General",Altaş TV
+https://edge.taksimbilisim.com/altastv/bant1/playlist.m3u8
+
+# Kaynak: Yayın sağlayıcısının yeni sunucusu (logo doğrulandı)
+#EXTINF:-1 tvg-id="CayTV.tr" tvg-name="Çay TV" tvg-logo="" group-title="General",Çay TV
+https://edge.taksimbilisim.com/caytv/bant1/playlist.m3u8
+
+# Kaynak: Yayın sağlayıcısının yeni sunucusu (logo doğrulandı)
+#EXTINF:-1 tvg-id="ETVManisa.tr" tvg-name="ETV Manisa" tvg-logo="" group-title="General",ETV Manisa
+https://edge.taksimbilisim.com/manisaetv/bant1/playlist.m3u8
+
+# Kaynak: Yayın sağlayıcısının yeni sunucusu (logo doğrulandı)
+#EXTINF:-1 tvg-id="GuneydoguTV.tr" tvg-name="Güneydoğu TV" tvg-logo="" group-title="News",Güneydoğu TV
+https://edge.taksimbilisim.com/gtv/bant1/playlist.m3u8
+
+# Kaynak: Yayın sağlayıcısının yeni sunucusu (logo doğrulandı)
+#EXTINF:-1 tvg-id="MTurkTV.tr" tvg-name="MTürk TV" tvg-logo="" group-title="General",MTürk TV
+https://edge.taksimbilisim.com/muglaturk/bant1/playlist.m3u8
+
+# Kaynak: Yayın sağlayıcısının yeni sunucusu (logo doğrulandı)
+#EXTINF:-1 tvg-id="TV1.tr" tvg-name="TV 1" tvg-logo="" group-title="General",TV 1
+https://edge.taksimbilisim.com/tv1/bant1/playlist.m3u8
+
+# Kaynak: tjk.org canlı yayın sayfası
+#EXTINF:-1 tvg-id="TAYTV.tr" tvg-name="TAY TV" tvg-logo="" group-title="Sports",TAY TV
+https://tjktv-live.tjk.org/taytv/taytv.m3u8
+
+# Kaynak: YouTube (doğrulanmış kanal)
+#EXTINF:-1 tvg-id="CNNTurk.tr" tvg-name="CNN Türk" tvg-logo="" group-title="News",CNN Türk
+https://www.youtube.com/channel/UCV6zcRug6Hqp1UX_FdyUeBg/live
+
+# Kaynak: YouTube (doğrulanmış kanal)
+#EXTINF:-1 tvg-id="HaberGlobal.tr" tvg-name="Haber Global" tvg-logo="" group-title="News",Haber Global
+https://www.youtube.com/channel/UCtc-a9ZUIg0_5HpsPxEO7Qg/live
+
+# Kaynak: haberturk.com/canliyayin
+#EXTINF:-1 tvg-id="HaberturkTV.tr" tvg-name="Habertürk TV" tvg-logo="" group-title="News",Habertürk TV
+https://ciner.daioncdn.net/haberturktv/haberturktv.m3u8?app=c98ab0b0-50cc-495b-bb37-778e91f5ff5b&ce=3
+
+# Kaynak: YouTube yedek
+#EXTINF:-1 tvg-id="HaberturkTV.tr" tvg-name="Habertürk TV" tvg-logo="" group-title="News",Habertürk TV
+https://www.youtube.com/channel/UCn6dNfiRE_Xunu7iMyvD7AA/live
+
+# Kaynak: yirmidort.tv/canli-yayin
+#EXTINF:-1 tvg-id="24TV.tr" tvg-name="24 TV" tvg-logo="" group-title="News",24 TV
+https://kanal24-live.lg.mncdn.com/kanal24_turkmedya/live.m3u8
+
+# Kaynak: YouTube (kanalın sitesinden)
+#EXTINF:-1 tvg-id="SozcuTV.tr" tvg-name="Sözcü TV" tvg-logo="" group-title="News",Sözcü TV
+https://www.youtube.com/channel/UCOulx_rep5O4i9y6AyDqVvw/live
+
+# Kaynak: YouTube (kanalın sitesinden)
+#EXTINF:-1 tvg-id="KRT.tr" tvg-name="KRT" tvg-logo="" group-title="News",KRT
+https://www.youtube.com/channel/UCVKWwHoLwUMMa80cu_1uapA/live
+
+# Kaynak: YouTube (kanalın sitesinden)
+#EXTINF:-1 tvg-id="TGRTBelgesel.tr" tvg-name="TGRT Belgesel" tvg-logo="" group-title="Documentary",TGRT Belgesel
+https://www.youtube.com/channel/UCkQV7uH1Otv47CZz6tD3jGQ/live
+
+# Kaynak: YouTube (kanalın sitesinden)
+#EXTINF:-1 tvg-id="BloombergHT.tr" tvg-name="Bloomberg HT" tvg-logo="" group-title="Business",Bloomberg HT
+https://www.youtube.com/channel/UCApLxl6oYQafxvykuoC2uxQ/live
+
+# Kaynak: YouTube (benguturk.com)
+#EXTINF:-1 tvg-id="BenguturkTV.tr" tvg-name="Bengütürk TV" tvg-logo="" group-title="News",Bengütürk TV
+https://www.youtube.com/channel/UChNgvcVZ_ggDdZ0zCcuuzFw/live
+
+# Kaynak: TRT
+#EXTINF:-1 tvg-id="TRTWorld.tr" tvg-name="TRT World" tvg-logo="" group-title="News",TRT World
+https://tv-trtworld.medya.trt.com.tr/master.m3u8
+
 # ---- Yayını bulunamayan kanallar (listeden kaldırılır) ----
-#TIVIBUL-GIZLE:afroturktv.tr  Afroturk TV
 #TIVIBUL-GIZLE:alrafidaintv.tr  Al-Rafidain TV
-#TIVIBUL-GIZLE:altastv.tr  Altaş TV
 #TIVIBUL-GIZLE:atvavrupa.tr  ATV Avrupa
 #TIVIBUL-GIZLE:bbcearth.uk  BBC Earth Türkiye (ücretli)
 #TIVIBUL-GIZLE:beinsports1turk.tr  beIN Sports 1 (ücretli)
 #TIVIBUL-GIZLE:beyaztv.tr  Beyaz TV
-#TIVIBUL-GIZLE:caytv.tr  Çay TV
 #TIVIBUL-GIZLE:cekmekoytv.tr  Çekmeköy TV
-#TIVIBUL-GIZLE:etvmanisa.tr  ETV Manisa
 #TIVIBUL-GIZLE:eurosport2.fr  Eurosport 2 (ücretli)
-#TIVIBUL-GIZLE:guneydogutv.tr  Güneydoğu TV
-#TIVIBUL-GIZLE:kanal32.tr  Kanal 32
 #TIVIBUL-GIZLE:kanal34.tr  Kanal 34
 #TIVIBUL-GIZLE:kanalhayat.tr  Kanal Hayat
-#TIVIBUL-GIZLE:linetv.tr  Line TV
 #TIVIBUL-GIZLE:moviesmartturk.tr  MovieSmart Türk (ücretli)
-#TIVIBUL-GIZLE:mturktv.tr  MTürk TV
 #TIVIBUL-GIZLE:naturaltv.tr  Natural TV
 #TIVIBUL-GIZLE:on4tv.tr  On4 TV
 #TIVIBUL-GIZLE:qaftv.tr  Qaf TV
@@ -133,6 +213,37 @@ https://www.youtube.com/channel/UCJElRTCNEmLemgirqvsW63Q/live
 #TIVIBUL-GIZLE:tele1.tr  Tele 1
 #TIVIBUL-GIZLE:torba  Torba TV
 #TIVIBUL-GIZLE:turksattanitim.tr  Türksat Tanıtım
-#TIVIBUL-GIZLE:tv1.tr  TV 1
-#TIVIBUL-GIZLE:tv52.tr  TV 52
 #TIVIBUL-GIZLE:viasathistory.tr  Viasat History (ücretli)
+#TIVIBUL-GIZLE:arastv.tr  Aras TV
+#TIVIBUL-GIZLE:birtv.tr  Bir TV
+#TIVIBUL-GIZLE:bursatv.tr  Bursa TV
+#TIVIBUL-GIZLE:cine1.tr  Cine 1
+#TIVIBUL-GIZLE:erzurumwebtv.tr  Erzurum Web TV
+#TIVIBUL-GIZLE:kralpoptv.tr  Kral Pop TV
+#TIVIBUL-GIZLE:tjktv.tr  TJK TV
+#TIVIBUL-GIZLE:tjktv2.tr  TJK TV 2
+#TIVIBUL-GIZLE:thaqalayntv.tr  Thaqalayn TV
+#TIVIBUL-GIZLE:trt3.tr  TRT 3
+#TIVIBUL-GIZLE:trtebailkokul.tr  TRT EBA İlkokul
+#TIVIBUL-GIZLE:trtebalise.tr  TRT EBA Lise
+#TIVIBUL-GIZLE:babytv.uk  BabyTV (ücretli)
+#TIVIBUL-GIZLE:bbcfirst.uk  BBC First (ücretli)
+#TIVIBUL-GIZLE:cartoonnetwork.tr  Cartoon Network (ücretli)
+#TIVIBUL-GIZLE:disneyjr.tr  Disney Jr. (ücretli)
+#TIVIBUL-GIZLE:eurosport1.fr  Eurosport 1 (ücretli)
+#TIVIBUL-GIZLE:fx.tr  FX (ücretli)
+#TIVIBUL-GIZLE:nationalgeographicwild.tr  National Geographic Wild (ücretli)
+
+# ---- Kullanılmayan yayın adresleri (uygulamanın yeni sürümleri uygular) ----
+#TIVIBUL-ENGELLE:vavoo  izinsiz aktarıcı
+#TIVIBUL-ENGELLE:yaskar661  kişisel hesap
+#TIVIBUL-ENGELLE:bnyusuf67  kişisel hesap
+#TIVIBUL-ENGELLE:ayakkabiparti  izinsiz aktarıcı
+#TIVIBUL-ENGELLE:smartplaytv.in  aktarıcı
+#TIVIBUL-ENGELLE:pishow.tv  aktarıcı
+#TIVIBUL-ENGELLE:ektv.in  aktarıcı
+#TIVIBUL-ENGELLE:iptvperu.tv  aktarıcı
+#TIVIBUL-ENGELLE:tv.ensonhaber.com  aktarıcı (resmî adresleri eklendi)
+#TIVIBUL-ENGELLE:://85.117.61.84  CNN Türk, sahibi belirsiz
+#TIVIBUL-ENGELLE:://193.123.61.120  Bloomberg HT, sahibi belirsiz
+#TIVIBUL-ENGELLE:://190.93.224.42  Kanal D Drama, sahibi belirsiz
