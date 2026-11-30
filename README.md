@@ -12,7 +12,7 @@ Türkiye ve Avrupa'nın **herkese açık, ücretsiz yayın yapan** televizyon ka
 - Uygulama kurulduktan sonra yeni sürümleri **kendisi indirip kurar**.
 
 ### Android
-👉 **[TiviBul Android'i indir](https://github.com/gokhankemecc-sys/tivibul/releases/download/android-v1.0.0/TiviBul-Android-1.0.0.apk)** (APK, 6 MB)
+👉 **[TiviBul Android'i indir](https://github.com/gokhankemecc-sys/tivibul/releases/download/android-v1.0.1/TiviBul-Android-1.0.1.apk)** (APK, 6 MB)
 
 - Android 7.0 ve üzeri desteklenir.
 - APK'yı telefonda açın; "Bilinmeyen uygulamaları yükle" izni istenirse verin, Play Protect uyarısında **Yine de yükle** deyin.
