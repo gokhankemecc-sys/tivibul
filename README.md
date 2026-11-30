@@ -31,5 +31,5 @@ Türkiye ve Avrupa'nın **herkese açık, ücretsiz yayın yapan** televizyon ka
 ## Kaynaklar
 
 Kanal listeleri [iptv-org](https://github.com/iptv-org/iptv) ve [Free-TV/IPTV](https://github.com/Free-TV/IPTV) topluluk projelerinden,
-yayın akışı [epgshare01](https://epgshare01.online) üzerinden alınır. Uygulama yalnızca yayıncıların herkese açık sunduğu yayınları listeler;
-ücretli veya korsan içerik barındırmaz.
+yayın akışı [epgshare01](https://epgshare01.online) üzerinden alınır. Kanallar herkese açık listelerden gelir;
+hepsinin yayın iznini doğrulayamıyoruz.
