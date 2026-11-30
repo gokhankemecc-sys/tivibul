@@ -2,6 +2,7 @@ import { COUNTRIES } from './sources.js';
 import { load, save } from './store.js';
 import { isNative, platform, plugin } from './net.js';
 import * as Lists from './lists.js';
+import * as Films from './films.js';
 import * as Epg from './epg.js';
 import * as Health from './health.js';
 import * as Speed from './speedtest.js';
@@ -80,19 +81,26 @@ const GROUPS = {
   Cooking: 'Yemek', Travel: 'Gezi', Series: 'Dizi', Animation: 'Animasyon', Family: 'Aile', Classic: 'Klasik', Science: 'Bilim',
   Weather: 'Hava Durumu', Outdoor: 'Doğa', Auto: 'Otomobil', Comedy: 'Komedi', Legislative: 'Meclis', Shop: 'Alışveriş', Undefined: 'Diğer'
 };
+// Bir film birden fazla türde görünebilir; kanalların tek grubu vardır
+const groupsOf = c => (c.film && state.mode !== 'fav' ? c.genres : [c.film ? 'Film' : groupLabel(c.group)]);
+const listName = code => (Films.CATEGORIES.find(c => c.code === code) || {}).name || Lists.listName(code);
 const groupLabel = g => { const f = (g || 'Undefined').split(';')[0].trim() || 'Undefined'; return GROUPS[f] || f; };
 
 // ================= SAYFALAR =================
+function markTab(id, mode) {
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.page === id && (!b.dataset.mode || b.dataset.mode === mode)));
+}
 function showPage(id, mode) {
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === id));
-  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.page === id && (!b.dataset.mode || b.dataset.mode === mode)));
+  markTab(id, mode);
   const onChannels = id === 'pageChannels';
   $('#listPick').style.visibility = onChannels && mode !== 'fav' ? 'visible' : 'hidden';
   $('#refreshBtn').style.visibility = onChannels && mode !== 'fav' ? 'visible' : 'hidden';
   if (onChannels) {
-    state.mode = mode;
+    state.mode = mode === 'fav' ? 'fav' : 'list';
     if (mode === 'fav') { $('#listTitle').textContent = 'Favorilerim'; renderChannels(); updateStatus(); }
-    else openList(state.code);
+    else if (mode === 'film') openList(Films.isFilmCode(state.code) ? state.code : load('lastFilm', 'film:turkce'));
+    else openList(Films.isFilmCode(state.code) ? load('lastTv', 'tr') : state.code);
   }
   if (id === 'pagePlaylists') renderPlaylists();
   if (id === 'pageSettings') renderSettings();
@@ -104,21 +112,27 @@ async function openList(code, force = false) {
   state.code = code;
   state.group = 'Tümü';
   save('lastCode', code);
-  $('#listTitle').textContent = Lists.listName(code);
-  $('#listStatus').textContent = force ? 'Kaynaklar internetten yeniden aranıyor…' : 'Kanal listesi yükleniyor…';
+  const film = Films.isFilmCode(code);
+  save(film ? 'lastFilm' : 'lastTv', code);
+  markTab('pageChannels', film ? 'film' : 'list');
+  $('#search').placeholder = film ? 'Film ara…' : 'Kanal veya program ara…';
+  $('#listTitle').textContent = listName(code);
+  $('#listStatus').textContent = film ? 'Film listesi yükleniyor…' : force ? 'Kaynaklar internetten yeniden aranıyor…' : 'Kanal listesi yükleniyor…';
   if (!state.lists[code] || force) $('#channelList').innerHTML = '';
-  const data = await Lists.loadList(code, force, upd => { state.lists[upd.code] = upd.channels; if (state.code === upd.code && state.mode === 'list') renderChannels(); });
+  const data = film ? await Films.loadCategory(code, force) : await Lists.loadList(code, force, upd => { state.lists[upd.code] = upd.channels; if (state.code === upd.code && state.mode === 'list') renderChannels(); });
   if (state.code !== code) return;
   state.lists[code] = data.channels;
   state.listInfo = data;
   if (code.startsWith('pl:') && !data.offline) Lists.setPlaylistCount(code.slice(3), data.channels.length);
   if (state.mode === 'list') renderChannels();
   updateStatus();
+  if (film) return; // filmlerde yayın akışı ve canlı yayın kontrolü yok
   loadEpg(code);
   startHealth(code);
 }
 
 async function loadEpg(code, force = false) {
+  if (Films.isFilmCode(code)) return;
   try {
     const d = await Epg.getEpg(code, force);
     Object.assign(state.epg, d.programmes || {});
@@ -128,7 +142,7 @@ async function loadEpg(code, force = false) {
 }
 
 function startHealth(code) {
-  if (!prefs().healthCheck || !Health.available()) return;
+  if (Films.isFilmCode(code) || !prefs().healthCheck || !Health.available()) return;
   const list = state.lists[code] || [];
   state.health[code] = state.health[code] || {};
   const run = (state.healthRun = { code, done: 0, ok: 0, total: list.length, finished: false });
@@ -152,13 +166,13 @@ const throttleStatus = () => { if (!stT) stT = setTimeout(() => { stT = null; up
 function updateStatus() {
   const parts = [];
   if (state.mode === 'fav') {
-    parts.push(`${Object.keys(favs()).length} favori kanal`);
+    parts.push(`${Object.keys(favs()).length} favori`);
   } else {
     const d = state.listInfo;
     const n = (state.lists[state.code] || []).length;
     if (d && d.code === state.code) {
       if (d.offline && !n) parts.push(state.code.startsWith('pl:') ? 'Bu liste şu anda açılamıyor.' : 'Liste indirilemedi. İnterneti kontrol edip ⟳ yenileyin.');
-      else parts.push(`${n} kanal${d.offline ? ' (çevrimdışı)' : ''}`);
+      else parts.push(`${n} ${Films.isFilmCode(state.code) ? 'film' : 'kanal'}${d.offline ? ' (çevrimdışı)' : ''}`);
     }
     const run = state.healthRun;
     if (run && run.code === state.code && prefs().healthCheck) parts.push(run.finished ? `✔ ${run.ok} yayında` : `kontrol ${run.done}/${run.total}`);
@@ -167,7 +181,7 @@ function updateStatus() {
   }
   $('#listStatus').textContent = parts.join(' · ');
   const hd = $('#hideDeadBtn');
-  hd.hidden = state.mode === 'fav' || !prefs().healthCheck || !Health.available();
+  hd.hidden = state.mode === 'fav' || Films.isFilmCode(state.code) || !prefs().healthCheck || !Health.available();
   hd.classList.toggle('active', prefs().hideDead);
 }
 $('#hideDeadBtn').onclick = () => { setPref({ hideDead: !prefs().hideDead }); renderChannels(); updateStatus(); };
@@ -188,10 +202,23 @@ function currentList() {
 function renderChannels() {
   const list = currentList();
   const p = prefs();
-  const groups = ['Tümü', ...new Set(list.map(c => groupLabel(c.group)))];
+  const found = [...new Set(list.flatMap(groupsOf))];
+  const filmList = state.mode === 'list' && Films.isFilmCode(state.code);
+  if (filmList) found.sort((a, b) => a.localeCompare(b, 'tr'));
+  const groups = ['Tümü', ...found];
   if (!groups.includes(state.group)) state.group = 'Tümü';
   const bar = $('#groupBar');
   bar.innerHTML = '';
+  // Filmlerde önce dil seçimi (Türkçe / Altyazılı), sonra türler
+  if (filmList) {
+    for (const c of Films.CATEGORIES) {
+      const b = document.createElement('button');
+      b.className = 'chip lang' + (c.code === state.code ? ' active' : '');
+      b.textContent = `${c.icon} ${c.short}`;
+      b.onclick = () => openList(c.code);
+      bar.appendChild(b);
+    }
+  }
   if (groups.length > 2) {
     for (const g of groups) {
       const b = document.createElement('button');
@@ -205,15 +232,15 @@ function renderChannels() {
   const h = state.mode === 'fav' ? {} : (state.health[state.code] || {});
   const hideDead = p.hideDead && p.healthCheck && state.mode !== 'fav';
   const items = list.filter(c =>
-    (state.group === 'Tümü' || groupLabel(c.group) === state.group) &&
-    (!q || c.name.toLocaleLowerCase('tr').includes(q) || (p.showNow && (nowNext(c)?.cur?.t || '').toLocaleLowerCase('tr').includes(q))) &&
+    (state.group === 'Tümü' || groupsOf(c).includes(state.group)) &&
+    (!q || c.name.toLocaleLowerCase('tr').includes(q) || (c.orig || '').toLocaleLowerCase('tr').includes(q) || (p.showNow && (nowNext(c)?.cur?.t || '').toLocaleLowerCase('tr').includes(q))) &&
     !(hideDead && h[c.id] === false));
 
   const ul = $('#channelList');
   ul.innerHTML = '';
   if (!items.length) {
     const msg = state.mode === 'fav' && !list.length ? 'Henüz favori yok. Kanal listesinde ☆ simgesine dokunarak ekleyebilirsin.'
-      : list.length ? 'Aramaya uygun kanal yok.' : '';
+      : list.length ? `Aramaya uygun ${filmList ? 'film' : 'kanal'} yok.` : '';
     if (msg) ul.innerHTML = `<li class="empty">${esc(msg)}</li>`;
     return;
   }
@@ -229,7 +256,7 @@ function renderChannels() {
       : `<div class="ch-logo ph">${esc(c.name.slice(0, 3).toUpperCase())}</div>`;
     li.innerHTML = `${logo}<div class="ch-text"><div class="ch-name">${esc(c.name)}</div><div class="ch-now"></div></div>
       <span class="h-dot"></span>
-      <button class="ch-btn info" aria-label="Yayın akışı">ⓘ</button>
+      <button class="ch-btn info" aria-label="${c.film ? 'Film bilgisi' : 'Yayın akışı'}">ⓘ</button>
       <button class="ch-btn fav${f[c.id] ? ' fav-on' : ''}" aria-label="Favori">${f[c.id] ? '★' : '☆'}</button>`;
     const img = li.querySelector('img');
     if (img) img.onerror = () => { const d = document.createElement('div'); d.className = 'ch-logo ph'; d.textContent = c.name.slice(0, 3).toUpperCase(); img.replaceWith(d); };
@@ -246,6 +273,7 @@ function renderChannels() {
 
 function fillNow(li, ch) {
   const el = li.querySelector('.ch-now');
+  if (ch.film) { el.textContent = ch.info; return; }
   const nn = prefs().showNow ? nowNext(ch) : null;
   if (!nn || !nn.cur) { el.innerHTML = ''; return; }
   const pct = Math.min(100, ((Date.now() - nn.cur.s) / (nn.cur.e - nn.cur.s)) * 100);
@@ -273,6 +301,8 @@ $('#search').addEventListener('input', e => { clearTimeout(searchT); searchT = s
 
 // ================= OYNATMA =================
 async function playChannel(ch, retried = false) {
+  // Film: canlı yayın araması yapılmaz, video doğrudan resmî gömülü oynatıcıda açılır
+  if (ch.film) return YT.play({ title: ch.name, subtitle: ch.info, videoId: ch.id.slice(5), cc: ch.cc });
   const streams = [...ch.streams].sort((a, b) => (recentlyFailed(a.url) ? 1 : 0) - (recentlyFailed(b.url) ? 1 : 0));
   const nn = nowNext(ch);
   const subtitle = nn && nn.cur ? `Şimdi: ${nn.cur.t} (${fmtHM(nn.cur.s)}–${fmtHM(nn.cur.e)})` : (ch.geo ? 'Bölge kısıtlı olabilir' : '');
@@ -331,6 +361,8 @@ $('#listPick').onclick = () => {
   html += '<div class="sh-sec">Listelerim</div>';
   if (pls.length) html += pls.map(p => `<button class="sh-item${state.code === 'pl:' + p.id ? ' on' : ''}" data-code="pl:${p.id}">📋 <span>${esc(p.name)}</span><span class="cnt">${p.count || ''}</span></button>`).join('');
   else html += '<button class="sh-item" data-go="pagePlaylists">＋ <span>Kendi listeni ekle</span></button>';
+  html += '<div class="sh-sec">Filmler</div>';
+  html += Films.CATEGORIES.map(c => `<button class="sh-item${state.code === c.code ? ' on' : ''}" data-code="${c.code}">${c.icon} <span>${esc(c.name)}</span></button>`).join('');
   html += '<div class="sh-sec">Ülkeler</div>';
   html += COUNTRIES.map(c => `<button class="sh-item${state.code === c.code ? ' on' : ''}" data-code="${c.code}"><b style="width:26px;font-size:.8em;color:var(--muted)">${c.code.toUpperCase()}</b><span>${esc(c.name)}</span></button>`).join('');
   openSheet(html);
@@ -346,7 +378,8 @@ $('#listPick').onclick = () => {
 function showSchedule(ch) {
   const nn = nowNext(ch);
   let html = `<div class="sh-title">${esc(ch.name)}</div><button class="btn primary wide" id="shPlay">▶ İzle</button>`;
-  if (!nn) html += '<p class="muted small" style="margin:16px 4px">Bu kanal için yayın akışı bulunamadı.</p>';
+  if (ch.film) html += `<p class="muted small" style="margin:16px 4px">${esc([ch.orig, ch.info, ch.genres.join(', ')].filter(Boolean).join(' · '))}</p>`;
+  else if (!nn) html += '<p class="muted small" style="margin:16px 4px">Bu kanal için yayın akışı bulunamadı.</p>';
   else {
     const now = Date.now();
     let day = '';
@@ -428,7 +461,7 @@ function renderPlaylists() {
       if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Emin misin?'; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = 'Sil'; } }, 3000); return; }
       await Lists.removePlaylist(id);
       delete state.lists['pl:' + id];
-      if (state.code === 'pl:' + id) { state.code = 'tr'; save('lastCode', 'tr'); }
+      if (state.code === 'pl:' + id) { state.code = 'tr'; save('lastCode', 'tr'); } if (load('lastTv', 'tr') === 'pl:' + id) save('lastTv', 'tr');
       renderPlaylists();
       toast(`“${p.name}” silindi`);
     }

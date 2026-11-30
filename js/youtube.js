@@ -31,7 +31,8 @@ export async function resolve(url) {
 }
 
 // Tam ekran gömülü oynatıcı; kapatılınca çözülür
-export function play({ title, subtitle, videoId }) {
+// cc: ayrı Türkçe altyazı dosyası olan filmlerde altyazıyı açar
+export function play({ title, subtitle, videoId, cc = false }) {
   return new Promise(resolveDone => {
     const box = document.createElement('div');
     box.className = 'webplayer yt';
@@ -42,7 +43,7 @@ export function play({ title, subtitle, videoId }) {
     box.querySelector('b').textContent = title;
     box.querySelector('small').textContent = subtitle || 'YouTube canlı yayını';
     const sep = videoId.includes('?') ? '&' : '?';
-    box.querySelector('iframe').src = `https://www.youtube.com/embed/${videoId}${sep}autoplay=1&rel=0&playsinline=1`;
+    box.querySelector('iframe').src = `https://www.youtube.com/embed/${videoId}${sep}autoplay=1&rel=0&playsinline=1${cc ? '&cc_load_policy=1&cc_lang_pref=tr&hl=tr' : ''}`;
     document.body.appendChild(box);
     const close = () => { box.remove(); window.removeEventListener('tivibul-back', close); resolveDone({ ok: true, index: 0 }); };
     box.querySelector('.wp-close').onclick = close;

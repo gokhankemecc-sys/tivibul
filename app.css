@@ -50,6 +50,7 @@ input:focus { border-color: var(--accent); }
 .chips::-webkit-scrollbar { display: none; }
 .chip { flex: none; background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: .88em; white-space: nowrap; }
 .chip.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+.chip.lang.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .chip.small { padding: 3px 10px; font-size: .78em; }
 .status-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 20px; font-size: .78em; color: var(--muted); }
 
