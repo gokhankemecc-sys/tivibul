@@ -1,0 +1,24 @@
+{
+  "appId": "com.tivibul.app",
+  "appName": "tivibul",
+  "webDir": "www",
+  "backgroundColor": "#0f1115",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true
+  },
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK",
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "cover"
+    }
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#0f1115"
+  }
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>tivibul</title>
+<meta name="theme-color" content="#171a21">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="vendor/hls.min.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="logo">tivi<span>bul</span></div>
+  <input id="search" type="search" placeholder="Kanal ara…" autocomplete="off">
+  <button id="scanBtn" class="ghost" title="Tüm kanalları tara: hangileri açılıyor?">⟳</button>
+  <button id="hideBtn" class="ghost" title="Açılmayan kanalları gizle">⚠</button>
+  <button id="settingsBtn" class="ghost" title="Liste ayarları">⚙</button>
+</header>
+<div id="progress" class="progress"></div>
+
+<main class="layout">
+  <aside class="side">
+    <nav id="groups" class="groups"></nav>
+    <ul id="list" class="list"><li class="empty">Kanallar yükleniyor…</li></ul>
+  </aside>
+
+  <section class="stage">
+    <div class="player idle" id="player">
+      <video id="video" playsinlineposter="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></video>
+      <div id="overlay" class="overlay"><span class="wide">Soldan bir kanal seç</span><span class="narrow">Aşağıdaki listeden bir kanal seç</span></div>
+      <div id="osd" class="osd"></div>
+    </div>
+    <div class="now">
+      <img id="nowLogo" alt="">
+      <div>
+        <div id="nowName" class="now-name">—</div>
+        <div id="nowGroup" class="now-group"></div>
+      </div>
+      <button id="pipBtn" class="ghost" title="Küçük pencerede izle (P)">⧉</button>
+      <button id="favBtn" class="ghost" title="Favorilere ekle">☆</button>
+    </div>
+  </section>
+</main>
+
+<dialog id="settings">
+  <form method="dialog" class="settings">
+    <h2>Kanal listesi</h2>
+    <label>Ülke seç
+      <select id="country"><option value="">Ülke listesi yükleniyor…</option></select>
+    </label>
+    <label>M3U adresi
+      <input id="m3uUrl" type="url" placeholder="https://…/liste.m3u">
+    </label>
+    <div class="presets">
+      <button type="button" data-url="https://iptv-org.github.io/iptv/countries/tr.m3u">Türkiye (iptv-org)</button>
+      <button type="button" data-url="https://iptv-org.github.io/iptv/languages/tur.m3u">Türkçe yayınlar</button>
+    </div>
+    <label>veya dosyadan yükle
+      <input id="m3uFile" type="file" accept=".m3u,.m3u8,audio/x-mpegurl">
+    </label>
+    <div class="row">
+      <button value="cancel" class="ghost">Kapat</button>
+      <button id="loadBtn" value="default">Yükle</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast"></div>
+<script src="app.js" defer></script>
+</body>
+</html>
