@@ -173,6 +173,8 @@ li.h-bad .h-dot { background: var(--muted); }
 .wp-nav.prev { left: 16px; }
 .wp-nav.next { right: 16px; }
 .webplayer.nav-on .wp-nav { opacity: 1; pointer-events: auto; transform: translateY(-50%) scale(1); }
+/* Videoya dokunuşu yakalar (durdurmasın diye); alttaki 64 px kontrol çubuğuna bırakılır */
+.wp-tap { position: absolute; z-index: 1; left: 0; right: 0; top: calc(var(--st) + 52px); bottom: 64px; -webkit-tap-highlight-color: transparent; }
 .wp-zone { position: absolute; z-index: 2; top: 25%; bottom: 25%; width: 44px; }
 .wp-zone.left { left: 0; }
 .wp-zone.right { right: 0; }

@@ -21,7 +21,8 @@ export const NAV_ICON = {
 };
 
 // Önceki / sonraki kanal düğmeleri: video oynarken gizli; ekrana bir kez dokununca/tıklayınca çıkar,
-// 3 sn sonra kendiliğinden kaybolur. Açıkken boş bir yere dokunmak düğmeleri hemen gizler.
+// 2 sn sonra kendiliğinden kaybolur. Açıkken boş bir yere dokunmak düğmeleri hemen gizler.
+// Dokunuş videoyu durdurmaz: videonun üstünde şeffaf bir katman dokunuşu alır, alttaki kontrol çubuğu açık kalır.
 export function addNav(box, onJump, names = {}) {
   const mk = (dir, label, name) => {
     const b = document.createElement('button');
@@ -37,7 +38,7 @@ export function addNav(box, onJump, names = {}) {
   mk(1, 'Sonraki kanal', names.next);
   let t;
   const hide = () => { clearTimeout(t); box.classList.remove('nav-on'); };
-  const show = () => { box.classList.add('nav-on'); clearTimeout(t); t = setTimeout(hide, 3000); };
+  const show = () => { box.classList.add('nav-on'); clearTimeout(t); t = setTimeout(hide, 2000); };
   const toggle = () => (box.classList.contains('nav-on') ? hide() : show());
   // Görünmez kenar şeritleri: YouTube oynatıcısı gibi dokunuşu kendisi alan içeriklerde de düğmeler çağrılabilsin
   for (const side of ['left', 'right']) {
@@ -45,6 +46,12 @@ export function addNav(box, onJump, names = {}) {
     z.className = 'wp-zone ' + side;
     z.addEventListener('pointerdown', e => { e.stopPropagation(); toggle(); });
     box.appendChild(z);
+  }
+  // Video üstündeki dokunma katmanı: tarayıcının "videoya tıklayınca durdur" davranışını engeller
+  if (box.querySelector('video')) {
+    const tap = document.createElement('div');
+    tap.className = 'wp-tap';
+    box.appendChild(tap);
   }
   box.addEventListener('pointerdown', e => { if (!e.target.closest('.wp-close')) toggle(); });
 }
