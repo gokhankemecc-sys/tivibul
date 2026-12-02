@@ -34,7 +34,7 @@ export async function resolve(url) {
 // Tam ekran gömülü oynatıcı; kapatılınca çözülür
 // cc: ayrı Türkçe altyazı dosyası olan filmlerde altyazıyı açar
 // nav: canlı kanallarda ⏮ / ⏭ düğmeleri; basılırsa sonuçta jump: -1 / 1 döner
-export function play({ title, subtitle, videoId, cc = false, nav = false }) {
+export function play({ title, subtitle, videoId, cc = false, nav = false, navNames = {} }) {
   return new Promise(resolveDone => {
     const box = document.createElement('div');
     box.className = 'webplayer yt';
@@ -51,7 +51,7 @@ export function play({ title, subtitle, videoId, cc = false, nav = false }) {
     const onBack = () => close();
     box.querySelector('.wp-close').onclick = () => close();
     // YouTube oynatıcısı dokunuşları kendisi alır; düğmeler kenarlardaki şeritlere dokununca da görünür
-    if (nav) addNav(box, dir => close(dir));
+    if (nav) addNav(box, dir => close(dir), navNames);
     // Android geri tuşu
     window.addEventListener('tivibul-back', onBack);
   });

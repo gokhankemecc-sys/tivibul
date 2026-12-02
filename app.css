@@ -159,12 +159,20 @@ li.h-bad .h-dot { background: var(--muted); }
 .wp-top small { display: block; opacity: .7; }
 .wp-close { background: rgba(255,255,255,.15); border: 0; border-radius: 50%; width: 36px; height: 36px; color: #fff; }
 .wp-msg { position: absolute; left: 0; right: 0; top: 50%; text-align: center; }
-/* Önceki / sonraki kanal: ekrana dokununca görünür */
-.wp-nav { position: absolute; top: 50%; z-index: 3; width: 60px; height: 60px; margin-top: -30px; border: 0; border-radius: 50%;
-  background: rgba(0,0,0,.6); color: #fff; font-size: 24px; opacity: 0; pointer-events: none; transition: opacity .2s; }
-.wp-nav.prev { left: 14px; }
-.wp-nav.next { right: 14px; }
-.webplayer.nav-on .wp-nav { opacity: 1; pointer-events: auto; }
+/* Önceki / sonraki kanal: video oynarken gizli, ekrana bir kez dokununca görünür */
+.wp-nav { position: absolute; top: 50%; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  background: none; border: 0; padding: 0; color: #fff; transform: translateY(-50%) scale(.9); opacity: 0; pointer-events: none;
+  transition: opacity .22s ease, transform .22s ease; -webkit-tap-highlight-color: transparent; }
+.wp-nav .ic { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(18,20,26,.5); border: 1px solid rgba(255,255,255,.28); box-shadow: 0 6px 22px rgba(0,0,0,.45);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background .15s, transform .15s; }
+.wp-nav svg { width: 30px; height: 30px; fill: currentColor; }
+.wp-nav .nm { max-width: 120px; padding: 3px 10px; border-radius: 999px; background: rgba(0,0,0,.55); font-size: 12px; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wp-nav:active .ic { transform: scale(.92); background: var(--accent); border-color: var(--accent); }
+.wp-nav.prev { left: 16px; }
+.wp-nav.next { right: 16px; }
+.webplayer.nav-on .wp-nav { opacity: 1; pointer-events: auto; transform: translateY(-50%) scale(1); }
 .wp-zone { position: absolute; z-index: 2; top: 25%; bottom: 25%; width: 44px; }
 .wp-zone.left { left: 0; }
 .wp-zone.right { right: 0; }

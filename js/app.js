@@ -302,12 +302,18 @@ $('#search').addEventListener('input', e => { clearTimeout(searchT); searchT = s
 
 // ================= OYNATMA =================
 // Oynatıcıdaki ⏮ / ⏭: listede o an görünen sıradaki (tür, arama, favoriler dahil) önceki / sonraki kanal açılır
-function jumpFrom(ch, dir, hops = 0) {
+function neighbor(ch, dir) {
   const list = (state.shown || []).filter(c => !c.film);
-  if (!list.length) return;
+  if (!list.length) return null;
   const i = list.findIndex(c => c.id === ch.id);
-  const next = list[i < 0 ? (dir > 0 ? 0 : list.length - 1) : (i + dir + list.length) % list.length];
-  if (!next || (next.id === ch.id && list.length < 2)) return;
+  const n = list[i < 0 ? (dir > 0 ? 0 : list.length - 1) : (i + dir + list.length) % list.length];
+  return n && !(n.id === ch.id && list.length < 2) ? n : null;
+}
+const navNamesFor = ch => ({ prev: neighbor(ch, -1)?.name || '', next: neighbor(ch, 1)?.name || '' });
+
+function jumpFrom(ch, dir, hops = 0) {
+  const next = neighbor(ch, dir);
+  if (!next) return;
   toast(`${dir > 0 ? '⏭' : '⏮'} ${next.name}`, 1400);
   return playChannel(next, false, dir, hops);
 }
@@ -328,7 +334,7 @@ async function playChannel(ch, retried = false, navDir = 0, hops = 0) {
       const r = await YT.resolve(s.url);
       if (r.live && r.videoId) {
         markOk(s.url);
-        const yr = await YT.play({ title: ch.name, subtitle, videoId: r.videoId, nav: true });
+        const yr = await YT.play({ title: ch.name, subtitle, videoId: r.videoId, nav: true, navNames: navNamesFor(ch) });
         if (yr && yr.jump) jumpFrom(ch, yr.jump);
         return true;
       }
@@ -340,7 +346,7 @@ async function playChannel(ch, retried = false, navDir = 0, hops = 0) {
   if (ytStreams.length && YT.isYouTube(ch.streams[0].url) && await tryYouTube()) return;
   let res = { ok: false, failed: [] };
   if (direct.length) {
-    try { res = await play({ title: ch.name, subtitle, streams: direct, nav: true }); } catch (e) { toast('Oynatıcı açılamadı: ' + (e.message || e)); return; }
+    try { res = await play({ title: ch.name, subtitle, streams: direct, nav: true, navNames: navNamesFor(ch) }); } catch (e) { toast('Oynatıcı açılamadı: ' + (e.message || e)); return; }
     if (res && res.jump) {
       if (res.ok) markOk(direct[res.index || 0].url);
       else if (res.failed && res.failed.length) markFailed(res.failed); // kullanıcı geçmeden önce açılamayanlar

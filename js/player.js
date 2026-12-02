@@ -6,41 +6,51 @@ import { plugin } from './net.js';
 
 // streams: [{url, headers}] — sırayla denenir.
 // Sonuç: { ok: true, index } ya da { ok: false, failed: [url…] }
-// nav: ⏮ / ⏭ düğmeleri gösterilir; basılırsa sonuçta jump: -1 / 1 döner
-export async function play({ title, subtitle, streams, nav = false }) {
+// nav: önceki / sonraki kanal düğmeleri gösterilir; basılırsa sonuçta jump: -1 / 1 döner
+// navNames: { prev, next } düğmelerin altında yazan kanal adları
+export async function play({ title, subtitle, streams, nav = false, navNames = {} }) {
   const P = plugin('TiviPlayer');
-  if (P && P.play) return P.play({ title, subtitle: subtitle || '', streams, nav });
-  return webPlay({ title, subtitle, streams, nav });
+  if (P && P.play) return P.play({ title, subtitle: subtitle || '', streams, nav, prevName: navNames.prev || '', nextName: navNames.next || '' });
+  return webPlay({ title, subtitle, streams, nav, navNames });
 }
 
-// Önceki / sonraki kanal düğmeleri: ekrana dokununca görünür, 3,5 sn sonra kaybolur
-export function addNav(box, onJump) {
-  const mk = (dir, icon, label) => {
+// Önceki / sonraki ikonları (Material "skip previous / next")
+export const NAV_ICON = {
+  prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2.2v12H6zM9.6 12 18 18V6z"/></svg>',
+  next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.8 6H18v12h-2.2zM6 18l8.4-6L6 6z"/></svg>'
+};
+
+// Önceki / sonraki kanal düğmeleri: video oynarken gizli; ekrana bir kez dokununca/tıklayınca çıkar,
+// 3 sn sonra kendiliğinden kaybolur. Açıkken boş bir yere dokunmak düğmeleri hemen gizler.
+export function addNav(box, onJump, names = {}) {
+  const mk = (dir, label, name) => {
     const b = document.createElement('button');
     b.className = 'wp-nav ' + (dir < 0 ? 'prev' : 'next');
-    b.textContent = icon;
-    b.setAttribute('aria-label', label);
+    b.setAttribute('aria-label', label + (name ? ': ' + name : ''));
+    b.innerHTML = `<span class="ic">${NAV_ICON[dir < 0 ? 'prev' : 'next']}</span><span class="nm"></span>`;
+    b.querySelector('.nm').textContent = name || label;
+    b.addEventListener('pointerdown', e => e.stopPropagation());
     b.onclick = e => { e.stopPropagation(); onJump(dir); };
     box.appendChild(b);
   };
-  mk(-1, '⏮', 'Önceki kanal');
-  mk(1, '⏭', 'Sonraki kanal');
+  mk(-1, 'Önceki kanal', names.prev);
+  mk(1, 'Sonraki kanal', names.next);
   let t;
-  const show = () => { box.classList.add('nav-on'); clearTimeout(t); t = setTimeout(() => box.classList.remove('nav-on'), 3500); };
+  const hide = () => { clearTimeout(t); box.classList.remove('nav-on'); };
+  const show = () => { box.classList.add('nav-on'); clearTimeout(t); t = setTimeout(hide, 3000); };
+  const toggle = () => (box.classList.contains('nav-on') ? hide() : show());
   // Görünmez kenar şeritleri: YouTube oynatıcısı gibi dokunuşu kendisi alan içeriklerde de düğmeler çağrılabilsin
   for (const side of ['left', 'right']) {
     const z = document.createElement('div');
     z.className = 'wp-zone ' + side;
-    z.addEventListener('pointerdown', e => { e.stopPropagation(); show(); });
+    z.addEventListener('pointerdown', e => { e.stopPropagation(); toggle(); });
     box.appendChild(z);
   }
-  box.addEventListener('pointerdown', show);
-  box.addEventListener('mousemove', show);
-  show();
+  box.addEventListener('pointerdown', e => { if (!e.target.closest('.wp-close')) toggle(); });
 }
 
 // ---------- tarayıcı yedeği ----------
-function webPlay({ title, subtitle, streams, nav }) {
+function webPlay({ title, subtitle, streams, nav, navNames }) {
   return new Promise(resolve => {
     const box = document.createElement('div');
     box.className = 'webplayer';
@@ -55,7 +65,7 @@ function webPlay({ title, subtitle, streams, nav }) {
     const failed = [];
     const cleanup = res => { clearTimeout(timer); if (hls) hls.destroy(); box.remove(); resolve(res); };
     box.querySelector('.wp-close').onclick = () => cleanup(played ? { ok: true, index: idx } : { ok: false, failed, closed: true });
-    if (nav) addNav(box, dir => cleanup({ ok: played, index: Math.max(0, idx), failed, jump: dir }));
+    if (nav) addNav(box, dir => cleanup({ ok: played, index: Math.max(0, idx), failed, jump: dir }), navNames);
     const next = () => {
       if (hls) { hls.destroy(); hls = null; }
       if (idx >= 0 && !played) failed.push(streams[idx].url);
