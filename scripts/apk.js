@@ -29,7 +29,10 @@ if (release && !fs.existsSync(path.join(android, "keystore.properties"))) {
 }
 const run = (cmd, cwd = root) => execSync(cmd, { cwd, env, stdio: "inherit" });
 
-run("node scripts/build.js");
+// Android sürüm numarası android/app/build.gradle içindeki versionName ile aynı olmalı
+const gradle = fs.readFileSync(path.join(android, "app", "build.gradle"), "utf8");
+const version = (gradle.match(/versionName "([^"]+)"/) || [])[1] || "1.0.0";
+run(`node scripts/build.js --dist github --version ${version}`);
 run("npx cap sync android");
 const gradlew = `"${path.join(android, "gradlew.bat")}"`;
 run(release ? `${gradlew} assembleRelease bundleRelease --console=plain` : `${gradlew} assembleDebug --console=plain`, android);

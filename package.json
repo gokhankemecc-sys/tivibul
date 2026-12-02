@@ -1,8 +1,11 @@
 {
   "name": "tivibul",
-  "version": "1.0.0",
+  "productName": "TiviBul",
+  "version": "1.8.0",
   "private": true,
   "description": "TV kanallarını bul ve izle",
+  "author": "TiviBul",
+  "main": "desktop/main.js",
   "scripts": {
     "start": "node serve.js",
     "build": "node scripts/build.js",
@@ -10,18 +13,47 @@
     "apk": "node scripts/apk.js",
     "apk:release": "node scripts/apk.js --release",
     "android": "node scripts/build.js && npx cap sync android && npx cap open android",
-    "ios": "node scripts/build.js && npx cap sync ios && npx cap open ios"
+    "ios": "node scripts/build.js --dist appstore --version 1.2.0 && npx cap sync ios && npx cap open ios",
+    "desktop": "node scripts/build.js --dist desktop && electron .",
+    "desktop:dist": "node scripts/build.js --dist desktop && electron-builder --win --publish never"
+  },
+  "build": {
+    "appId": "com.tivibul.app",
+    "productName": "TiviBul",
+    "directories": { "output": "dist/desktop" },
+    "files": [
+      "desktop/**",
+      "www/**",
+      "package.json",
+      "!node_modules/@capacitor/**",
+      "!node_modules/hls.js/**"
+    ],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "desktop/icon.png",
+      "artifactName": "TiviBul-Kurulum-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "TiviBul",
+      "language": "1055"
+    },
+    "publish": [{ "provider": "github", "owner": "gokhankemecc-sys", "repo": "tivibul" }]
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",
     "@capacitor/app": "^8.1.2",
     "@capacitor/core": "^8.6.3",
     "@capacitor/ios": "^8.6.3",
+    "electron-updater": "^6.8.11",
     "hls.js": "^1.5.13"
   },
   "devDependencies": {
     "@capacitor/assets": "^4.0.0",
     "@capacitor/cli": "^8.6.3",
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0",
     "sharp": "^0.35.5"
   }
 }
