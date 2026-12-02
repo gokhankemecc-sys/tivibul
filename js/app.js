@@ -235,6 +235,7 @@ function renderChannels() {
     (state.group === 'Tümü' || groupsOf(c).includes(state.group)) &&
     (!q || c.name.toLocaleLowerCase('tr').includes(q) || (c.orig || '').toLocaleLowerCase('tr').includes(q) || (p.showNow && (nowNext(c)?.cur?.t || '').toLocaleLowerCase('tr').includes(q))) &&
     !(hideDead && h[c.id] === false));
+  state.shown = items; // ⏮ / ⏭ bu sırayla gezer
 
   const ul = $('#channelList');
   ul.innerHTML = '';
@@ -300,7 +301,19 @@ let searchT;
 $('#search').addEventListener('input', e => { clearTimeout(searchT); searchT = setTimeout(() => { state.query = e.target.value; renderChannels(); }, 150); });
 
 // ================= OYNATMA =================
-async function playChannel(ch, retried = false) {
+// Oynatıcıdaki ⏮ / ⏭: listede o an görünen sıradaki (tür, arama, favoriler dahil) önceki / sonraki kanal açılır
+function jumpFrom(ch, dir, hops = 0) {
+  const list = (state.shown || []).filter(c => !c.film);
+  if (!list.length) return;
+  const i = list.findIndex(c => c.id === ch.id);
+  const next = list[i < 0 ? (dir > 0 ? 0 : list.length - 1) : (i + dir + list.length) % list.length];
+  if (!next || (next.id === ch.id && list.length < 2)) return;
+  toast(`${dir > 0 ? '⏭' : '⏮'} ${next.name}`, 1400);
+  return playChannel(next, false, dir, hops);
+}
+
+// navDir/hops: ⏮ / ⏭ ile açıldıysa yön ve art arda açılamayan kanal sayısı
+async function playChannel(ch, retried = false, navDir = 0, hops = 0) {
   // Film: canlı yayın araması yapılmaz, video doğrudan resmî gömülü oynatıcıda açılır
   if (ch.film) return YT.play({ title: ch.name, subtitle: ch.info, videoId: ch.id.slice(5), cc: ch.cc });
   const streams = [...ch.streams].sort((a, b) => (recentlyFailed(a.url) ? 1 : 0) - (recentlyFailed(b.url) ? 1 : 0));
@@ -313,7 +326,12 @@ async function playChannel(ch, retried = false) {
     for (const s of ytStreams) {
       toast('YouTube yayını aranıyor…', 1500);
       const r = await YT.resolve(s.url);
-      if (r.live && r.videoId) { markOk(s.url); await YT.play({ title: ch.name, subtitle, videoId: r.videoId }); return true; }
+      if (r.live && r.videoId) {
+        markOk(s.url);
+        const yr = await YT.play({ title: ch.name, subtitle, videoId: r.videoId, nav: true });
+        if (yr && yr.jump) jumpFrom(ch, yr.jump);
+        return true;
+      }
       markFailed([s.url]);
     }
     return false;
@@ -322,12 +340,24 @@ async function playChannel(ch, retried = false) {
   if (ytStreams.length && YT.isYouTube(ch.streams[0].url) && await tryYouTube()) return;
   let res = { ok: false, failed: [] };
   if (direct.length) {
-    try { res = await play({ title: ch.name, subtitle, streams: direct }); } catch (e) { toast('Oynatıcı açılamadı: ' + (e.message || e)); return; }
+    try { res = await play({ title: ch.name, subtitle, streams: direct, nav: true }); } catch (e) { toast('Oynatıcı açılamadı: ' + (e.message || e)); return; }
+    if (res && res.jump) {
+      if (res.ok) markOk(direct[res.index || 0].url);
+      else if (res.failed && res.failed.length) markFailed(res.failed); // kullanıcı geçmeden önce açılamayanlar
+      return jumpFrom(ch, res.jump);
+    }
     if (res && res.ok) { markOk(direct[res.index || 0].url); return; }
     if (res && res.closed) return;
     markFailed(res?.failed || direct.map(s => s.url));
   }
   if (ytStreams.length && !YT.isYouTube(ch.streams[0].url) && await tryYouTube()) return;
+  // ⏮ / ⏭ ile gelinen kanal açılmadıysa aynı yönde sıradakine geç (en çok 8 kanal)
+  if (navDir && hops < 8) {
+    const li = document.querySelector(`#channelList li[data-id="${CSS.escape(ch.id)}"]`);
+    if (li) li.classList.add('h-bad');
+    toast(`“${ch.name}” açılmadı, sıradaki kanala geçiliyor…`, 1800);
+    return jumpFrom(ch, navDir, hops + 1);
+  }
   // Tüm adresler kapalı: listeyi internetten yeniden bul, yeni adres varsa dene
   if (!retried && state.mode === 'list') {
     toast('Yayın adresi kapanmış görünüyor, yeni adres aranıyor…', 3500);

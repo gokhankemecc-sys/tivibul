@@ -1,6 +1,7 @@
 // YouTube canlı yayınları: kanalın o anki canlı videosunu bulur ve resmi
 // gömülü oynatıcıda açar (yayın adresi YouTube'dan çıkarılmaz).
 import { getText, canBypassCors, expoCall } from './net.js';
+import { addNav } from './player.js';
 
 export const isYouTube = url => /(^|\.)youtube\.com\/|youtu\.be\//.test(url || '');
 
@@ -32,7 +33,8 @@ export async function resolve(url) {
 
 // Tam ekran gömülü oynatıcı; kapatılınca çözülür
 // cc: ayrı Türkçe altyazı dosyası olan filmlerde altyazıyı açar
-export function play({ title, subtitle, videoId, cc = false }) {
+// nav: canlı kanallarda ⏮ / ⏭ düğmeleri; basılırsa sonuçta jump: -1 / 1 döner
+export function play({ title, subtitle, videoId, cc = false, nav = false }) {
   return new Promise(resolveDone => {
     const box = document.createElement('div');
     box.className = 'webplayer yt';
@@ -45,9 +47,12 @@ export function play({ title, subtitle, videoId, cc = false }) {
     const sep = videoId.includes('?') ? '&' : '?';
     box.querySelector('iframe').src = `https://www.youtube.com/embed/${videoId}${sep}autoplay=1&rel=0&playsinline=1${cc ? '&cc_load_policy=1&cc_lang_pref=tr&hl=tr' : ''}`;
     document.body.appendChild(box);
-    const close = () => { box.remove(); window.removeEventListener('tivibul-back', close); resolveDone({ ok: true, index: 0 }); };
-    box.querySelector('.wp-close').onclick = close;
+    const close = (jump = 0) => { box.remove(); window.removeEventListener('tivibul-back', onBack); resolveDone({ ok: true, index: 0, jump }); };
+    const onBack = () => close();
+    box.querySelector('.wp-close').onclick = () => close();
+    // YouTube oynatıcısı dokunuşları kendisi alır; düğmeler kenarlardaki şeritlere dokununca da görünür
+    if (nav) addNav(box, dir => close(dir));
     // Android geri tuşu
-    window.addEventListener('tivibul-back', close);
+    window.addEventListener('tivibul-back', onBack);
   });
 }

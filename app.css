@@ -159,3 +159,12 @@ li.h-bad .h-dot { background: var(--muted); }
 .wp-top small { display: block; opacity: .7; }
 .wp-close { background: rgba(255,255,255,.15); border: 0; border-radius: 50%; width: 36px; height: 36px; color: #fff; }
 .wp-msg { position: absolute; left: 0; right: 0; top: 50%; text-align: center; }
+/* Önceki / sonraki kanal: ekrana dokununca görünür */
+.wp-nav { position: absolute; top: 50%; z-index: 3; width: 60px; height: 60px; margin-top: -30px; border: 0; border-radius: 50%;
+  background: rgba(0,0,0,.6); color: #fff; font-size: 24px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.wp-nav.prev { left: 14px; }
+.wp-nav.next { right: 14px; }
+.webplayer.nav-on .wp-nav { opacity: 1; pointer-events: auto; }
+.wp-zone { position: absolute; z-index: 2; top: 25%; bottom: 25%; width: 44px; }
+.wp-zone.left { left: 0; }
+.wp-zone.right { right: 0; }

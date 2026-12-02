@@ -6,14 +6,41 @@ import { plugin } from './net.js';
 
 // streams: [{url, headers}] — sırayla denenir.
 // Sonuç: { ok: true, index } ya da { ok: false, failed: [url…] }
-export async function play({ title, subtitle, streams }) {
+// nav: ⏮ / ⏭ düğmeleri gösterilir; basılırsa sonuçta jump: -1 / 1 döner
+export async function play({ title, subtitle, streams, nav = false }) {
   const P = plugin('TiviPlayer');
-  if (P && P.play) return P.play({ title, subtitle: subtitle || '', streams });
-  return webPlay({ title, subtitle, streams });
+  if (P && P.play) return P.play({ title, subtitle: subtitle || '', streams, nav });
+  return webPlay({ title, subtitle, streams, nav });
+}
+
+// Önceki / sonraki kanal düğmeleri: ekrana dokununca görünür, 3,5 sn sonra kaybolur
+export function addNav(box, onJump) {
+  const mk = (dir, icon, label) => {
+    const b = document.createElement('button');
+    b.className = 'wp-nav ' + (dir < 0 ? 'prev' : 'next');
+    b.textContent = icon;
+    b.setAttribute('aria-label', label);
+    b.onclick = e => { e.stopPropagation(); onJump(dir); };
+    box.appendChild(b);
+  };
+  mk(-1, '⏮', 'Önceki kanal');
+  mk(1, '⏭', 'Sonraki kanal');
+  let t;
+  const show = () => { box.classList.add('nav-on'); clearTimeout(t); t = setTimeout(() => box.classList.remove('nav-on'), 3500); };
+  // Görünmez kenar şeritleri: YouTube oynatıcısı gibi dokunuşu kendisi alan içeriklerde de düğmeler çağrılabilsin
+  for (const side of ['left', 'right']) {
+    const z = document.createElement('div');
+    z.className = 'wp-zone ' + side;
+    z.addEventListener('pointerdown', e => { e.stopPropagation(); show(); });
+    box.appendChild(z);
+  }
+  box.addEventListener('pointerdown', show);
+  box.addEventListener('mousemove', show);
+  show();
 }
 
 // ---------- tarayıcı yedeği ----------
-function webPlay({ title, subtitle, streams }) {
+function webPlay({ title, subtitle, streams, nav }) {
   return new Promise(resolve => {
     const box = document.createElement('div');
     box.className = 'webplayer';
@@ -28,6 +55,7 @@ function webPlay({ title, subtitle, streams }) {
     const failed = [];
     const cleanup = res => { clearTimeout(timer); if (hls) hls.destroy(); box.remove(); resolve(res); };
     box.querySelector('.wp-close').onclick = () => cleanup(played ? { ok: true, index: idx } : { ok: false, failed, closed: true });
+    if (nav) addNav(box, dir => cleanup({ ok: played, index: Math.max(0, idx), failed, jump: dir }));
     const next = () => {
       if (hls) { hls.destroy(); hls = null; }
       if (idx >= 0 && !played) failed.push(streams[idx].url);
