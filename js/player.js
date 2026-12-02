@@ -47,13 +47,12 @@ export function addNav(box, onJump, names = {}) {
     z.addEventListener('pointerdown', e => { e.stopPropagation(); toggle(); });
     box.appendChild(z);
   }
-  // Video üstündeki dokunma katmanı: tarayıcının "videoya tıklayınca durdur" davranışını engeller
-  if (box.querySelector('video')) {
-    const tap = document.createElement('div');
-    tap.className = 'wp-tap';
-    box.appendChild(tap);
-  }
+  // Video üstündeki dokunma katmanı: tarayıcının / YouTube'un "dokununca durdur" davranışını engeller
+  const tap = document.createElement('div');
+  tap.className = 'wp-tap';
+  box.appendChild(tap);
   box.addEventListener('pointerdown', e => { if (!e.target.closest('.wp-close')) toggle(); });
+  return { tap };
 }
 
 // ---------- tarayıcı yedeği ----------
