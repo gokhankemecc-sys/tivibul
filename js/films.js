@@ -10,7 +10,7 @@ const FILM_URLS = [
   `https://cdn.jsdelivr.net/gh/${REPO}@main/film-listesi/filmler.json`
 ];
 const REFRESH_MS = 6 * 3600e3;
-const CACHE_KEY = 'list:filmler'; // "Kanal önbelleğini temizle" bunu da siler
+const CACHE_KEY = 'list:filmler2'; // "Kanal önbelleğini temizle" bunu da siler
 
 export const CATEGORIES = [
   { code: 'film:turkce', name: 'Türkçe filmler', short: 'Türkçe', icon: '🎬' },
@@ -32,6 +32,7 @@ export function parseFilms(text) {
       id: 'film:' + f.yt,
       film: true,
       name: String(f.ad),
+      year: Number(f.yil) || 0,
       orig: String(f.orijinal || ''),
       lang: f.dil,
       genres,

@@ -107,6 +107,9 @@ export function render(root, data, api) {
     wrap.appendChild(shelf(title, list.slice(0, MAX).map(c => card(c, curOf(c), () => api.play(c, list))), () => api.allChannels(group)));
   };
   chShelf(live.some(curOf) ? 'Şu an yayında' : 'Canlı kanallar', live, 'Tümü');
+  // 2012 ve sonrası, en yeni başta
+  const fresh = films.filter(f => f.year >= 2012).sort((a, b) => b.year - a.year || a.name.localeCompare(b.name, 'tr'));
+  if (fresh.length) wrap.appendChild(shelf('Yeni filmler (2012+)', fresh.map(f => card(f, null, () => api.play(f, fresh)))));
   if (films.length) wrap.appendChild(shelf('Filmler', films.slice(0, MAX).map(f => card(f, null, () => api.play(f, films))), api.allFilms));
   for (const g of ['Haber', 'Spor', 'Belgesel', 'Çocuk']) chShelf(g, channels.filter(c => api.groupLabel(c.group) === g), g);
 
