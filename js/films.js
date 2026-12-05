@@ -9,7 +9,7 @@ const FILM_URLS = [
   `https://raw.githubusercontent.com/${REPO}/main/film-listesi/filmler.json`,
   `https://cdn.jsdelivr.net/gh/${REPO}@main/film-listesi/filmler.json`
 ];
-const REFRESH_MS = 6 * 3600e3;
+const REFRESH_MS = 10 * 60e3;
 const CACHE_KEY = 'list:filmler2'; // "Kanal önbelleğini temizle" bunu da siler
 
 export const CATEGORIES = [
@@ -25,11 +25,18 @@ export function parseFilms(text) {
   const seen = new Set();
   const out = [];
   for (const f of JSON.parse(text).filmler || []) {
-    if (!f || !/^[\w-]{11}$/.test(f.yt || '') || !f.ad || !LANG[f.dil] || seen.has(f.yt)) continue;
-    seen.add(f.yt);
+    if (!f || !f.ad || !LANG[f.dil]) continue;
+    // YouTube kimliği ya da (yönetim sayfasından eklenen) doğrudan https video adresi
+    const yt = /^[\w-]{11}$/.test(f.yt || '') ? f.yt : '';
+    const url = !yt && /^https:\/\//.test(f.url || '') ? f.url : '';
+    const key = yt || url;
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
     const genres = Array.isArray(f.tur) && f.tur.length ? f.tur.map(String) : ['Diğer'];
     out.push({
-      id: 'film:' + f.yt,
+      id: 'film:' + key,
+      direct: !!url,
+      added: Number(f.eklendi) || 0,
       film: true,
       name: String(f.ad),
       year: Number(f.yil) || 0,
@@ -39,8 +46,8 @@ export function parseFilms(text) {
       group: genres[0],
       cc: f.altyazi === 'dosya', // ayrı Türkçe altyazı dosyası varsa oynatıcıda açılır
       info: [f.yil, f.dk && f.dk + ' dk', LANG[f.dil], f.kaynak].filter(Boolean).join(' · '),
-      logo: `https://i.ytimg.com/vi/${f.yt}/mqdefault.jpg`,
-      streams: [{ url: 'https://www.youtube.com/watch?v=' + f.yt }]
+      logo: /^https:\/\//.test(f.afis || '') ? f.afis : yt ? `https://i.ytimg.com/vi/${yt}/mqdefault.jpg` : '',
+      streams: [{ url: url || 'https://www.youtube.com/watch?v=' + yt }]
     });
   }
   return out;

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>TiviBul Yönetim</title>
+<style>
+body{font:16px system-ui,sans-serif;background:#0f1117;color:#eee;max-width:640px;margin:0 auto;padding:20px}
+h1{font-size:1.4rem}section{background:#1a1d27;border-radius:12px;padding:16px;margin:16px 0}
+label{display:block;margin:10px 0 4px;font-size:.9rem;color:#aab}
+input,select{width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #333a4d;background:#0f1117;color:#eee;font:inherit}
+input[type=checkbox]{width:auto;margin-right:8px}
+button{margin-top:12px;padding:10px 16px;border:0;border-radius:8px;background:#3b82f6;color:#fff;font:inherit;cursor:pointer}
+button:disabled{opacity:.5}li{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0}
+li button{margin:0;background:#7f1d1d}ul{padding:0}.small{font-size:.85rem;color:#aab}a{color:#7ab8ff}
+#msg{position:sticky;bottom:8px;background:#26304a;border-radius:8px;padding:10px}#msg:empty{display:none}
+</style>
+</head>
+<body>
+<h1>TiviBul Yönetim</h1>
+<section>
+  <form id="login">
+    <label for="token">GitHub erişim anahtarı</label>
+    <input id="token" type="password" autocomplete="off" required>
+    <button>Bağlan</button>
+  </form>
+  <p class="small">Anahtarı <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub'da oluştur</a>: yalnızca <b>tivibul</b> deposu, <b>Contents: Read and write</b>, kısa süreli. Anahtar yalnızca bu sekmede tutulur, sekme kapanınca silinir. Kimseyle paylaşma.</p>
+</section>
+<div id="panel" hidden>
+  <section>
+    <form id="add">
+      <label for="link">Film bağlantısı (YouTube ya da https ile başlayan .mp4 / .m3u8)</label>
+      <input id="link" type="url" required>
+      <label for="ad">Film adı</label><input id="ad" required>
+      <label for="yil">Yapım yılı</label><input id="yil" type="number" min="1900" max="2100">
+      <label for="dil">Dil</label>
+      <select id="dil"><option value="yerli">Yerli film</option><option value="dublaj">Türkçe dublaj</option><option value="altyazi">Türkçe altyazılı</option></select>
+      <label for="tur">Tür (virgülle)</label><input id="tur" placeholder="Dram, Komedi">
+      <label for="afis">Afiş resmi adresi (isteğe bağlı)</label><input id="afis" type="url">
+      <label><input type="checkbox" required>Bu filmi yayınlama hakkım ya da izni var.</label>
+      <button>Filmi ekle</button>
+    </form>
+  </section>
+  <section><b>Buradan eklenen filmler</b><ul id="list"></ul></section>
+</div>
+<p id="msg" role="status"></p>
+<script type="module" src="js/yonetim.js"></script>
+</body>
+</html>

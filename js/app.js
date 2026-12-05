@@ -369,6 +369,7 @@ function jumpFrom(ch, dir, hops = 0) {
 // navDir/hops: ⏮ / ⏭ ile açıldıysa yön ve art arda açılamayan kanal sayısı
 async function playChannel(ch, retried = false, navDir = 0, hops = 0) {
   // Film: canlı yayın araması yapılmaz, video doğrudan resmî gömülü oynatıcıda açılır
+  if (ch.film && ch.direct) return play({ title: ch.name, subtitle: ch.info, streams: ch.streams });
   if (ch.film) return YT.play({ title: ch.name, subtitle: ch.info, videoId: ch.id.slice(5), cc: ch.cc });
   const streams = [...ch.streams].sort((a, b) => (recentlyFailed(a.url) ? 1 : 0) - (recentlyFailed(b.url) ? 1 : 0));
   const nn = nowNext(ch);
