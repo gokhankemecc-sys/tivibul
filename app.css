@@ -178,3 +178,50 @@ li.h-bad .h-dot { background: var(--muted); }
 .wp-zone { position: absolute; z-index: 2; top: 25%; bottom: 25%; width: 44px; }
 .wp-zone.left { left: 0; }
 .wp-zone.right { right: 0; }
+
+/* ===== Geniş ekran (bilgisayar / TV): üst menü, ana sayfa, ızgara kanal listesi ===== */
+#tabs .home-tab { display: none; }
+@media (min-width: 900px) {
+  #top { height: 60px; padding: 0 24px; justify-content: flex-end; }
+  .brand { margin-right: auto; }
+  .pick { flex: 0 0 200px; }
+  #tabs { top: 0; bottom: auto; left: 150px; right: 280px; height: 60px; z-index: 11; background: none; border: 0; padding: 0; justify-content: center; align-items: center; gap: 4px; }
+  #tabs button, #tabs .home-tab { display: flex; flex: 0 1 auto; flex-direction: row; padding: 9px 12px; border-radius: 999px; font-size: .9em; white-space: nowrap; }
+  #tabs button span { display: none; }
+  #tabs button.active { background: var(--panel2); color: var(--text); font-weight: 600; }
+  .page { top: 60px; bottom: 0; }
+  #pageChannels .tools { padding: 16px 24px 8px; }
+  #channelList { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); align-content: start; column-gap: 16px; padding: 0 16px 24px; }
+  #channelList li.empty { grid-column: 1 / -1; }
+  #pagePlaylists, #pageSettings { padding: 20px max(24px, calc(50% - 360px)) 32px; }
+  #sheet { left: 50%; right: auto; width: 560px; transform: translateX(-50%); }
+  #banner { bottom: 16px; }
+  #toast { bottom: 24px; }
+}
+.hm { max-width: 1360px; margin: 0 auto; padding: 24px 32px 48px; display: flex; flex-direction: column; gap: 28px; }
+.hm-msg { text-align: center; padding: 40px 0; }
+.hm-hero { min-height: 280px; display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 40px; border-radius: 20px; border: 1px solid var(--line); background: var(--panel2); }
+.hm-hero-text { min-width: 0; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.hm-hero h1 { margin: 0; font-size: 2.6em; line-height: 1.15; }
+.hm-hero p { margin: 0; }
+.hm-kicker { font-size: .8em; font-weight: 700; letter-spacing: .08em; color: var(--accent2); }
+.hm-hero-pic { flex: 0 0 32%; height: 180px; display: grid; place-items: center; }
+.hm-hero-pic img.ch-logo, .hm-hero-pic img { width: 100%; height: 180px; object-fit: contain; background: none; }
+.hm-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.hm-head h2 { margin: 0 auto 0 0; font-size: 1.25em; }
+.hm-all, .hm-arrow { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; height: 34px; padding: 0 14px; }
+.hm-arrow { width: 34px; padding: 0; font-size: 20px; line-height: 1; }
+.hm-row { display: flex; gap: 14px; overflow-x: auto; padding: 3px; scrollbar-width: none; }
+.hm-row::-webkit-scrollbar { display: none; }
+.hm-card { flex: 0 0 220px; min-width: 0; display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+.hm-card:hover, .hm-card:focus-visible { border-color: var(--accent); outline: 2px solid var(--accent); }
+.hm-pic { height: 112px; display: grid; place-items: center; border-radius: 9px; overflow: hidden; background: #0b0d10; }
+.hm-pic img.ch-logo { width: 70%; height: 70%; background: none; }
+.hm-card.film .hm-pic img { width: 100%; height: 100%; object-fit: cover; }
+.hm-ph { font-size: 22px; font-weight: 700; color: #a3abb9; }
+.hide-logos .hm-pic .ch-logo, .hide-logos .hm-hero-pic { display: none !important; }
+.hm-name, .hm-sub { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.hm-name { font-weight: 600; }
+.hm-sub { font-size: .82em; color: var(--muted); }
+.hm-card .ch-bar { display: block; height: 3px; background: var(--line); }
+.hm-card .ch-bar i { height: 100%; }

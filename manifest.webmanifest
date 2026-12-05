@@ -1,7 +1,7 @@
 {
   "name": "TiviBul",
   "short_name": "TiviBul",
-  "description": "Türkiye ve Avrupa'nın herkese açık, ücretsiz TV kanalları",
+  "description": "Türkiye ve Avrupa TV kanalları için oynatıcı",
   "lang": "tr",
   "start_url": "./",
   "scope": "./",

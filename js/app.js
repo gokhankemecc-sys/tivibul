@@ -9,6 +9,7 @@ import * as Speed from './speedtest.js';
 import * as Update from './update.js';
 import { play } from './player.js';
 import * as YT from './youtube.js';
+import * as Home from './home.js';
 import { APP_VERSION } from './config.js';
 
 const $ = s => document.querySelector(s);
@@ -102,10 +103,57 @@ function showPage(id, mode) {
     else if (mode === 'film') openList(Films.isFilmCode(state.code) ? state.code : load('lastFilm', 'film:turkce'));
     else openList(Films.isFilmCode(state.code) ? load('lastTv', 'tr') : state.code);
   }
+  if (id === 'pageHome') openHome();
   if (id === 'pagePlaylists') renderPlaylists();
   if (id === 'pageSettings') renderSettings();
 }
 document.querySelectorAll('#tabs button').forEach(b => (b.onclick = () => showPage(b.dataset.page, b.dataset.mode)));
+
+// ================= ANA SAYFA (geniş ekran) =================
+const home = { films: [], loading: false };
+const homeActive = () => $('#pageHome').classList.contains('active');
+
+function renderHome() {
+  if (!homeActive()) return;
+  const hidden = prefs().hideDead && prefs().healthCheck ? state.health[state.code] || {} : {};
+  Home.render($('#pageHome'), {
+    channels: (state.lists[state.code] || []).filter(c => hidden[c.id] !== false),
+    films: home.films,
+    message: home.loading ? 'Kanal listesi yükleniyor…' : 'Liste indirilemedi. İnterneti kontrol edip yeniden deneyin.'
+  }, {
+    nowNext: c => (prefs().showNow ? nowNext(c) : null),
+    groupLabel,
+    fmtHM,
+    play: (c, list) => { state.shown = list; playChannel(c); }, // ⏮ / ⏭ rafın sırasıyla gezer
+    schedule: (c, list) => { state.shown = list; showSchedule(c); },
+    allChannels: group => { showPage('pageChannels', 'list'); state.group = group; },
+    allFilms: () => showPage('pageChannels', 'film')
+  });
+}
+
+async function openHome() {
+  const code = load('lastTv', 'tr');
+  state.code = code;
+  state.mode = 'list';
+  state.group = 'Tümü';
+  save('lastCode', code);
+  $('#listTitle').textContent = listName(code);
+  home.loading = true;
+  renderHome();
+  Films.loadCategory('film:turkce').then(d => { home.films = d.channels; renderHome(); }).catch(() => {});
+  let data;
+  try {
+    data = await Lists.loadList(code, false, upd => { state.lists[upd.code] = upd.channels; if (state.code === upd.code) renderHome(); });
+  } catch { data = null; }
+  if (state.code !== code) return;
+  home.loading = false;
+  if (data) { state.lists[code] = data.channels; state.listInfo = data; }
+  renderHome();
+  if (data) loadEpg(code);
+}
+setInterval(renderHome, 60000);
+// Pencere daralırsa telefon görünümüne dönülür
+Home.wide.addEventListener('change', e => { if (!e.matches && homeActive()) showPage('pageChannels', 'list'); });
 
 // ================= LİSTE AÇMA =================
 async function openList(code, force = false) {
@@ -137,7 +185,7 @@ async function loadEpg(code, force = false) {
     const d = await Epg.getEpg(code, force);
     Object.assign(state.epg, d.programmes || {});
     state.epgInfo[code] = d;
-    if (state.code === code || state.mode === 'fav') { refreshNow(); updateStatus(); }
+    if (state.code === code || state.mode === 'fav') { refreshNow(); updateStatus(); renderHome(); }
   } catch {}
 }
 
@@ -614,7 +662,8 @@ if (AppP) {
 applyLook();
 renderSpeed(load('lastSpeed', null));
 if (!(state.code === 'fav' || COUNTRIES.some(c => c.code === state.code) || Lists.playlists().some(p => 'pl:' + p.id === state.code))) state.code = 'tr';
-showPage('pageChannels', 'list');
+if (Home.wide.matches) showPage('pageHome');
+else showPage('pageChannels', 'list');
 plugin('SplashScreen')?.hide().catch(() => {});
 setTimeout(() => checkUpdate(false), 5000);
 window.__tivibul = { state, prefs, isNative, platform };
