@@ -3,6 +3,7 @@ import { load, save } from './store.js';
 import { isNative, platform, plugin } from './net.js';
 import * as Lists from './lists.js';
 import * as Films from './films.js';
+import * as Series from './series.js';
 import * as Epg from './epg.js';
 import * as Health from './health.js';
 import * as Speed from './speedtest.js';
@@ -24,7 +25,9 @@ const state = {
   health: {},              // code -> {id: bool}
   healthRun: null,
   group: 'Tümü',
-  query: ''
+  query: '',
+  filmSort: load('filmSort', 'ad'), // Films.SORTS
+  filmDecade: ''                   // '' | Films.DECADES
 };
 
 // ================= GÖRÜNÜM / TERCİHLER =================
@@ -82,8 +85,11 @@ const GROUPS = {
   Weather: 'Hava Durumu', Outdoor: 'Doğa', Auto: 'Otomobil', Comedy: 'Komedi', Legislative: 'Meclis', Shop: 'Alışveriş', Undefined: 'Diğer'
 };
 // Bir film birden fazla türde görünebilir; kanalların tek grubu vardır
-const groupsOf = c => (c.film && state.mode !== 'fav' ? c.genres : [c.film ? 'Film' : groupLabel(c.group)]);
-const listName = code => (Films.CATEGORIES.find(c => c.code === code) || {}).name || Lists.listName(code);
+const groupsOf = c => (c.episode ? [c.season ? `${c.season}. Sezon` : 'Bölümler']
+  : (c.film || c.isSeries) && state.mode !== 'fav' ? c.genres : [c.film ? 'Film' : c.episode ? 'Dizi' : groupLabel(c.group)]);
+const isVod = code => Films.isFilmCode(code) || Series.isSeriesCode(code); // film / dizi: yayın akışı ve canlı kontrolü yok
+const listName = code => (Series.isEpisodesCode(code) ? (state.seriesName || 'Bölümler')
+  : ([...Films.CATEGORIES, ...Series.CATEGORIES].find(c => c.code === code) || {}).name || Lists.listName(code));
 const groupLabel = g => { const f = (g || 'Undefined').split(';')[0].trim() || 'Undefined'; return GROUPS[f] || f; };
 
 // ================= SAYFALAR =================
@@ -100,7 +106,8 @@ function showPage(id, mode) {
     state.mode = mode === 'fav' ? 'fav' : 'list';
     if (mode === 'fav') { $('#listTitle').textContent = 'Favorilerim'; renderChannels(); updateStatus(); }
     else if (mode === 'film') openList(Films.isFilmCode(state.code) ? state.code : load('lastFilm', 'film:turkce'));
-    else openList(Films.isFilmCode(state.code) ? load('lastTv', 'tr') : state.code);
+    else if (mode === 'dizi') openList(Series.isSeriesCode(state.code) ? state.code : load('lastDizi', 'dizi:turkce'));
+    else openList(isVod(state.code) ? load('lastTv', 'tr') : state.code);
   }
   if (id === 'pagePlaylists') renderPlaylists();
   if (id === 'pageSettings') renderSettings();
@@ -112,27 +119,30 @@ async function openList(code, force = false) {
   state.code = code;
   state.group = 'Tümü';
   save('lastCode', code);
-  const film = Films.isFilmCode(code);
-  save(film ? 'lastFilm' : 'lastTv', code);
-  markTab('pageChannels', film ? 'film' : 'list');
-  $('#search').placeholder = film ? 'Film ara…' : 'Kanal veya program ara…';
+  const film = Films.isFilmCode(code), dizi = Series.isSeriesCode(code), eps = Series.isEpisodesCode(code);
+  save(film ? 'lastFilm' : dizi ? 'lastDizi' : 'lastTv', code);
+  markTab('pageChannels', film ? 'film' : dizi ? 'dizi' : 'list');
+  $('#search').value = ''; state.query = '';
+  $('#search').placeholder = film ? 'Film ara…' : eps ? 'Bölüm ara…' : dizi ? 'Dizi ara…' : 'Kanal veya program ara…';
   $('#listTitle').textContent = listName(code);
-  $('#listStatus').textContent = film ? 'Film listesi yükleniyor…' : force ? 'Kaynaklar internetten yeniden aranıyor…' : 'Kanal listesi yükleniyor…';
+  $('#listStatus').textContent = film ? 'Film listesi yükleniyor…' : dizi ? 'Dizi listesi yükleniyor…' : force ? 'Kaynaklar internetten yeniden aranıyor…' : 'Kanal listesi yükleniyor…';
   if (!state.lists[code] || force) $('#channelList').innerHTML = '';
-  const data = film ? await Films.loadCategory(code, force) : await Lists.loadList(code, force, upd => { state.lists[upd.code] = upd.channels; if (state.code === upd.code && state.mode === 'list') renderChannels(); });
+  const data = film ? await Films.loadCategory(code, force) : dizi ? await Series.loadCategory(code, force) : await Lists.loadList(code, force, upd => { state.lists[upd.code] = upd.channels; if (state.code === upd.code && state.mode === 'list') renderChannels(); });
   if (state.code !== code) return;
   state.lists[code] = data.channels;
   state.listInfo = data;
   if (code.startsWith('pl:') && !data.offline) Lists.setPlaylistCount(code.slice(3), data.channels.length);
+  if (eps && data.series) { state.seriesName = data.series.name; $('#listTitle').textContent = data.series.name; }
   if (state.mode === 'list') renderChannels();
   updateStatus();
-  if (film) return; // filmlerde yayın akışı ve canlı yayın kontrolü yok
+  if (eps) scrollToResume();
+  if (film || dizi) return; // film ve dizilerde yayın akışı ve canlı yayın kontrolü yok
   loadEpg(code);
   startHealth(code);
 }
 
 async function loadEpg(code, force = false) {
-  if (Films.isFilmCode(code)) return;
+  if (isVod(code)) return;
   try {
     const d = await Epg.getEpg(code, force);
     Object.assign(state.epg, d.programmes || {});
@@ -142,7 +152,7 @@ async function loadEpg(code, force = false) {
 }
 
 function startHealth(code) {
-  if (Films.isFilmCode(code) || !prefs().healthCheck || !Health.available()) return;
+  if (isVod(code) || !prefs().healthCheck || !Health.available()) return;
   const list = state.lists[code] || [];
   state.health[code] = state.health[code] || {};
   const run = (state.healthRun = { code, done: 0, ok: 0, total: list.length, finished: false });
@@ -172,7 +182,7 @@ function updateStatus() {
     const n = (state.lists[state.code] || []).length;
     if (d && d.code === state.code) {
       if (d.offline && !n) parts.push(state.code.startsWith('pl:') ? 'Bu liste şu anda açılamıyor.' : 'Liste indirilemedi. İnterneti kontrol edip ⟳ yenileyin.');
-      else parts.push(`${n} ${Films.isFilmCode(state.code) ? 'film' : 'kanal'}${d.offline ? ' (çevrimdışı)' : ''}`);
+      else parts.push(`${n} ${Films.isFilmCode(state.code) ? 'film' : Series.isEpisodesCode(state.code) ? 'bölüm' : Series.isSeriesCode(state.code) ? 'dizi' : 'kanal'}${d.offline ? ' (çevrimdışı)' : ''}`);
     }
     const run = state.healthRun;
     if (run && run.code === state.code && prefs().healthCheck) parts.push(run.finished ? `✔ ${run.ok} yayında` : `kontrol ${run.done}/${run.total}`);
@@ -181,7 +191,7 @@ function updateStatus() {
   }
   $('#listStatus').textContent = parts.join(' · ');
   const hd = $('#hideDeadBtn');
-  hd.hidden = state.mode === 'fav' || Films.isFilmCode(state.code) || !prefs().healthCheck || !Health.available();
+  hd.hidden = state.mode === 'fav' || isVod(state.code) || !prefs().healthCheck || !Health.available();
   hd.classList.toggle('active', prefs().hideDead);
 }
 $('#hideDeadBtn').onclick = () => { setPref({ hideDead: !prefs().hideDead }); renderChannels(); updateStatus(); };
@@ -204,11 +214,20 @@ function renderChannels() {
   const p = prefs();
   const found = [...new Set(list.flatMap(groupsOf))];
   const filmList = state.mode === 'list' && Films.isFilmCode(state.code);
-  if (filmList) found.sort((a, b) => a.localeCompare(b, 'tr'));
+  const vodList = state.mode === 'list' && isVod(state.code);
+  if (vodList) found.sort((a, b) => a.localeCompare(b, 'tr', { numeric: true }));
   const groups = ['Tümü', ...found];
   if (!groups.includes(state.group)) state.group = 'Tümü';
   const bar = $('#groupBar');
   bar.innerHTML = '';
+  // Bölüm listesinde diziler listesine dönüş
+  if (state.mode === 'list' && Series.isEpisodesCode(state.code)) {
+    const b = document.createElement('button');
+    b.className = 'chip back';
+    b.textContent = '← Diziler';
+    b.onclick = () => openList(state.seriesParent || 'dizi:turkce');
+    bar.appendChild(b);
+  }
   // Filmlerde önce dil seçimi (Türkçe / Altyazılı), sonra türler
   if (filmList) {
     for (const c of Films.CATEGORIES) {
@@ -228,36 +247,45 @@ function renderChannels() {
       bar.appendChild(b);
     }
   }
+  $('#filmBar').hidden = !filmList;
+  if (filmList) fillFilmBar(list);
   const q = state.query.toLocaleLowerCase('tr');
   const h = state.mode === 'fav' ? {} : (state.health[state.code] || {});
   const hideDead = p.hideDead && p.healthCheck && state.mode !== 'fav';
-  const items = list.filter(c =>
+  const has = s => (s || '').toLocaleLowerCase('tr').includes(q);
+  let items = list.filter(c =>
     (state.group === 'Tümü' || groupsOf(c).includes(state.group)) &&
-    (!q || c.name.toLocaleLowerCase('tr').includes(q) || (c.orig || '').toLocaleLowerCase('tr').includes(q) || (p.showNow && (nowNext(c)?.cur?.t || '').toLocaleLowerCase('tr').includes(q))) &&
+    (!filmList || !state.filmDecade || Films.decadeOf(c.year) === state.filmDecade) &&
+    (!q || has(c.name) || has(c.orig) || (c.film && (has(c.director) || (c.cast || []).some(has))) || (p.showNow && has(nowNext(c)?.cur?.t))) &&
     !(hideDead && h[c.id] === false));
+  if (filmList) items = Films.sortFilms(items, state.filmSort);
   state.shown = items; // ⏮ / ⏭ bu sırayla gezer
 
   const ul = $('#channelList');
   ul.innerHTML = '';
+  ul.classList.toggle('film-grid', filmList);
+  if (filmList && items.length) return renderFilmGrid(ul, items);
   if (!items.length) {
     const msg = state.mode === 'fav' && !list.length ? 'Henüz favori yok. Kanal listesinde ☆ simgesine dokunarak ekleyebilirsin.'
-      : list.length ? `Aramaya uygun ${filmList ? 'film' : 'kanal'} yok.` : '';
+      : list.length ? `Aramaya uygun ${filmList ? 'film' : Series.isEpisodesCode(state.code) ? 'bölüm' : Series.isSeriesCode(state.code) ? 'dizi' : 'kanal'} yok.` : '';
     if (msg) ul.innerHTML = `<li class="empty">${esc(msg)}</li>`;
     return;
   }
   const f = favs();
+  const w = Series.watched();
   const frag = document.createDocumentFragment();
   for (const c of items) {
     const li = document.createElement('li');
     li.dataset.id = c.id;
     if (h[c.id] === true) li.classList.add('h-ok');
     if (h[c.id] === false) li.classList.add('h-bad');
+    if (c.episode && w[c.id]) li.classList.add('watched');
     const logo = c.logo
       ? `<img class="ch-logo" loading="lazy" referrerpolicy="no-referrer" src="${esc(c.logo)}" alt="">`
       : `<div class="ch-logo ph">${esc(c.name.slice(0, 3).toUpperCase())}</div>`;
     li.innerHTML = `${logo}<div class="ch-text"><div class="ch-name">${esc(c.name)}</div><div class="ch-now"></div></div>
       <span class="h-dot"></span>
-      <button class="ch-btn info" aria-label="${c.film ? 'Film bilgisi' : 'Yayın akışı'}">ⓘ</button>
+      <button class="ch-btn info" aria-label="${c.film ? 'Film bilgisi' : c.isSeries ? 'Dizi bilgisi' : c.episode ? 'Bölüm bilgisi' : 'Yayın akışı'}">ⓘ</button>
       <button class="ch-btn fav${f[c.id] ? ' fav-on' : ''}" aria-label="Favori">${f[c.id] ? '★' : '☆'}</button>`;
     const img = li.querySelector('img');
     if (img) img.onerror = () => { const d = document.createElement('div'); d.className = 'ch-logo ph'; d.textContent = c.name.slice(0, 3).toUpperCase(); img.replaceWith(d); };
@@ -265,6 +293,7 @@ function renderChannels() {
     li.onclick = e => {
       if (e.target.closest('.fav')) return toggleFav(c, li);
       if (e.target.closest('.info')) return showSchedule(c);
+      if (c.isSeries) return openSeries(c);
       playChannel(c);
     };
     frag.appendChild(li);
@@ -272,9 +301,100 @@ function renderChannels() {
   ul.appendChild(frag);
 }
 
+// ================= FİLM ARŞİVİ (afiş ızgarası) =================
+function fillFilmBar(list) {
+  const sort = $('#filmSort'), dec = $('#filmDecade');
+  sort.innerHTML = Films.SORTS.map(s => `<option value="${s.v}"${s.v === state.filmSort ? ' selected' : ''}>↕ ${esc(s.name)}</option>`).join('');
+  const have = new Set(list.map(c => Films.decadeOf(c.year)));
+  if (state.filmDecade && !have.has(state.filmDecade)) state.filmDecade = '';
+  dec.innerHTML = `<option value="">📅 Tüm yıllar</option>` + Films.DECADES.filter(d => have.has(d))
+    .map(d => `<option value="${d}"${d === state.filmDecade ? ' selected' : ''}>${esc(Films.decadeName(d))}</option>`).join('');
+}
+$('#filmSort').onchange = e => { state.filmSort = e.target.value; save('filmSort', state.filmSort); renderChannels(); $('#channelList').scrollTop = 0; };
+$('#filmDecade').onchange = e => { state.filmDecade = e.target.value; renderChannels(); $('#channelList').scrollTop = 0; };
+
+const posterPh = c => { const d = document.createElement('div'); d.className = 'fc-img ph'; d.textContent = c.name; return d; };
+const fmtRating = c => (c.rating && c.votes >= 5 ? c.rating.toFixed(1) : '');
+
+function renderFilmGrid(ul, items) {
+  const f = favs();
+  const frag = document.createDocumentFragment();
+  for (const c of items) {
+    const li = document.createElement('li');
+    li.className = 'fc';
+    li.dataset.id = c.id;
+    li.tabIndex = 0;
+    const r = fmtRating(c);
+    // TMDB afişi yoksa videonun kapak karesi kırpılarak gösterilir
+    li.innerHTML = `<div class="fc-pic"><img class="fc-img${c.poster ? '' : ' crop'}" loading="lazy" referrerpolicy="no-referrer" alt="">
+        ${r ? `<span class="fc-rate">★ ${r}</span>` : ''}${f[c.id] ? '<span class="fc-fav">★</span>' : ''}
+        ${c.lang === 'dublaj' ? '<span class="fc-tag">Dublaj</span>' : c.lang === 'altyazi' ? '<span class="fc-tag">Altyazı</span>' : ''}</div>
+      <div class="fc-name"></div><div class="fc-sub"></div>`;
+    li.querySelector('.fc-name').textContent = c.name;
+    li.querySelector('.fc-sub').textContent = [c.year, c.mins && c.mins + ' dk'].filter(Boolean).join(' · ');
+    const img = li.querySelector('img');
+    if (!c.poster && !c.thumb) img.replaceWith(posterPh(c)); // resmi olmayan doğrudan video
+    else img.src = c.poster || c.thumb;
+    img.onerror = () => {
+      if (c.poster && img.src !== c.thumb) { img.classList.add('crop'); img.src = c.thumb; }
+      else img.replaceWith(posterPh(c));
+    };
+    li.onclick = () => showFilm(c);
+    li.onkeydown = e => { if (e.key === 'Enter') showFilm(c); };
+    frag.appendChild(li);
+  }
+  ul.appendChild(frag);
+}
+
+// Eski sürümde favorilere eklenen filmlerde yeni alanlar yok
+function filmYt(c) { return c.yt ?? (/^film:[\w-]{11}$/.test(c.id) ? c.id.slice(5) : ''); }
+function showFilm(c) {
+  const yt = filmYt(c);
+  c = { genres: [], cast: [], thumb: yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : c.logo, ...c, yt };
+  const f = favs();
+  const r = fmtRating(c);
+  const meta = [c.year, c.mins && c.mins + ' dk', { yerli: 'Yerli', dublaj: 'Türkçe dublaj', altyazi: 'Türkçe altyazılı', orijinal: 'Orijinal dil' }[c.lang]].filter(Boolean);
+  const src = c.yt ? `${c.source || 'Yapımcı'} · resmî YouTube kanalı`
+    : c.id.startsWith('film:ia:') ? `Internet Archive${c.source ? ' · ' + c.source : ''}` : c.source || 'Doğrudan video';
+  const fromTmdb = String(c.poster || '').includes('image.tmdb.org') || c.about || r;
+  let html = `<div class="fd">
+    <div class="fd-hero"${c.backdrop ? ` style="background-image:url('${esc(c.backdrop)}')"` : ''}>
+      <img class="fd-poster${c.poster ? '' : ' crop'}" referrerpolicy="no-referrer" src="${esc(c.poster || c.thumb)}" alt="">
+      <div class="fd-head"><div class="sh-title">${esc(c.name)}</div>
+        ${c.orig && c.orig !== c.name ? `<div class="muted small">${esc(c.orig)}</div>` : ''}
+        <div class="fd-meta">${meta.map(esc).join(' · ')}${r ? ` <span class="fd-rate">★ ${r}<small>/10</small></span>` : ''}</div>
+      </div>
+    </div>
+    <div class="fd-genres">${c.genres.filter(g => g !== 'Diğer').map(g => `<span class="chip small">${esc(g)}</span>`).join('')}</div>
+    <div class="fd-btns"><button class="btn primary" id="fdPlay">▶ İzle</button>
+      <button class="btn" id="fdFav">${f[c.id] ? '★ Favoride' : '☆ Favori'}</button></div>
+    ${c.about ? `<p class="fd-about">${esc(c.about)}</p>` : ''}
+    ${c.director ? `<p class="small"><span class="muted">Yönetmen:</span> ${esc(c.director)}</p>` : ''}
+    ${c.cast.length ? `<p class="small"><span class="muted">Oyuncular:</span> ${esc(c.cast.join(', '))}</p>` : ''}
+    <p class="small muted">Kaynak: ${esc(src)}${c.lang === 'orijinal' ? ' · Türkçe altyazı yok' : ''}</p>
+    ${fromTmdb ? '<p class="small muted tmdb-note"><span class="tmdb-badge">TMDB</span> Afiş, özet ve puan TMDB\'den alınır.</p>' : ''}
+  </div>`;
+  openSheet(html);
+  const pimg = $('#sheetBody .fd-poster');
+  if (!c.poster && !c.thumb) pimg.remove();
+  pimg.onerror = () => { if (c.poster && !pimg.src.includes(c.thumb)) { pimg.classList.add('crop'); pimg.src = c.thumb; } else pimg.remove(); };
+  $('#fdPlay').onclick = () => { closeSheet(); playChannel(c); };
+  $('#fdFav').onclick = () => {
+    const ff = favs();
+    if (ff[c.id]) delete ff[c.id]; else ff[c.id] = c;
+    save('favs', ff);
+    $('#fdFav').textContent = ff[c.id] ? '★ Favoride' : '☆ Favori';
+    const card = document.querySelector(`#channelList li.fc[data-id="${CSS.escape(c.id)}"] .fc-pic`);
+    if (card) { card.querySelector('.fc-fav')?.remove(); if (ff[c.id]) card.insertAdjacentHTML('beforeend', '<span class="fc-fav">★</span>'); }
+    if (state.mode === 'fav') { renderChannels(); updateStatus(); }
+    toast(ff[c.id] ? `${c.name} favorilere eklendi` : `${c.name} favorilerden çıkarıldı`, 1600);
+  };
+}
+
 function fillNow(li, ch) {
   const el = li.querySelector('.ch-now');
-  if (ch.film) { el.textContent = ch.info; return; }
+  if (!el) return; // film ızgarasındaki kartlarda "şimdi" satırı yok
+  if (ch.film || ch.isSeries || ch.episode) { el.textContent = ch.info; return; }
   const nn = prefs().showNow ? nowNext(ch) : null;
   if (!nn || !nn.cur) { el.innerHTML = ''; return; }
   const pct = Math.min(100, ((Date.now() - nn.cur.s) / (nn.cur.e - nn.cur.s)) * 100);
@@ -306,6 +426,8 @@ function neighbor(ch, dir) {
   const list = (state.shown || []).filter(c => !c.film);
   if (!list.length) return null;
   const i = list.findIndex(c => c.id === ch.id);
+  // Dizi bölümlerinde başa/sona sarılmaz: ilk bölümde önceki, son bölümde sonraki yok
+  if (ch.episode && i >= 0 && (i + dir < 0 || i + dir >= list.length)) return null;
   const n = list[i < 0 ? (dir > 0 ? 0 : list.length - 1) : (i + dir + list.length) % list.length];
   return n && !(n.id === ch.id && list.length < 2) ? n : null;
 }
@@ -320,8 +442,26 @@ function jumpFrom(ch, dir, hops = 0) {
 
 // navDir/hops: ⏮ / ⏭ ile açıldıysa yön ve art arda açılamayan kanal sayısı
 async function playChannel(ch, retried = false, navDir = 0, hops = 0) {
-  // Film: canlı yayın araması yapılmaz, video doğrudan resmî gömülü oynatıcıda açılır
-  if (ch.film) return YT.play({ title: ch.name, subtitle: ch.info, videoId: ch.id.slice(5), cc: ch.cc });
+  // Film: canlı yayın araması yapılmaz. YouTube filmi resmî gömülü oynatıcıda, Internet Archive filmi
+  // doğrudan mp4 olarak oynatıcıda açılır
+  if (ch.film) {
+    const yt = filmYt(ch);
+    if (yt) return YT.play({ title: ch.name, subtitle: ch.info, videoId: yt, cc: ch.cc });
+    try {
+      const r = await play({ title: ch.name, subtitle: ch.info, streams: ch.streams });
+      if (r && !r.ok && !r.closed) toast(`“${ch.name}” şu anda açılamadı. İnterneti kontrol edip yeniden deneyin.`, 3500);
+    } catch (e) { toast('Oynatıcı açılamadı: ' + (e.message || e)); }
+    return;
+  }
+  // Dizi bölümü: izlendi olarak işaretlenir; ⏮ / ⏭ önceki / sonraki bölümü açar
+  if (ch.episode) {
+    Series.markWatched(ch);
+    const li = document.querySelector(`#channelList li[data-id="${CSS.escape(ch.id)}"]`);
+    if (li) li.classList.add('watched');
+    const r = await YT.play({ title: `${ch.series} · ${ch.name}`, subtitle: ch.info, videoId: ch.id.slice(6), nav: true, navNames: { ...navNamesFor(ch), unit: 'bölüm' } });
+    if (r && r.jump) jumpFrom(ch, r.jump);
+    return;
+  }
   const streams = [...ch.streams].sort((a, b) => (recentlyFailed(a.url) ? 1 : 0) - (recentlyFailed(b.url) ? 1 : 0));
   const nn = nowNext(ch);
   const subtitle = nn && nn.cur ? `Şimdi: ${nn.cur.t} (${fmtHM(nn.cur.s)}–${fmtHM(nn.cur.e)})` : (ch.geo ? 'Bölge kısıtlı olabilir' : '');
@@ -381,6 +521,22 @@ async function playChannel(ch, retried = false, navDir = 0, hops = 0) {
   if (li) li.classList.add('h-bad');
 }
 
+// ================= DİZİLER =================
+function openSeries(s) {
+  state.seriesParent = Series.isSeriesCode(state.code) && !Series.isEpisodesCode(state.code) ? state.code : (state.seriesParent || 'dizi:turkce');
+  state.seriesName = s.name;
+  openList('bolum:' + s.slug);
+}
+// En son izlenen bölüm vurgulanır ve görünür yapılır
+function scrollToResume() {
+  const w = Series.watched();
+  const last = (state.lists[state.code] || []).filter(e => w[e.id]).sort((a, b) => w[b.id] - w[a.id])[0];
+  if (!last) return;
+  const li = document.querySelector(`#channelList li[data-id="${CSS.escape(last.id)}"]`);
+  if (li) { li.classList.add('resume'); li.scrollIntoView({ block: 'center' }); }
+}
+Series.hasSubtitled().then(v => (state.hasSubSeries = v)).catch(() => {});
+
 // ================= ALT SAYFA =================
 function openSheet(html) {
   $('#sheetBody').innerHTML = html;
@@ -399,6 +555,8 @@ $('#listPick').onclick = () => {
   else html += '<button class="sh-item" data-go="pagePlaylists">＋ <span>Kendi listeni ekle</span></button>';
   html += '<div class="sh-sec">Filmler</div>';
   html += Films.CATEGORIES.map(c => `<button class="sh-item${state.code === c.code ? ' on' : ''}" data-code="${c.code}">${c.icon} <span>${esc(c.name)}</span></button>`).join('');
+  html += '<div class="sh-sec">Diziler</div>';
+  html += Series.CATEGORIES.filter(c => c.code === 'dizi:turkce' || state.hasSubSeries).map(c => `<button class="sh-item${state.code === c.code ? ' on' : ''}" data-code="${c.code}">${c.icon} <span>${esc(c.name)}</span></button>`).join('');
   html += '<div class="sh-sec">Ülkeler</div>';
   html += COUNTRIES.map(c => `<button class="sh-item${state.code === c.code ? ' on' : ''}" data-code="${c.code}"><b style="width:26px;font-size:.8em;color:var(--muted)">${c.code.toUpperCase()}</b><span>${esc(c.name)}</span></button>`).join('');
   openSheet(html);
@@ -412,9 +570,12 @@ $('#listPick').onclick = () => {
 };
 
 function showSchedule(ch) {
+  if (ch.film) return showFilm(ch);
   const nn = nowNext(ch);
-  let html = `<div class="sh-title">${esc(ch.name)}</div><button class="btn primary wide" id="shPlay">▶ İzle</button>`;
-  if (ch.film) html += `<p class="muted small" style="margin:16px 4px">${esc([ch.orig, ch.info, ch.genres.join(', ')].filter(Boolean).join(' · '))}</p>`;
+  let html = `<div class="sh-title">${esc(ch.name)}</div><button class="btn primary wide" id="shPlay">${ch.isSeries ? '▶ Bölümler' : '▶ İzle'}</button>`;
+  if (ch.isSeries) html += `<p class="muted small" style="margin:16px 4px">${esc([ch.info, ch.genres.join(', '), ch.about].filter(Boolean).join(' · '))}</p>`;
+  else if (ch.episode) html += `<p class="muted small" style="margin:16px 4px">${esc(ch.info)}</p>`;
+  else if (ch.film) html += `<p class="muted small" style="margin:16px 4px">${esc([ch.orig, ch.info, ch.genres.join(', ')].filter(Boolean).join(' · '))}</p>`;
   else if (!nn) html += '<p class="muted small" style="margin:16px 4px">Bu kanal için yayın akışı bulunamadı.</p>';
   else {
     const now = Date.now();
@@ -428,7 +589,7 @@ function showSchedule(ch) {
     }
   }
   openSheet(html);
-  $('#shPlay').onclick = () => { closeSheet(); playChannel(ch); };
+  $('#shPlay').onclick = () => { closeSheet(); if (ch.isSeries) openSeries(ch); else playChannel(ch); };
   const cur = $('#sheetBody .sched.cur');
   if (cur) cur.scrollIntoView({ block: 'center' });
 }
@@ -604,6 +765,7 @@ if (AppP) {
   AppP.addListener('backButton', () => {
     if (document.querySelector('.webplayer')) return window.dispatchEvent(new Event('tivibul-back'));
     if (!$('#sheet').hidden) return closeSheet();
+    if (Series.isEpisodesCode(state.code) && $('#pageChannels').classList.contains('active')) return openList(state.seriesParent || 'dizi:turkce');
     if (!$('#pageChannels').classList.contains('active') || state.mode !== 'list') return showPage('pageChannels', 'list');
     AppP.exitApp();
   });

@@ -45,42 +45,13 @@ export function play({ title, subtitle, videoId, cc = false, nav = false, navNam
     box.querySelector('b').textContent = title;
     box.querySelector('small').textContent = subtitle || 'YouTube canlı yayını';
     const sep = videoId.includes('?') ? '&' : '?';
-    const frame = box.querySelector('iframe');
-    frame.src = `https://www.youtube.com/embed/${videoId}${sep}autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}${cc ? '&cc_load_policy=1&cc_lang_pref=tr&hl=tr' : ''}`;
+    box.querySelector('iframe').src = `https://www.youtube.com/embed/${videoId}${sep}autoplay=1&rel=0&playsinline=1${cc ? '&cc_load_policy=1&cc_lang_pref=tr&hl=tr' : ''}`;
     document.body.appendChild(box);
-    const close = (jump = 0) => {
-      box.remove();
-      window.removeEventListener('tivibul-back', onBack);
-      window.removeEventListener('message', onMsg);
-      resolveDone({ ok: true, index: 0, jump });
-    };
+    const close = (jump = 0) => { box.remove(); window.removeEventListener('tivibul-back', onBack); resolveDone({ ok: true, index: 0, jump }); };
     const onBack = () => close();
     box.querySelector('.wp-close').onclick = () => close();
-    // Canlı kanallar: dokunuş videoyu durdurmasın, önceki / sonraki düğmelerini göstersin.
-    // Dokunma katmanı yalnızca video oynarken açık; durunca kalkar ki YouTube'un oynat düğmesine basılabilsin.
-    let tap = null;
-    if (nav) {
-      tap = addNav(box, dir => close(dir), navNames).tap;
-      tap.hidden = true;
-    }
-    // YouTube oynatıcısıyla konuşma (iframe API protokolü): "dinliyorum" mesajı, oynatıcı
-    // yanıt verene kadar tekrar gönderilir; yanıt hiç gelmezse katman 6 sn sonra yine açılır.
-    let heard = false, pings = 0;
-    const onMsg = e => {
-      if (!/youtube(-nocookie)?\.com$/.test(new URL(e.origin || 'http://x').hostname) || !tap) return;
-      let d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch { return; }
-      if (!d || !d.event) return;
-      heard = true;
-      const st = d.event === 'onStateChange' ? d.info : d.event === 'infoDelivery' && d.info ? d.info.playerState : undefined;
-      if (typeof st === 'number') tap.hidden = !(st === 1 || st === 3); // 1: oynuyor, 3: arabellek
-    };
-    window.addEventListener('message', onMsg);
-    const ping = () => {
-      if (heard || !box.isConnected || ++pings > 40) { if (!heard && tap && box.isConnected) tap.hidden = false; return; }
-      try { frame.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*'); } catch {}
-      setTimeout(ping, 150);
-    };
-    if (tap) frame.addEventListener('load', ping);
+    // YouTube oynatıcısı dokunuşları kendisi alır; düğmeler kenarlardaki şeritlere dokununca da görünür
+    if (nav) addNav(box, dir => close(dir), navNames);
     // Android geri tuşu
     window.addEventListener('tivibul-back', onBack);
   });

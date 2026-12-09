@@ -33,8 +33,6 @@ export const expoCall = RN ? (type, payload, timeout = 60000) => bridgeCall(type
 
 // Yerel HTTP katmanı var mı? (Capacitor ya da Expo köprüsü)
 const hasNativeHttp = !!(CapHttp || RN);
-// Windows uygulaması (Electron, webSecurity kapalı): tarayıcı fetch'i CORS'a takılmaz
-export const isDesktop = /\bElectron\//.test(navigator.userAgent);
 
 // Yerel eklentiler: Capacitor'da gerçek eklenti; Expo'da yalnızca yayın yoklaması köprüden
 export const plugin = name => {
@@ -104,4 +102,4 @@ export async function getBytes(url, { timeout = 60000, preferNative = false } = 
   }
 }
 
-export const canBypassCors = hasNativeHttp || isDesktop;
+export const canBypassCors = hasNativeHttp;

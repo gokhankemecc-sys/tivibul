@@ -21,8 +21,7 @@ export const NAV_ICON = {
 };
 
 // Önceki / sonraki kanal düğmeleri: video oynarken gizli; ekrana bir kez dokununca/tıklayınca çıkar,
-// 2 sn sonra kendiliğinden kaybolur. Açıkken boş bir yere dokunmak düğmeleri hemen gizler.
-// Dokunuş videoyu durdurmaz: videonun üstünde şeffaf bir katman dokunuşu alır, alttaki kontrol çubuğu açık kalır.
+// 3 sn sonra kendiliğinden kaybolur. Açıkken boş bir yere dokunmak düğmeleri hemen gizler.
 export function addNav(box, onJump, names = {}) {
   const mk = (dir, label, name) => {
     const b = document.createElement('button');
@@ -34,11 +33,13 @@ export function addNav(box, onJump, names = {}) {
     b.onclick = e => { e.stopPropagation(); onJump(dir); };
     box.appendChild(b);
   };
-  mk(-1, 'Önceki kanal', names.prev);
-  mk(1, 'Sonraki kanal', names.next);
+  // Gidilecek kanal/bölüm yoksa (ör. dizinin ilk bölümünde "önceki") düğme konmaz
+  const unit = names.unit || 'kanal';
+  if (names.prev) mk(-1, 'Önceki ' + unit, names.prev);
+  if (names.next) mk(1, 'Sonraki ' + unit, names.next);
   let t;
   const hide = () => { clearTimeout(t); box.classList.remove('nav-on'); };
-  const show = () => { box.classList.add('nav-on'); clearTimeout(t); t = setTimeout(hide, 2000); };
+  const show = () => { box.classList.add('nav-on'); clearTimeout(t); t = setTimeout(hide, 3000); };
   const toggle = () => (box.classList.contains('nav-on') ? hide() : show());
   // Görünmez kenar şeritleri: YouTube oynatıcısı gibi dokunuşu kendisi alan içeriklerde de düğmeler çağrılabilsin
   for (const side of ['left', 'right']) {
@@ -47,12 +48,7 @@ export function addNav(box, onJump, names = {}) {
     z.addEventListener('pointerdown', e => { e.stopPropagation(); toggle(); });
     box.appendChild(z);
   }
-  // Video üstündeki dokunma katmanı: tarayıcının / YouTube'un "dokununca durdur" davranışını engeller
-  const tap = document.createElement('div');
-  tap.className = 'wp-tap';
-  box.appendChild(tap);
   box.addEventListener('pointerdown', e => { if (!e.target.closest('.wp-close')) toggle(); });
-  return { tap };
 }
 
 // ---------- tarayıcı yedeği ----------

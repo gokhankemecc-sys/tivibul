@@ -30,6 +30,10 @@
     <div class="tools">
       <input id="search" type="search" placeholder="Kanal veya program ara…" autocomplete="off">
       <div id="groupBar" class="chips"></div>
+      <div id="filmBar" class="film-bar" hidden>
+        <select id="filmSort" aria-label="Sırala"></select>
+        <select id="filmDecade" aria-label="Yıl"></select>
+      </div>
       <div class="status-row">
         <span id="listStatus"></span>
         <button id="hideDeadBtn" class="chip small" hidden>Çalışmayanları gizle</button>
@@ -100,7 +104,9 @@
       <h2>Hakkında</h2>
       <p>TiviBul <b id="aboutVer"></b></p>
       <p class="muted small">Türkiye ve Avrupa'nın herkese açık, ücretsiz yayın yapan kanalları. Listeler iptv-org ve Free-TV/IPTV
-        projelerinden alınır, 6 saatte bir yenilenir. Yayın akışı: epgshare01. Filmler, yapımcı ve dağıtımcıların resmî YouTube kanallarından açılır.</p>
+        projelerinden alınır, 6 saatte bir yenilenir. Yayın akışı: epgshare01. Filmler, yapımcı ve dağıtımcıların resmî YouTube kanallarından ve Internet Archive'daki telifi düşmüş
+        ya da açık lisanslı filmlerden açılır. Film afişleri, özetleri ve puanları TMDB'den alınır.</p>
+      <p class="muted small tmdb-note"><span class="tmdb-badge">TMDB</span>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
       <div id="updateBox" hidden>
         <button id="updCheck" class="btn ghost wide">Güncellemeleri denetle</button>
         <p id="updMsg" class="muted small"></p>
@@ -114,6 +120,7 @@
   <nav id="tabs">
     <button data-page="pageChannels" data-mode="list" class="active"><span>📺</span>Kanallar</button>
     <button data-page="pageChannels" data-mode="film"><span>🎬</span>Filmler</button>
+    <button data-page="pageChannels" data-mode="dizi"><span>📺</span>Diziler</button>
     <button data-page="pageChannels" data-mode="fav"><span>★</span>Favoriler</button>
     <button data-page="pagePlaylists"><span>📋</span>Listelerim</button>
     <button data-page="pageSettings"><span>⚙</span>Ayarlar</button>
