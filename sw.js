@@ -1,10 +1,10 @@
 // TiviBul PWA service worker: uygulama dosyalarını önbelleğe alır, internet yokken de açılır.
 // Uygulama dosyaları için önce ağ, olmazsa önbellek kullanılır (yeni sürüm hemen gelsin diye).
 // Kanal listeleri, yayınlar ve başka sitelerin istekleri önbelleğe alınmaz.
-const CACHE = 'tivibul-v9';
+const CACHE = 'tivibul-v12';
 const SHELL = [
   './', 'index.html', 'app.css', 'manifest.webmanifest', 'vendor/hls.min.js',
-  'js/app.js', 'js/config.js', 'js/epg.js', 'js/films.js', 'js/series.js', 'js/health.js', 'js/lists.js', 'js/m3u.js', 'js/net.js',
+  'js/app.js', 'js/config.js', 'js/epg.js', 'js/films.js', 'js/series.js', 'js/health.js', 'js/home.js', 'js/lists.js', 'js/m3u.js', 'js/net.js',
   'js/player.js', 'js/sources.js', 'js/speedtest.js', 'js/store.js', 'js/update.js', 'js/youtube.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
 ];

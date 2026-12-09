@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
   <meta name="color-scheme" content="dark light">
   <title>TiviBul</title>
-  <meta name="description" content="Türkiye ve Avrupa'nın herkese açık, ücretsiz TV kanalları">
+  <meta name="description" content="Türkiye ve Avrupa TV kanalları için oynatıcı">
   <meta name="theme-color" content="#0f1115">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -24,6 +24,9 @@
     </button>
     <button id="refreshBtn" class="icon" aria-label="Listeyi yenile">⟳</button>
   </header>
+
+  <!-- ===== Ana sayfa (geniş ekran) ===== -->
+  <main id="pageHome" class="page"></main>
 
   <!-- ===== Kanallar / Favoriler ===== -->
   <main id="pageChannels" class="page active">
@@ -103,9 +106,9 @@
     <section class="card">
       <h2>Hakkında</h2>
       <p>TiviBul <b id="aboutVer"></b></p>
-      <p class="muted small">Türkiye ve Avrupa'nın herkese açık, ücretsiz yayın yapan kanalları. Listeler iptv-org ve Free-TV/IPTV
-        projelerinden alınır, 6 saatte bir yenilenir. Yayın akışı: epgshare01. Filmler, yapımcı ve dağıtımcıların resmî YouTube kanallarından ve Internet Archive'daki telifi düşmüş
-        ya da açık lisanslı filmlerden açılır. Film afişleri, özetleri ve puanları TMDB'den alınır.</p>
+      <p class="muted small">Türkiye ve Avrupa TV kanalları. Kanallar herkese açık listelerden gelir; hepsinin yayın iznini doğrulayamıyoruz. Listeler iptv-org ve Free-TV/IPTV
+        projelerinden alınır, 6 saatte bir yenilenir. Yayın akışı: epgshare01. Filmler ve diziler, yapımcı ve dağıtımcıların resmî YouTube kanallarından; klasik filmler
+        Internet Archive'daki telifi düşmüş ya da açık lisanslı kayıtlardan açılır. Film afişleri, özetleri ve puanları TMDB'den alınır.</p>
       <p class="muted small tmdb-note"><span class="tmdb-badge">TMDB</span>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
       <div id="updateBox" hidden>
         <button id="updCheck" class="btn ghost wide">Güncellemeleri denetle</button>
@@ -118,6 +121,7 @@
   </main>
 
   <nav id="tabs">
+    <button data-page="pageHome" class="home-tab"><span>🏠</span>Ana Sayfa</button>
     <button data-page="pageChannels" data-mode="list" class="active"><span>📺</span>Kanallar</button>
     <button data-page="pageChannels" data-mode="film"><span>🎬</span>Filmler</button>
     <button data-page="pageChannels" data-mode="dizi"><span>📺</span>Diziler</button>
