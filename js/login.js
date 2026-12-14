@@ -1,17 +1,20 @@
-// Hesap girişi (Android uygulaması, web ve iPhone/Expo kabuğu): "admin" TOD'u açar, başka her ad normal TiviBul'u açar.
-// TOD kullanıcı adı/şifresi burada SORULMAZ ve SAKLANMAZ; kullanıcı TOD'un kendi
-// sitesinde bir kez giriş yapar, oturum orada kalır. Android ve iPhone'da site uygulamanın içinde açılır;
+// Hesap girişi (Android uygulaması, web ve iPhone/Expo kabuğu): "admin" TOD ve TV+'ı açar, başka her ad normal TiviBul'u açar.
+// Bu sitelerin kullanıcı adı/şifresi burada SORULMAZ ve SAKLANMAZ; kullanıcı sitenin kendi
+// sayfasında bir kez giriş yapar, oturum orada kalır. Android ve iPhone'da site uygulamanın içinde açılır;
 // web'de tarayıcı buna izin vermediği için yeni sekmede.
 import { load, save } from './store.js';
 import { platform, plugin, expoCall } from './net.js';
 
-const TOD_URL = 'https://www.todtv.com.tr/';
-const TOD_STORE_IOS = 'https://apps.apple.com/tr/app/id1615398541';
+const SITES = {
+  tod: { name: 'TOD', url: 'https://www.todtv.com.tr/', iosStore: 'https://apps.apple.com/tr/app/id1615398541' },
+  tvplus: { name: 'TV+', url: 'https://tvplus.com.tr/', iosStore: 'https://apps.apple.com/tr/app/id835880015' }
+};
+let site = localStorage.getItem('sonSite') === 'tvplus' ? 'tvplus' : 'tod'; // açılışta son kullanılan gelir (iPhone kabuğu da yazar)
 const $ = s => document.querySelector(s);
 
 const isWeb = platform === 'web';
 const isExpo = platform === 'expo';
-// iPhone kabuğu TOD'u içeride açabiliyor mu? (eski kabukta Safari'ye düşülür)
+// iPhone kabuğu siteyi içeride açabiliyor mu? (eski kabukta Safari'ye düşülür)
 const shellTod = isExpo && !!window.__tivibulKabuk?.tod;
 const inApp = platform === 'android' || shellTod;
 export const enabled = platform === 'android' || isWeb || isExpo;
@@ -63,22 +66,24 @@ function showLogin() {
   syncFields();
 }
 
-// Web: TOD yeni sekmede açılır. Sayfa açılışında (tıklama olmadan) tarayıcı sekmeyi engelleyebilir.
+// Web: site yeni sekmede açılır. Sayfa açılışında (tıklama olmadan) tarayıcı sekmeyi engelleyebilir.
 function openTodTab() {
-  const w = window.open(TOD_URL, '_blank');
+  const { name, url } = SITES[site];
+  const w = window.open(url, '_blank');
   if (w) w.opener = null;
   $('#todMsg').textContent = w
-    ? 'TOD yeni sekmede açıldı. İlk seferde orada TOD hesabınla giriş yap; sonraki açılışlarda oturumun hazır olur.'
-    : 'Tarayıcın yeni sekmeyi kendiliğinden açmaya izin vermedi. Devam etmek için “TOD\'u aç”a bas.';
+    ? `${name} yeni sekmede açıldı. İlk seferde orada ${name} hesabınla giriş yap; sonraki açılışlarda oturumun hazır olur.`
+    : 'Tarayıcın yeni sekmeyi kendiliğinden açmaya izin vermedi. Devam etmek için aşağıdan seç.';
 }
 
 // iPhone, eski kabuk: kabuk (tivibul-expo/App.js) TiviBul dışındaki adresleri kendisi yakalayıp Safari'de açar,
-// sayfa yerinde kalır. TOD iPhone'da uygulamayı açan bir site bağlantısı tanımlamadığı için App Store düğmesi hep görünür.
+// sayfa yerinde kalır. App Store düğmesi hep görünür.
 function openTodSafari() {
-  $('#todInstall').textContent = 'TOD uygulaması (App Store)';
+  const { name, url } = SITES[site];
+  $('#todInstall').textContent = name + ' uygulaması (App Store)';
   $('#todInstall').hidden = false;
-  $('#todMsg').textContent = 'TOD, Safari\'de açılır. İlk seferde orada TOD hesabınla giriş yap; sonraki açılışlarda oturumun hazır olur. İstersen TOD uygulamasını da kullanabilirsin.';
-  const go = () => setTimeout(() => leave(TOD_URL), 300);
+  $('#todMsg').textContent = `${name}, Safari'de açılır. İlk seferde orada ${name} hesabınla giriş yap; sonraki açılışlarda oturumun hazır olur. İstersen ${name} uygulamasını da kullanabilirsin.`;
+  const go = () => setTimeout(() => leave(url), 300);
   // Açılışta: sayfa yüklenirken adres değiştirmek yüklemeyi yarıda kesebilir
   if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
 }
@@ -94,18 +99,25 @@ function safeTop() {
   return h;
 }
 
-async function openTod() {
+// id verilmezse son kullanılan site açılır
+async function openTod(id) {
+  // Android'de son kullanılanı sitelerin ekranı (TodActivity) kendisi saklar: geçiş orada yapılır
+  if (platform === 'android') return plugin('TiviPlayer').openTod(id ? { site: id } : {});
+  site = id || (localStorage.getItem('sonSite') === 'tvplus' ? 'tvplus' : 'tod');
+  localStorage.setItem('sonSite', site);
   if (isWeb) return openTodTab();
-  if (platform === 'android') return plugin('TiviPlayer').openTod();
-  if (shellTod) return expoCall('tod', { url: TOD_URL, ust: safeTop() });
+  if (shellTod) return expoCall('tod', {
+    url: SITES[site].url, ust: safeTop(), secili: site,
+    siteler: Object.entries(SITES).map(([k, s]) => ({ id: k, ad: s.name, url: s.url }))
+  });
   return openTodSafari();
 }
 
 function enter(user) {
   const admin = isAdmin(user);
   $('#userName').textContent = user;
-  $('#todBtn').hidden = !admin;
-  // İçeride açılıyorsa TOD ekranı kapanınca doğrudan TiviBul görünsün
+  $('#siteBtns').hidden = !admin;
+  // İçeride açılıyorsa sitenin ekranı kapanınca doğrudan TiviBul görünsün
   $('#login').hidden = !admin || inApp;
   $('#loginForm').hidden = true;
   $('#todPanel').hidden = !admin || inApp;
@@ -133,8 +145,13 @@ export function init() {
       $('#lgGo').disabled = false;
     }
   });
-  $('#todOpen').onclick = $('#todBtn').onclick = () => { if (!inApp) { $('#login').hidden = false; $('#loginForm').hidden = true; $('#todPanel').hidden = false; } openTod(); };
-  $('#todInstall').onclick = () => leave(TOD_STORE_IOS);
+  document.querySelectorAll('[data-site]').forEach(b => {
+    b.onclick = () => {
+      if (!inApp) { $('#login').hidden = false; $('#loginForm').hidden = true; $('#todPanel').hidden = false; }
+      openTod(b.dataset.site);
+    };
+  });
+  $('#todInstall').onclick = () => leave(SITES[site].iosStore);
   $('#todToTv').onclick = () => { $('#login').hidden = true; };
   $('#logoutBtn').onclick = $('#todLogout').onclick = () => {
     const a = account(); delete a.user; save('account', a);

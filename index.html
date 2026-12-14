@@ -30,7 +30,7 @@
       <div id="lgPass2Field" hidden>
         <label class="lbl" for="lgPass2">Şifre (tekrar)</label>
         <input id="lgPass2" type="password">
-        <p class="muted small">Bu şifre yalnızca bu cihazda, TiviBul için geçerlidir. TOD şifreni buraya yazma.</p>
+        <p class="muted small">Bu şifre yalnızca bu cihazda, TiviBul için geçerlidir. TOD veya TV+ şifreni buraya yazma.</p>
       </div>
       <label class="switch"><input type="checkbox" id="lgRemember" checked><span>Beni hatırla</span></label>
       <p id="lgMsg" class="small login-err" role="alert"></p>
@@ -39,8 +39,9 @@
     <div id="todPanel" class="card login-box" hidden>
       <h2>Hoş geldin, admin</h2>
       <p id="todMsg" class="muted" role="status"></p>
-      <button id="todOpen" class="btn primary wide">TOD'u aç</button>
-      <button id="todInstall" class="btn ghost wide" hidden>TOD uygulamasını yükle</button>
+      <button data-site="tod" class="btn primary wide">TOD'u aç</button>
+      <button data-site="tvplus" class="btn primary wide">TV+'ı aç</button>
+      <button id="todInstall" class="btn ghost wide" hidden></button>
       <button id="todToTv" class="btn ghost wide">TiviBul kanallarına geç</button>
       <button id="todLogout" class="btn ghost wide">Çıkış</button>
     </div>
@@ -103,7 +104,10 @@
     <section class="card" id="accountCard" hidden>
       <h2>Hesap</h2>
       <p>👤 <b id="userName"></b></p>
-      <button id="todBtn" class="btn primary wide" hidden>TOD'u aç</button>
+      <div id="siteBtns" hidden>
+        <button data-site="tod" class="btn primary wide">TOD'u aç</button>
+        <button data-site="tvplus" class="btn primary wide">TV+'ı aç</button>
+      </div>
       <button id="logoutBtn" class="btn ghost wide">Çıkış</button>
     </section>
     <section class="card">
