@@ -1,16 +1,19 @@
 // Hesap girişi (Android uygulaması, web ve iPhone/Expo kabuğu): "admin" TOD'u açar, başka her ad normal TiviBul'u açar.
-// TOD kullanıcı adı/şifresi burada SORULMAZ ve SAKLANMAZ; kullanıcı TOD'un kendi uygulamasında
-// ya da sitesinde bir kez giriş yapar, oturum orada kalır.
+// TOD kullanıcı adı/şifresi burada SORULMAZ ve SAKLANMAZ; kullanıcı TOD'un kendi
+// sitesinde bir kez giriş yapar, oturum orada kalır. Android ve iPhone'da site uygulamanın içinde açılır;
+// web'de tarayıcı buna izin vermediği için yeni sekmede.
 import { load, save } from './store.js';
-import { platform, plugin } from './net.js';
+import { platform, plugin, expoCall } from './net.js';
 
 const TOD_URL = 'https://www.todtv.com.tr/';
-const TOD_STORE = 'https://play.google.com/store/apps/details?id=com.digiturk.tod.mobil';
 const TOD_STORE_IOS = 'https://apps.apple.com/tr/app/id1615398541';
 const $ = s => document.querySelector(s);
 
 const isWeb = platform === 'web';
 const isExpo = platform === 'expo';
+// iPhone kabuğu TOD'u içeride açabiliyor mu? (eski kabukta Safari'ye düşülür)
+const shellTod = isExpo && !!window.__tivibulKabuk?.tod;
+const inApp = platform === 'android' || shellTod;
 export const enabled = platform === 'android' || isWeb || isExpo;
 const account = () => load('account', {}); // { user, admin: { salt, hash } }
 const isAdmin = n => n.trim().toLowerCase() === 'admin';
@@ -69,7 +72,7 @@ function openTodTab() {
     : 'Tarayıcın yeni sekmeyi kendiliğinden açmaya izin vermedi. Devam etmek için “TOD\'u aç”a bas.';
 }
 
-// iPhone (Expo): kabuk (tivibul-expo/App.js) TiviBul dışındaki adresleri kendisi yakalayıp Safari'de açar,
+// iPhone, eski kabuk: kabuk (tivibul-expo/App.js) TiviBul dışındaki adresleri kendisi yakalayıp Safari'de açar,
 // sayfa yerinde kalır. TOD iPhone'da uygulamayı açan bir site bağlantısı tanımlamadığı için App Store düğmesi hep görünür.
 function openTodSafari() {
   $('#todInstall').textContent = 'TOD uygulaması (App Store)';
@@ -81,29 +84,31 @@ function openTodSafari() {
 }
 function leave(url) { location.href = url; }
 
+// Üst güvenli alan (çentik) ölçüsü; kabuk kendi çubuğunu bunun altına koyar
+function safeTop() {
+  const d = document.createElement('div');
+  d.style.cssText = 'position:fixed;height:env(safe-area-inset-top,0px)';
+  document.body.append(d);
+  const h = d.offsetHeight;
+  d.remove();
+  return h;
+}
+
 async function openTod() {
   if (isWeb) return openTodTab();
-  if (isExpo) return openTodSafari();
-  $('#todMsg').textContent = 'TOD açılıyor…';
-  let opened = false;
-  try { opened = (await plugin('TiviPlayer').openTod()).opened; } catch { /* site ile devam */ }
-  $('#todInstall').hidden = opened;
-  $('#todMsg').textContent = opened
-    ? 'TOD uygulaması açıldı. İlk seferde orada TOD hesabınla giriş yap; sonraki açılışlarda oturumun hazır olur.'
-    : 'TOD uygulaması bu cihazda yüklü değil, sitesi açıldı. En rahat izleme için TOD uygulamasını yükle.';
-  if (!opened) openPage(TOD_URL);
-}
-function openPage(url) {
-  plugin('Browser').open({ url }).catch(() => window.open(url, '_blank'));
+  if (platform === 'android') return plugin('TiviPlayer').openTod();
+  if (shellTod) return expoCall('tod', { url: TOD_URL, ust: safeTop() });
+  return openTodSafari();
 }
 
 function enter(user) {
   const admin = isAdmin(user);
   $('#userName').textContent = user;
   $('#todBtn').hidden = !admin;
-  $('#login').hidden = !admin;
+  // İçeride açılıyorsa TOD ekranı kapanınca doğrudan TiviBul görünsün
+  $('#login').hidden = !admin || inApp;
   $('#loginForm').hidden = true;
-  $('#todPanel').hidden = !admin;
+  $('#todPanel').hidden = !admin || inApp;
   if (admin) openTod();
 }
 
@@ -128,8 +133,8 @@ export function init() {
       $('#lgGo').disabled = false;
     }
   });
-  $('#todOpen').onclick = $('#todBtn').onclick = () => { $('#login').hidden = false; $('#loginForm').hidden = true; $('#todPanel').hidden = false; openTod(); };
-  $('#todInstall').onclick = () => (isExpo ? leave(TOD_STORE_IOS) : openPage(TOD_STORE));
+  $('#todOpen').onclick = $('#todBtn').onclick = () => { if (!inApp) { $('#login').hidden = false; $('#loginForm').hidden = true; $('#todPanel').hidden = false; } openTod(); };
+  $('#todInstall').onclick = () => leave(TOD_STORE_IOS);
   $('#todToTv').onclick = () => { $('#login').hidden = true; };
   $('#logoutBtn').onclick = $('#todLogout').onclick = () => {
     const a = account(); delete a.user; save('account', a);
