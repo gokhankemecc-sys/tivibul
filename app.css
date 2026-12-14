@@ -272,3 +272,10 @@ li.h-bad .h-dot { background: var(--muted); }
 .hm-sub { font-size: .82em; color: var(--muted); }
 .hm-card .ch-bar { display: block; height: 3px; background: var(--line); }
 .hm-card .ch-bar i { height: 100%; }
+
+/* Hesap girişi */
+#login { position: fixed; inset: 0; z-index: 40; background: var(--bg); overflow-y: auto; display: grid; place-items: center;
+  padding: calc(var(--st) + 16px) 16px calc(var(--sb) + 16px); }
+.login-box { width: 100%; max-width: 400px; }
+.login-err { color: var(--bad); min-height: 1.4em; margin: 8px 0; }
+.login-box .lbl { display: block; margin-bottom: 6px; }

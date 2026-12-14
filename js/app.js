@@ -11,6 +11,7 @@ import * as Update from './update.js';
 import { play } from './player.js';
 import * as YT from './youtube.js';
 import * as Home from './home.js';
+import * as Login from './login.js';
 import { APP_VERSION } from './config.js';
 
 const $ = s => document.querySelector(s);
@@ -811,6 +812,7 @@ $('#updCheck').onclick = () => checkUpdate(true);
 const AppP = plugin('App');
 if (AppP) {
   AppP.addListener('backButton', () => {
+    if (Login.isOpen()) return AppP.exitApp();
     if (document.querySelector('.webplayer')) return window.dispatchEvent(new Event('tivibul-back'));
     if (!$('#sheet').hidden) return closeSheet();
     if (Series.isEpisodesCode(state.code) && $('#pageChannels').classList.contains('active')) return openList(state.seriesParent || 'dizi:turkce');
@@ -822,6 +824,7 @@ if (AppP) {
 
 // ================= BAŞLANGIÇ =================
 applyLook();
+Login.init();
 renderSpeed(load('lastSpeed', null));
 if (!(state.code === 'fav' || COUNTRIES.some(c => c.code === state.code) || Lists.playlists().some(p => 'pl:' + p.id === state.code))) state.code = 'tr';
 if (Home.wide.matches) showPage('pageHome');
