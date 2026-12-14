@@ -1,4 +1,4 @@
-// Hesap girişi (Android uygulaması ve web; Expo/iPhone kabuğunda kapalı): "admin" TOD'u açar, başka her ad normal TiviBul'u açar.
+// Hesap girişi (Android uygulaması, web ve iPhone/Expo kabuğu): "admin" TOD'u açar, başka her ad normal TiviBul'u açar.
 // TOD kullanıcı adı/şifresi burada SORULMAZ ve SAKLANMAZ; kullanıcı TOD'un kendi uygulamasında
 // ya da sitesinde bir kez giriş yapar, oturum orada kalır.
 import { load, save } from './store.js';
@@ -6,10 +6,12 @@ import { platform, plugin } from './net.js';
 
 const TOD_URL = 'https://www.todtv.com.tr/';
 const TOD_STORE = 'https://play.google.com/store/apps/details?id=com.digiturk.tod.mobil';
+const TOD_STORE_IOS = 'https://apps.apple.com/tr/app/id1615398541';
 const $ = s => document.querySelector(s);
 
 const isWeb = platform === 'web';
-export const enabled = platform === 'android' || isWeb;
+const isExpo = platform === 'expo';
+export const enabled = platform === 'android' || isWeb || isExpo;
 const account = () => load('account', {}); // { user, admin: { salt, hash } }
 const isAdmin = n => n.trim().toLowerCase() === 'admin';
 
@@ -67,8 +69,21 @@ function openTodTab() {
     : 'Tarayıcın yeni sekmeyi kendiliğinden açmaya izin vermedi. Devam etmek için “TOD\'u aç”a bas.';
 }
 
+// iPhone (Expo): kabuk (tivibul-expo/App.js) TiviBul dışındaki adresleri kendisi yakalayıp Safari'de açar,
+// sayfa yerinde kalır. TOD iPhone'da uygulamayı açan bir site bağlantısı tanımlamadığı için App Store düğmesi hep görünür.
+function openTodSafari() {
+  $('#todInstall').textContent = 'TOD uygulaması (App Store)';
+  $('#todInstall').hidden = false;
+  $('#todMsg').textContent = 'TOD, Safari\'de açılır. İlk seferde orada TOD hesabınla giriş yap; sonraki açılışlarda oturumun hazır olur. İstersen TOD uygulamasını da kullanabilirsin.';
+  const go = () => setTimeout(() => leave(TOD_URL), 300);
+  // Açılışta: sayfa yüklenirken adres değiştirmek yüklemeyi yarıda kesebilir
+  if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
+}
+function leave(url) { location.href = url; }
+
 async function openTod() {
   if (isWeb) return openTodTab();
+  if (isExpo) return openTodSafari();
   $('#todMsg').textContent = 'TOD açılıyor…';
   let opened = false;
   try { opened = (await plugin('TiviPlayer').openTod()).opened; } catch { /* site ile devam */ }
@@ -114,7 +129,7 @@ export function init() {
     }
   });
   $('#todOpen').onclick = $('#todBtn').onclick = () => { $('#login').hidden = false; $('#loginForm').hidden = true; $('#todPanel').hidden = false; openTod(); };
-  $('#todInstall').onclick = () => openPage(TOD_STORE);
+  $('#todInstall').onclick = () => (isExpo ? leave(TOD_STORE_IOS) : openPage(TOD_STORE));
   $('#todToTv').onclick = () => { $('#login').hidden = true; };
   $('#logoutBtn').onclick = $('#todLogout').onclick = () => {
     const a = account(); delete a.user; save('account', a);
