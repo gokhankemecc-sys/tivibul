@@ -24,13 +24,10 @@
       <label class="lbl" for="lgName">Kullanıcı adı</label>
       <input id="lgName" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false">
       <div id="lgPassField" hidden>
-        <label class="lbl" for="lgPass" id="lgPassLabel">Şifre</label>
+        <label class="lbl" for="lgPass">Yönetici şifresi</label>
         <input id="lgPass" type="password">
-      </div>
-      <div id="lgPass2Field" hidden>
-        <label class="lbl" for="lgPass2">Şifre (tekrar)</label>
-        <input id="lgPass2" type="password">
-        <p class="muted small">Bu şifre yalnızca bu cihazda, TiviBul için geçerlidir. TOD veya TV+ şifreni buraya yazma.</p>
+        <label class="switch"><input type="checkbox" id="lgShow"><span>Şifreyi göster</span></label>
+        <p id="lgFirst" class="muted small">Bu cihazda ilk giriş: yazdığın şifre kaydedilir, sonraki girişlerde aynısı geçerli olur. TOD veya TV+ şifreni buraya yazma.</p>
       </div>
       <label class="switch"><input type="checkbox" id="lgRemember" checked><span>Beni hatırla</span></label>
       <p id="lgMsg" class="small login-err" role="alert"></p>

@@ -18,7 +18,23 @@ const isExpo = platform === 'expo';
 const shellTod = isExpo && !!window.__tivibulKabuk?.tod;
 const inApp = platform === 'android' || shellTod;
 export const enabled = platform === 'android' || isWeb || isExpo;
-const account = () => load('account', {}); // { user, admin: { salt, hash } }
+
+// Hesap kaydı: { user, admin: { salt, hash } }. Android'de telefonun kendi deposunda da tutulur: WebView,
+// localStorage'ı diske gecikmeli yazıyor; girişten hemen sonra uygulama kapanırsa şifre kaydı kaybolabiliyordu.
+let acc = {};
+const native = platform === 'android' ? plugin('TiviPlayer') : null;
+async function loadAccount() {
+  acc = load('account', {});
+  if (!native) return;
+  try {
+    const { value } = await native.accountGet();
+    if (value) acc = JSON.parse(value); else if (acc.admin || acc.user) await saveAccount(); // eski sürümden geçiş
+  } catch (e) { console.warn('hesap kaydı okunamadı', e); }
+}
+async function saveAccount() {
+  save('account', acc);
+  if (native) try { await native.accountSet({ value: JSON.stringify(acc) }); } catch (e) { console.warn('hesap kaydı yazılamadı', e); }
+}
 const isAdmin = n => n.trim().toLowerCase() === 'admin';
 
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
@@ -30,7 +46,7 @@ async function hashPassword(pw, salt = hex(crypto.getRandomValues(new Uint8Array
 }
 
 async function signIn() {
-  const a = account();
+  const a = acc;
   const name = $('#lgName').value.trim();
   if (!name) throw new Error('Bir kullanıcı adı yazın.');
   const admin = isAdmin(name);
@@ -40,21 +56,19 @@ async function signIn() {
       if ((await hashPassword(pw, a.admin.salt)).hash !== a.admin.hash) throw new Error('Şifre yanlış.');
     } else {
       if (pw.length < 4) throw new Error('Şifre en az 4 karakter olmalı.');
-      if (pw !== $('#lgPass2').value) throw new Error('İki şifre aynı değil.');
       a.admin = await hashPassword(pw);
     }
   }
   const user = admin ? 'admin' : name;
   if ($('#lgRemember').checked) a.user = user; else delete a.user;
-  save('account', a);
+  await saveAccount();
   return user;
 }
 
 function syncFields() {
-  const a = isAdmin($('#lgName').value), has = !!account().admin;
+  const a = isAdmin($('#lgName').value), has = !!acc.admin;
   $('#lgPassField').hidden = !a;
-  $('#lgPass2Field').hidden = !a || has;
-  $('#lgPassLabel').textContent = has ? 'Şifre' : 'Yeni yönetici şifresi belirle';
+  $('#lgFirst').hidden = has; // bu cihazda ilk giriş: yazılan şifre kaydedilir
   $('#lgMsg').textContent = '';
 }
 
@@ -62,7 +76,7 @@ function showLogin() {
   $('#login').hidden = false;
   $('#loginForm').hidden = false;
   $('#todPanel').hidden = true;
-  $('#lgName').value = $('#lgPass').value = $('#lgPass2').value = '';
+  $('#lgName').value = $('#lgPass').value = '';
   syncFields();
 }
 
@@ -127,9 +141,13 @@ function enter(user) {
 // Geri tuşu: giriş ekranı açıkken true döner (uygulama kapatılır)
 export const isOpen = () => enabled && !$('#login').hidden;
 
-export function init() {
+export async function init() {
   if (!enabled) return;
+  // Kayıt okunurken arkadaki uygulama görünmesin
+  $('#login').hidden = false;
+  $('#loginForm').hidden = $('#todPanel').hidden = true;
   $('#accountCard').hidden = false;
+  $('#lgShow').onchange = () => { $('#lgPass').type = $('#lgShow').checked ? 'text' : 'password'; };
   $('#lgName').addEventListener('input', syncFields);
   $('#loginForm').addEventListener('submit', async e => {
     e.preventDefault();
@@ -137,7 +155,7 @@ export function init() {
     try {
       const user = await signIn();
       document.activeElement?.blur(); // klavyeyi kapat
-      $('#lgPass').value = $('#lgPass2').value = '';
+      $('#lgPass').value = '';
       enter(user);
     } catch (err) {
       $('#lgMsg').textContent = err.message;
@@ -154,9 +172,9 @@ export function init() {
   $('#todInstall').onclick = () => leave(SITES[site].iosStore);
   $('#todToTv').onclick = () => { $('#login').hidden = true; };
   $('#logoutBtn').onclick = $('#todLogout').onclick = () => {
-    const a = account(); delete a.user; save('account', a);
+    delete acc.user; saveAccount();
     showLogin();
   };
-  const { user } = account();
-  if (user) enter(user); else showLogin();
+  await loadAccount();
+  if (acc.user) enter(acc.user); else showLogin();
 }
