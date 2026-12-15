@@ -16,9 +16,10 @@ Türkiye ve Avrupa'nın **herkese açık, ücretsiz yayın yapan** televizyon ka
 - Uygulama kurulduktan sonra yeni sürümleri **kendisi indirip kurar**.
 
 ### Android
-👉 **[BGTV Android'i indir](https://github.com/gokhankemecc-sys/tivibul/releases/download/android-v1.13.0/BGTV-Android-1.13.0.apk)** (APK, 6 MB)
+👉 **[BGTV Android'i indir](https://github.com/gokhankemecc-sys/tivibul/releases/download/android-v1.14.0/BGTV-Android-1.14.0.apk)** (APK, 6 MB)
 
 - Android 7.0 ve üzeri desteklenir.
+- **Android TV / Google TV** desteklenir: aynı APK TV'ye kurulur, TV ana ekranında görünür ve tamamen kumandayla kullanılır.
 - APK'yı telefonda açın; "Bilinmeyen uygulamaları yükle" izni istenirse verin, Play Protect uyarısında **Yine de yükle** deyin.
 - Yeni Android sürümü çıkınca uygulama içinde bildirim görünür.
 
