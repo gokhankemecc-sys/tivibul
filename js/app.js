@@ -791,7 +791,7 @@ async function checkUpdate(manual) {
     if (r.state === 'available') {
       $('#updMsg').textContent = `Yeni sürüm v${r.version} var.`;
       const bn = $('#banner');
-      bn.innerHTML = `<span>🎉 TiviBul v${esc(r.version)} çıktı</span><button id="bnGet">İndir</button><button id="bnLater">Sonra</button>`;
+      bn.innerHTML = `<span>🎉 BGTV v${esc(r.version)} çıktı</span><button id="bnGet">İndir</button><button id="bnLater">Sonra</button>`;
       bn.hidden = false;
       $('#bnGet').onclick = () => openUrl(r.url);
       $('#bnLater').onclick = () => (bn.hidden = true);

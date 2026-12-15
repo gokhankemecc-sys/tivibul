@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
   <meta name="color-scheme" content="dark light">
-  <title>TiviBul</title>
+  <title>BGTV</title>
   <meta name="description" content="Türkiye ve Avrupa TV kanalları için oynatıcı">
   <meta name="theme-color" content="#0f1115">
   <link rel="manifest" href="manifest.webmanifest">
@@ -13,18 +13,18 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="TiviBul">
+  <meta name="apple-mobile-web-app-title" content="BGTV">
   <link rel="stylesheet" href="app.css">
 </head>
 <body>
   <!-- ===== Hesap girişi (js/login.js açar) ===== -->
   <div id="login" hidden>
     <form id="loginForm" class="card login-box" hidden>
-      <h2>TiviBul'a giriş</h2>
+      <h2>BGTV'ye giriş</h2>
       <label class="lbl" for="lgName">Kullanıcı adı</label>
       <input id="lgName" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false">
       <div id="lgPassField">
-        <label class="lbl" for="lgPass">TiviBul şifresi</label>
+        <label class="lbl" for="lgPass">BGTV şifresi</label>
         <input id="lgPass" type="password">
         <label class="switch"><input type="checkbox" id="lgShow"><span>Şifreyi göster</span></label>
         <p id="lgFirst" class="muted small">Bu adla bu cihazda ilk kez giriyorsan yazdığın şifre kaydedilir; sonraki girişlerde aynısı geçerli olur. Netflix, TOD gibi servislerin şifresini buraya yazma: onlara kendi sayfalarında veya uygulamalarında girersin.</p>
@@ -42,13 +42,13 @@
       <button data-site="prime" class="btn primary wide">Prime Video'yu aç</button>
       <button data-site="disney" class="btn primary wide">Disney+'ı aç</button>
       <button id="todInstall" class="btn ghost wide" hidden></button>
-      <button id="todToTv" class="btn ghost wide">TiviBul kanallarına geç</button>
+      <button id="todToTv" class="btn ghost wide">BGTV kanallarına geç</button>
       <button id="todLogout" class="btn ghost wide">Çıkış</button>
     </div>
   </div>
 
   <header id="top">
-    <div class="brand"><span class="logo"><svg viewBox="0 0 100 100" width="70%" height="70%" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M36 17 50 33 64 17"/><rect x="17" y="33" width="66" height="47" rx="10"/><path d="M43 47v21l18-10.5z" fill="currentColor" stroke-width="3"/></svg></span><b>TiviBul</b></div>
+    <div class="brand"><span class="logo"><svg viewBox="0 0 100 100" width="92%" height="92%" aria-hidden="true"> <defs> <mask id="kesik"> <rect width="100" height="100" fill="#fff"/> <path d="M33 30.5 L47 35.8 L46.6 37 L32.6 31.7 Z" fill="#000"/> <path d="M53 76.4 L68 81 L67.6 82.2 L52.6 77.6 Z" fill="#000"/> </mask> </defs> <g fill="currentColor"> <path d="M45.6 33.2 L19 15.5 L48 31.4 Z"/> <path d="M50.8 31.4 L84 8 L53.6 33.4 Z"/> <ellipse cx="50" cy="33" rx="6" ry="3"/> <rect x="17.5" y="35" width="65" height="45" rx="11" fill="none" stroke="currentColor" stroke-width="6.5" mask="url(#kesik)"/> <path d="M24 78 L39 80.5 L19.5 91 Z"/> <path d="M61 80.5 L76 78 L80.5 91 Z"/> <text x="50" y="64.5" text-anchor="middle" font-family="'Arial Black','Segoe UI Black',Impact,sans-serif" font-weight="900" font-size="18.5" letter-spacing="-0.5">BGTV</text> </g> </svg></span><b>BGTV</b></div>
     <button id="listPick" class="pick">
       <span id="listTitle">Türkiye</span><span class="caret">▾</span>
     </button>
@@ -147,7 +147,8 @@
     </section>
     <section class="card">
       <h2>Hakkında</h2>
-      <p>TiviBul <b id="aboutVer"></b></p>
+      <p>BGTV <b id="aboutVer"></b></p>
+      <p class="small"><b>© 2026 Gökhan Kemeç. Tüm hakları saklıdır.</b></p>
       <p class="muted small">Türkiye ve Avrupa TV kanalları. Kanallar herkese açık listelerden gelir; hepsinin yayın iznini doğrulayamıyoruz. Listeler iptv-org ve Free-TV/IPTV
         projelerinden alınır, 6 saatte bir yenilenir. Yayın akışı: epgshare01. Filmler ve diziler, yapımcı ve dağıtımcıların resmî YouTube kanallarından; klasik filmler
         Internet Archive'daki telifi düşmüş ya da açık lisanslı kayıtlardan açılır. Film afişleri, özetleri ve puanları TMDB'den alınır.</p>

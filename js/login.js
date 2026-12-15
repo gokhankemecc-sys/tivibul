@@ -149,7 +149,7 @@ async function openTod(id) {
     $('#login').hidden = false; $('#loginForm').hidden = true; $('#todPanel').hidden = false;
     return openOwnApp();
   }
-  if (inApp) $('#login').hidden = true; // site kendi ekranında açılır; dönünce TiviBul görünsün
+  if (inApp) $('#login').hidden = true; // site kendi ekranında açılır; dönünce BGTV görünsün
   // Android: TodActivity kullanıcının kendi tarayıcı profilini açar (oturumlar kullanıcıya göre ayrı)
   if (platform === 'android') return plugin('TiviPlayer').openTod({ site, user: userKey(current) });
   if (isWeb) return openTodTab();

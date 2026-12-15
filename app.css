@@ -31,7 +31,7 @@ input:focus { border-color: var(--accent); }
 }
 .brand { display: flex; align-items: center; gap: 8px; font-size: 1.1em; }
 .logo { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-size: 13px;
-  background: linear-gradient(135deg, var(--accent2), var(--accent)); color: var(--on-accent); }
+  background: #fff; color: #000; }
 .pick { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 6px;
   background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; font-weight: 600; }
 .pick #listTitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

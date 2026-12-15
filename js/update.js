@@ -1,5 +1,5 @@
 // Uygulama güncellemesi (yalnızca GitHub'dan dağıtılan Android APK için).
-// GitHub sürümlerinde "TiviBul-Android-X.Y.Z.apk" dosyasını arar; uygulamadakinden
+// GitHub sürümlerinde "BGTV-Android-X.Y.Z.apk" dosyasını arar (eski sürümler "TiviBul-Android-…" arar; ikisi de yüklenir); uygulamadakinden
 // yeniyse indirme sayfasını açar. Google Play ve App Store sürümlerinde
 // güncellemeyi mağaza yapar, bu yüzden orada kapalıdır.
 
@@ -22,7 +22,7 @@ export async function check() {
   for (const rel of await res.json()) {
     if (rel.draft || rel.prerelease) continue;
     for (const a of rel.assets || []) {
-      const m = /^TiviBul-Android-(\d+\.\d+\.\d+)\.apk$/.exec(a.name);
+      const m = /^BGTV-Android-(\d+\.\d+\.\d+)\.apk$/.exec(a.name);
       if (m && (!best || cmp(m[1], best.version) > 0)) best = { version: m[1], url: a.browser_download_url, page: rel.html_url, notes: rel.body || '' };
     }
   }
