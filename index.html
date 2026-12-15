@@ -23,21 +23,24 @@
       <h2>TiviBul'a giriş</h2>
       <label class="lbl" for="lgName">Kullanıcı adı</label>
       <input id="lgName" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false">
-      <div id="lgPassField" hidden>
-        <label class="lbl" for="lgPass">Yönetici şifresi</label>
+      <div id="lgPassField">
+        <label class="lbl" for="lgPass">TiviBul şifresi</label>
         <input id="lgPass" type="password">
         <label class="switch"><input type="checkbox" id="lgShow"><span>Şifreyi göster</span></label>
-        <p id="lgFirst" class="muted small">Bu cihazda ilk giriş: yazdığın şifre kaydedilir, sonraki girişlerde aynısı geçerli olur. TOD veya TV+ şifreni buraya yazma.</p>
+        <p id="lgFirst" class="muted small">Bu adla bu cihazda ilk kez giriyorsan yazdığın şifre kaydedilir; sonraki girişlerde aynısı geçerli olur. Netflix, TOD gibi servislerin şifresini buraya yazma: onlara kendi sayfalarında veya uygulamalarında girersin.</p>
       </div>
       <label class="switch"><input type="checkbox" id="lgRemember" checked><span>Beni hatırla</span></label>
       <p id="lgMsg" class="small login-err" role="alert"></p>
       <button id="lgGo" class="btn primary wide">Giriş yap</button>
     </form>
     <div id="todPanel" class="card login-box" hidden>
-      <h2>Hoş geldin, admin</h2>
+      <h2 id="todWelcome">Hoş geldin</h2>
       <p id="todMsg" class="muted" role="status"></p>
       <button data-site="tod" class="btn primary wide">TOD'u aç</button>
       <button data-site="tvplus" class="btn primary wide">TV+'ı aç</button>
+      <button data-site="netflix" class="btn primary wide">Netflix'i aç</button>
+      <button data-site="prime" class="btn primary wide">Prime Video'yu aç</button>
+      <button data-site="disney" class="btn primary wide">Disney+'ı aç</button>
       <button id="todInstall" class="btn ghost wide" hidden></button>
       <button id="todToTv" class="btn ghost wide">TiviBul kanallarına geç</button>
       <button id="todLogout" class="btn ghost wide">Çıkış</button>
@@ -101,9 +104,12 @@
     <section class="card" id="accountCard" hidden>
       <h2>Hesap</h2>
       <p>👤 <b id="userName"></b></p>
-      <div id="siteBtns" hidden>
+      <div id="siteBtns">
         <button data-site="tod" class="btn primary wide">TOD'u aç</button>
         <button data-site="tvplus" class="btn primary wide">TV+'ı aç</button>
+        <button data-site="netflix" class="btn primary wide">Netflix'i aç</button>
+        <button data-site="prime" class="btn primary wide">Prime Video'yu aç</button>
+        <button data-site="disney" class="btn primary wide">Disney+'ı aç</button>
       </div>
       <button id="logoutBtn" class="btn ghost wide">Çıkış</button>
     </section>

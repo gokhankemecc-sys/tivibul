@@ -1,15 +1,20 @@
-// Hesap girişi (Android uygulaması, web ve iPhone/Expo kabuğu): "admin" TOD ve TV+'ı açar, başka her ad normal TiviBul'u açar.
-// Bu sitelerin kullanıcı adı/şifresi burada SORULMAZ ve SAKLANMAZ; kullanıcı sitenin kendi
-// sayfasında bir kez giriş yapar, oturum orada kalır. Android ve iPhone'da site uygulamanın içinde açılır;
-// web'de tarayıcı buna izin vermediği için yeni sekmede.
+// Hesap girişi (Android uygulaması, web ve iPhone/Expo kabuğu): her kullanıcı adının bu cihazda kendi şifresi var.
+// "admin" girişte son kullandığı servisi açar, öteki adlar normal TiviBul'u; servisler Ayarlar > Hesap'tan açılır.
+// Servislerin kullanıcı adı/şifresi burada SORULMAZ ve SAKLANMAZ; kullanıcı sitenin kendi sayfasında giriş yapar.
+// TOD ve TV+: Android ve iPhone'da uygulamanın içinde (Android'de her TiviBul kullanıcısının oturumu ayrı).
+// Netflix, Prime Video, Disney+: telefonda siteleri oynatmıyor, kendi uygulamaları açılır. Web'de hepsi yeni sekmede.
 import { load, save } from './store.js';
 import { platform, plugin, expoCall } from './net.js';
 
 const SITES = {
   tod: { name: 'TOD', url: 'https://www.todtv.com.tr/', iosStore: 'https://apps.apple.com/tr/app/id1615398541' },
-  tvplus: { name: 'TV+', url: 'https://tvplus.com.tr/', iosStore: 'https://apps.apple.com/tr/app/id835880015' }
+  tvplus: { name: 'TV+', url: 'https://tvplus.com.tr/', iosStore: 'https://apps.apple.com/tr/app/id835880015' },
+  netflix: { name: 'Netflix', url: 'https://www.netflix.com/tr/', app: 'com.netflix.mediaclient', iosStore: 'https://apps.apple.com/tr/app/id363590051' },
+  prime: { name: 'Prime Video', url: 'https://www.primevideo.com/', app: 'com.amazon.avod.thirdpartyclient', iosStore: 'https://apps.apple.com/tr/app/id545519333' },
+  disney: { name: 'Disney+', url: 'https://www.disneyplus.com/tr-tr', app: 'com.disney.disneyplus', iosStore: 'https://apps.apple.com/tr/app/id1446075923' }
 };
-let site = localStorage.getItem('sonSite') === 'tvplus' ? 'tvplus' : 'tod'; // açılışta son kullanılan gelir (iPhone kabuğu da yazar)
+let site = 'tod';
+let current = null; // giriş yapmış kullanıcı
 const $ = s => document.querySelector(s);
 
 const isWeb = platform === 'web';
@@ -19,7 +24,7 @@ const shellTod = isExpo && !!window.__tivibulKabuk?.tod;
 const inApp = platform === 'android' || shellTod;
 export const enabled = platform === 'android' || isWeb || isExpo;
 
-// Hesap kaydı: { user, admin: { salt, hash } }. Android'de telefonun kendi deposunda da tutulur: WebView,
+// Hesap kaydı: { user, admin: { salt, hash }, users: { küçük harfli ad: { name, salt, hash } } }. Android'de telefonun kendi deposunda da tutulur: WebView,
 // localStorage'ı diske gecikmeli yazıyor; girişten hemen sonra uygulama kapanırsa şifre kaydı kaybolabiliyordu.
 let acc = {};
 const native = platform === 'android' ? plugin('TiviPlayer') : null;
@@ -35,7 +40,14 @@ async function saveAccount() {
   save('account', acc);
   if (native) try { await native.accountSet({ value: JSON.stringify(acc) }); } catch (e) { console.warn('hesap kaydı yazılamadı', e); }
 }
-const isAdmin = n => n.trim().toLowerCase() === 'admin';
+const userKey = n => String(n || '').trim().toLocaleLowerCase('tr');
+const isAdmin = n => userKey(n) === 'admin';
+// Son kullanılan servis kullanıcıya göre. iPhone kabuğu seçimi 'sonSite' anahtarına yazar.
+const lastKey = () => isExpo ? 'sonSite' : 'sonSite:' + userKey(current);
+function lastSite() {
+  const v = localStorage.getItem(lastKey()) || (isAdmin(current) ? localStorage.getItem('sonSite') : null);
+  return Object.hasOwn(SITES, v) ? v : 'tod';
+}
 
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 async function hashPassword(pw, salt = hex(crypto.getRandomValues(new Uint8Array(16)))) {
@@ -50,27 +62,24 @@ async function signIn() {
   const name = $('#lgName').value.trim();
   if (!name) throw new Error('Bir kullanıcı adı yazın.');
   const admin = isAdmin(name);
-  if (admin) {
-    const pw = $('#lgPass').value;
-    if (a.admin) {
-      if ((await hashPassword(pw, a.admin.salt)).hash !== a.admin.hash) throw new Error('Şifre yanlış.');
-    } else {
-      if (pw.length < 4) throw new Error('Şifre en az 4 karakter olmalı.');
-      a.admin = await hashPassword(pw);
-    }
+  const pw = $('#lgPass').value;
+  const users = a.users || (a.users = {});
+  const saved = admin ? a.admin : users[userKey(name)];
+  let user = admin ? 'admin' : name;
+  if (saved) {
+    if ((await hashPassword(pw, saved.salt)).hash !== saved.hash) throw new Error('Şifre yanlış.');
+    if (!admin && saved.name) user = saved.name; // ilk yazıldığı gibi göster
+  } else {
+    if (pw.length < 4) throw new Error('Şifre en az 4 karakter olmalı.');
+    if (admin) a.admin = await hashPassword(pw);
+    else users[userKey(name)] = { name, ...(await hashPassword(pw)) };
   }
-  const user = admin ? 'admin' : name;
   if ($('#lgRemember').checked) a.user = user; else delete a.user;
   await saveAccount();
   return user;
 }
 
-function syncFields() {
-  const a = isAdmin($('#lgName').value), has = !!acc.admin;
-  $('#lgPassField').hidden = !a;
-  $('#lgFirst').hidden = has; // bu cihazda ilk giriş: yazılan şifre kaydedilir
-  $('#lgMsg').textContent = '';
-}
+function syncFields() { $('#lgMsg').textContent = ''; }
 
 function showLogin() {
   $('#login').hidden = false;
@@ -113,24 +122,50 @@ function safeTop() {
   return h;
 }
 
+// Telefonda Netflix, Prime Video, Disney+ kendi uygulamasıyla açılır (yoksa mağaza sayfası)
+const inOwnApp = id => !isWeb && !!SITES[id].app;
+async function openOwnApp() {
+  const { name, url, app } = SITES[site];
+  $('#todInstall').hidden = true;
+  if (platform === 'android') {
+    const { opened } = await plugin('TiviPlayer').openApp({ pkg: app });
+    $('#todMsg').textContent = opened
+      ? `${name} kendi uygulamasında açıldı. Oraya kendi ${name} hesabınla girersin.`
+      : `${name} uygulaması bu telefonda yok; Play Store'da açtım. Kurduktan sonra buradan yeniden aç.`;
+    return;
+  }
+  // iPhone: adres, uygulama kuruluysa onu, değilse Safari'yi açar
+  $('#todInstall').textContent = name + ' uygulaması (App Store)';
+  $('#todInstall').hidden = false;
+  $('#todMsg').textContent = `${name} açılıyor. Uygulaması kuruluysa orada, değilse Safari'de kendi hesabınla girersin.`;
+  setTimeout(() => leave(url), 300);
+}
+
 // id verilmezse son kullanılan site açılır
 async function openTod(id) {
-  // Android'de son kullanılanı sitelerin ekranı (TodActivity) kendisi saklar: geçiş orada yapılır
-  if (platform === 'android') return plugin('TiviPlayer').openTod(id ? { site: id } : {});
-  site = id || (localStorage.getItem('sonSite') === 'tvplus' ? 'tvplus' : 'tod');
-  localStorage.setItem('sonSite', site);
+  site = Object.hasOwn(SITES, id) ? id : lastSite();
+  localStorage.setItem(lastKey(), site);
+  if (inOwnApp(site)) {
+    $('#login').hidden = false; $('#loginForm').hidden = true; $('#todPanel').hidden = false;
+    return openOwnApp();
+  }
+  if (inApp) $('#login').hidden = true; // site kendi ekranında açılır; dönünce TiviBul görünsün
+  // Android: TodActivity kullanıcının kendi tarayıcı profilini açar (oturumlar kullanıcıya göre ayrı)
+  if (platform === 'android') return plugin('TiviPlayer').openTod({ site, user: userKey(current) });
   if (isWeb) return openTodTab();
   if (shellTod) return expoCall('tod', {
     url: SITES[site].url, ust: safeTop(), secili: site,
-    siteler: Object.entries(SITES).map(([k, s]) => ({ id: k, ad: s.name, url: s.url }))
+    siteler: Object.entries(SITES).filter(([, s]) => !s.app).map(([k, s]) => ({ id: k, ad: s.name, url: s.url }))
   });
   return openTodSafari();
 }
 
 function enter(user) {
   const admin = isAdmin(user);
+  current = user;
+  site = lastSite();
   $('#userName').textContent = user;
-  $('#siteBtns').hidden = !admin;
+  $('#todWelcome').textContent = 'Hoş geldin, ' + user;
   // İçeride açılıyorsa sitenin ekranı kapanınca doğrudan TiviBul görünsün
   $('#login').hidden = !admin || inApp;
   $('#loginForm').hidden = true;
@@ -165,13 +200,14 @@ export async function init() {
   });
   document.querySelectorAll('[data-site]').forEach(b => {
     b.onclick = () => {
-      if (!inApp) { $('#login').hidden = false; $('#loginForm').hidden = true; $('#todPanel').hidden = false; }
+      if (!inApp || inOwnApp(b.dataset.site)) { $('#login').hidden = false; $('#loginForm').hidden = true; $('#todPanel').hidden = false; }
       openTod(b.dataset.site);
     };
   });
   $('#todInstall').onclick = () => leave(SITES[site].iosStore);
   $('#todToTv').onclick = () => { $('#login').hidden = true; };
   $('#logoutBtn').onclick = $('#todLogout').onclick = () => {
+    current = null;
     delete acc.user; saveAccount();
     showLogin();
   };
