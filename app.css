@@ -286,3 +286,7 @@ li.h-bad .h-dot { background: var(--muted); }
 .pw-box summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
 #pwForm { display: grid; gap: 8px; }
 #pwMsg { min-height: 1.2em; margin: 0; }
+
+/* Kumanda (Android TV) ile gezinme: seçili öğe belirgin görünsün (js/tv.js) */
+body.kumanda :focus { outline: 3px solid var(--accent) !important; outline-offset: 2px; box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 30%, transparent); }
+body.kumanda #channelList li:focus { background: var(--panel2); }

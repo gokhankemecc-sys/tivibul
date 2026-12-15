@@ -13,6 +13,7 @@ import * as YT from './youtube.js';
 import * as Home from './home.js';
 import * as Login from './login.js';
 import { APP_VERSION } from './config.js';
+import './tv.js'; // kumanda / D-pad ile gezinme (Android TV)
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
