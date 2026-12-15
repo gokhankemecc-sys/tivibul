@@ -2,7 +2,7 @@
 // "admin" girişte son kullandığı servisi açar, öteki adlar normal TiviBul'u; servisler Ayarlar > Hesap'tan açılır.
 // Servislerin kullanıcı adı/şifresi burada SORULMAZ ve SAKLANMAZ; kullanıcı sitenin kendi sayfasında giriş yapar.
 // TOD, TV+ ve puhutv: Android ve iPhone'da uygulamanın içinde (Android'de her TiviBul kullanıcısının oturumu ayrı).
-// Netflix, HBO Max, Prime Video, Disney+, Exxen, Gain, Apple TV: telefonda siteleri oynatmıyor, kendi uygulamaları açılır. Web'de hepsi yeni sekmede.
+// Telefonda (Android ve iPhone kabuğu) tüm servisler BGTV'nin içinde açılır; servislerin kendi uygulamaları açılmaz. Web'de hepsi yeni sekmede.
 import { load, save } from './store.js';
 import { platform, plugin, expoCall } from './net.js';
 
@@ -167,8 +167,8 @@ function initPassword() {
   });
 }
 
-// Telefonda Netflix, HBO Max, Prime Video, Disney+, Exxen, Gain, Apple TV kendi uygulamasıyla açılır (yoksa mağaza sayfası)
-const inOwnApp = id => !isWeb && !!SITES[id].app;
+// Servislerin kendi uygulamaları artık açılmaz (kullanıcı isteği): hepsi BGTV'nin içinde. openOwnApp eski kabuk/yedek için duruyor.
+const inOwnApp = () => false;
 async function openOwnApp() {
   const { name, url, app } = SITES[site];
   $('#todInstall').hidden = true;
@@ -200,7 +200,7 @@ async function openTod(id) {
   if (isWeb) return openTodTab();
   if (shellTod) return expoCall('tod', {
     url: SITES[site].url, ust: safeTop(), secili: site,
-    siteler: Object.entries(SITES).filter(([, s]) => !s.app).map(([k, s]) => ({ id: k, ad: s.name, url: s.url }))
+    siteler: Object.entries(SITES).map(([k, s]) => ({ id: k, ad: s.name, url: s.url }))
   });
   return openTodSafari();
 }
