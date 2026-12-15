@@ -2,7 +2,7 @@
 // "admin" girişte son kullandığı servisi açar, öteki adlar normal TiviBul'u; servisler Ayarlar > Hesap'tan açılır.
 // Servislerin kullanıcı adı/şifresi burada SORULMAZ ve SAKLANMAZ; kullanıcı sitenin kendi sayfasında giriş yapar.
 // TOD, TV+ ve puhutv: Android ve iPhone'da uygulamanın içinde (Android'de her TiviBul kullanıcısının oturumu ayrı).
-// Netflix, HBO Max, Prime Video, Disney+: telefonda siteleri oynatmıyor, kendi uygulamaları açılır. Web'de hepsi yeni sekmede.
+// Netflix, HBO Max, Prime Video, Disney+, Exxen, Gain, Crunchyroll: telefonda siteleri oynatmıyor, kendi uygulamaları açılır. Web'de hepsi yeni sekmede.
 import { load, save } from './store.js';
 import { platform, plugin, expoCall } from './net.js';
 
@@ -13,7 +13,10 @@ const SITES = {
   hbomax: { name: 'HBO Max', url: 'https://www.hbomax.com/tr/tr', app: 'com.wbd.stream', iosStore: 'https://apps.apple.com/tr/app/id1666653815' },
   prime: { name: 'Prime Video', url: 'https://www.primevideo.com/', app: 'com.amazon.avod.thirdpartyclient', iosStore: 'https://apps.apple.com/tr/app/id545519333' },
   disney: { name: 'Disney+', url: 'https://www.disneyplus.com/tr-tr', app: 'com.disney.disneyplus', iosStore: 'https://apps.apple.com/tr/app/id1446075923' },
-  puhutv: { name: 'puhutv', url: 'https://puhutv.com/', iosStore: 'https://apps.apple.com/tr/app/id1139761721' }
+  puhutv: { name: 'puhutv', url: 'https://puhutv.com/', iosStore: 'https://apps.apple.com/tr/app/id1139761721' },
+  exxen: { name: 'Exxen', url: 'https://www.exxen.com/', app: 'com.exxen.android', iosStore: 'https://apps.apple.com/tr/app/id1543402064' },
+  gain: { name: 'Gain', url: 'https://www.gain.tv/', app: 'com.trgain.mikrogain', iosStore: 'https://apps.apple.com/tr/app/id1516180910' },
+  crunchyroll: { name: 'Crunchyroll', url: 'https://www.crunchyroll.com/tr', app: 'com.crunchyroll.crunchyroid', iosStore: 'https://apps.apple.com/tr/app/id329913454' }
 };
 let site = 'tod';
 let current = null; // giriş yapmış kullanıcı
@@ -164,7 +167,7 @@ function initPassword() {
   });
 }
 
-// Telefonda Netflix, HBO Max, Prime Video, Disney+ kendi uygulamasıyla açılır (yoksa mağaza sayfası)
+// Telefonda Netflix, HBO Max, Prime Video, Disney+, Exxen, Gain, Crunchyroll kendi uygulamasıyla açılır (yoksa mağaza sayfası)
 const inOwnApp = id => !isWeb && !!SITES[id].app;
 async function openOwnApp() {
   const { name, url, app } = SITES[site];
