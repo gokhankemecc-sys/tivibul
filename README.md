@@ -1,18 +1,22 @@
-# TiviBul
+# BGTV
+
+<img src="https://gokhankemecc-sys.github.io/tivibul/icons/icon-192.png" width="96" alt="BGTV logosu">
+
+(Eski adı: TiviBul)
 
 Türkiye ve Avrupa'nın **herkese açık, ücretsiz yayın yapan** televizyon kanallarını izlemek için Windows ve Android IPTV oynatıcısı.
 
 ## İndir
 
 ### Windows
-👉 **[En son sürümü indir](https://github.com/gokhankemecc-sys/tivibul/releases/latest)**: `TiviBul-Kurulum-x.y.z.exe` dosyasını indirip çalıştırın.
+👉 **[En son sürümü indir](https://github.com/gokhankemecc-sys/tivibul/releases/latest)**: `BGTV-Kurulum-x.y.z.exe` dosyasını indirip çalıştırın.
 
 - Windows 10 ve 11 (64 bit) desteklenir.
 - Kurulum dosyası dijital olarak imzalı olmadığı için Windows SmartScreen uyarı verebilir: **Ek bilgi → Yine de çalıştır**.
 - Uygulama kurulduktan sonra yeni sürümleri **kendisi indirip kurar**.
 
 ### Android
-👉 **[TiviBul Android'i indir](https://github.com/gokhankemecc-sys/tivibul/releases/download/android-v1.7.0/TiviBul-Android-1.7.0.apk)** (APK, 6 MB)
+👉 **[BGTV Android'i indir](https://github.com/gokhankemecc-sys/tivibul/releases/download/android-v1.8.0/BGTV-Android-1.8.0.apk)** (APK, 6 MB)
 
 - Android 7.0 ve üzeri desteklenir.
 - APK'yı telefonda açın; "Bilinmeyen uygulamaları yükle" izni istenirse verin, Play Protect uyarısında **Yine de yükle** deyin.
@@ -33,3 +37,7 @@ Türkiye ve Avrupa'nın **herkese açık, ücretsiz yayın yapan** televizyon ka
 Kanal listeleri [iptv-org](https://github.com/iptv-org/iptv) ve [Free-TV/IPTV](https://github.com/Free-TV/IPTV) topluluk projelerinden,
 yayın akışı [epgshare01](https://epgshare01.online) üzerinden alınır. Kanallar herkese açık listelerden gelir;
 hepsinin yayın iznini doğrulayamıyoruz.
+
+---
+
+© 2026 Gökhan Kemeç. Tüm hakları saklıdır.
