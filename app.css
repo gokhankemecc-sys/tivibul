@@ -280,3 +280,9 @@ li.h-bad .h-dot { background: var(--muted); }
 #siteBtns .btn + .btn { margin-top: 10px; }
 .login-err { color: var(--bad); min-height: 1.4em; margin: 8px 0; }
 .login-box .lbl { display: block; margin-bottom: 6px; }
+
+/* Ayarlar > Hesap: şifre değiştirme */
+.pw-box { margin: 10px 0; }
+.pw-box summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+#pwForm { display: grid; gap: 8px; }
+#pwMsg { min-height: 1.2em; margin: 0; }

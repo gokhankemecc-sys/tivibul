@@ -1,7 +1,7 @@
 // Hesap girişi (Android uygulaması, web ve iPhone/Expo kabuğu): her kullanıcı adının bu cihazda kendi şifresi var.
 // "admin" girişte son kullandığı servisi açar, öteki adlar normal TiviBul'u; servisler Ayarlar > Hesap'tan açılır.
 // Servislerin kullanıcı adı/şifresi burada SORULMAZ ve SAKLANMAZ; kullanıcı sitenin kendi sayfasında giriş yapar.
-// TOD ve TV+: Android ve iPhone'da uygulamanın içinde (Android'de her TiviBul kullanıcısının oturumu ayrı).
+// TOD, TV+ ve puhutv: Android ve iPhone'da uygulamanın içinde (Android'de her TiviBul kullanıcısının oturumu ayrı).
 // Netflix, Prime Video, Disney+: telefonda siteleri oynatmıyor, kendi uygulamaları açılır. Web'de hepsi yeni sekmede.
 import { load, save } from './store.js';
 import { platform, plugin, expoCall } from './net.js';
@@ -11,7 +11,8 @@ const SITES = {
   tvplus: { name: 'TV+', url: 'https://tvplus.com.tr/', iosStore: 'https://apps.apple.com/tr/app/id835880015' },
   netflix: { name: 'Netflix', url: 'https://www.netflix.com/tr/', app: 'com.netflix.mediaclient', iosStore: 'https://apps.apple.com/tr/app/id363590051' },
   prime: { name: 'Prime Video', url: 'https://www.primevideo.com/', app: 'com.amazon.avod.thirdpartyclient', iosStore: 'https://apps.apple.com/tr/app/id545519333' },
-  disney: { name: 'Disney+', url: 'https://www.disneyplus.com/tr-tr', app: 'com.disney.disneyplus', iosStore: 'https://apps.apple.com/tr/app/id1446075923' }
+  disney: { name: 'Disney+', url: 'https://www.disneyplus.com/tr-tr', app: 'com.disney.disneyplus', iosStore: 'https://apps.apple.com/tr/app/id1446075923' },
+  puhutv: { name: 'puhutv', url: 'https://puhutv.com/', iosStore: 'https://apps.apple.com/tr/app/id1139761721' }
 };
 let site = 'tod';
 let current = null; // giriş yapmış kullanıcı
@@ -122,6 +123,46 @@ function safeTop() {
   return h;
 }
 
+// Ayarlar > Hesap: giriş yapmış kullanıcının BGTV şifresini değiştirir
+async function changePassword(currentPw, next) {
+  if (!current) throw new Error('Önce giriş yapın.');
+  const admin = isAdmin(current);
+  const saved = admin ? acc.admin : (acc.users || {})[userKey(current)];
+  if (!saved) throw new Error('Bu kullanıcı bulunamadı.');
+  if ((await hashPassword(currentPw, saved.salt)).hash !== saved.hash) throw new Error('Mevcut şifre yanlış.');
+  if (next.length < 4) throw new Error('Yeni şifre en az 4 karakter olmalı.');
+  if ((await hashPassword(next, saved.salt)).hash === saved.hash) throw new Error('Yeni şifre eskisiyle aynı olamaz.');
+  Object.assign(saved, await hashPassword(next));
+  await saveAccount();
+}
+const PW = ['#pwCurrent', '#pwNew', '#pwNew2'];
+function pwMessage(text, kind = '') { $('#pwMsg').textContent = text; $('#pwMsg').className = 'small ' + (kind ? 'msg-' + kind : 'muted'); }
+function resetPassword() {
+  PW.forEach(s => { $(s).value = ''; $(s).type = 'password'; });
+  $('#pwShow').checked = false;
+  $('#pwBox').open = false;
+  pwMessage('');
+}
+function initPassword() {
+  $('#pwShow').onchange = () => PW.forEach(s => { $(s).type = $('#pwShow').checked ? 'text' : 'password'; });
+  $('#pwForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const cur = $('#pwCurrent').value, next = $('#pwNew').value;
+    if (!cur) { pwMessage('Mevcut şifreni yaz.', 'bad'); return; }
+    if (next.length < 4) { pwMessage('Yeni şifre en az 4 karakter olmalı.', 'bad'); return; }
+    if (next !== $('#pwNew2').value) { pwMessage('Yeni şifreler birbirini tutmuyor.', 'bad'); return; }
+    $('#pwSave').disabled = true;
+    pwMessage('Kaydediliyor…');
+    try {
+      await changePassword(cur, next);
+      PW.forEach(s => { $(s).value = ''; });
+      document.activeElement?.blur();
+      pwMessage('Şifren değiştirildi. Sonraki girişte yeni şifreni kullan.', 'ok');
+    } catch (err) { pwMessage(err.message, 'bad'); }
+    finally { $('#pwSave').disabled = false; }
+  });
+}
+
 // Telefonda Netflix, Prime Video, Disney+ kendi uygulamasıyla açılır (yoksa mağaza sayfası)
 const inOwnApp = id => !isWeb && !!SITES[id].app;
 async function openOwnApp() {
@@ -163,6 +204,7 @@ async function openTod(id) {
 function enter(user) {
   const admin = isAdmin(user);
   current = user;
+  resetPassword();
   site = lastSite();
   $('#userName').textContent = user;
   $('#todWelcome').textContent = 'Hoş geldin, ' + user;
@@ -204,10 +246,12 @@ export async function init() {
       openTod(b.dataset.site);
     };
   });
+  initPassword();
   $('#todInstall').onclick = () => leave(SITES[site].iosStore);
   $('#todToTv').onclick = () => { $('#login').hidden = true; };
   $('#logoutBtn').onclick = $('#todLogout').onclick = () => {
     current = null;
+    resetPassword();
     delete acc.user; saveAccount();
     showLogin();
   };

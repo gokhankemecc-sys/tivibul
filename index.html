@@ -41,6 +41,7 @@
       <button data-site="netflix" class="btn primary wide">Netflix'i aç</button>
       <button data-site="prime" class="btn primary wide">Prime Video'yu aç</button>
       <button data-site="disney" class="btn primary wide">Disney+'ı aç</button>
+      <button data-site="puhutv" class="btn primary wide">puhutv'yi aç</button>
       <button id="todInstall" class="btn ghost wide" hidden></button>
       <button id="todToTv" class="btn ghost wide">BGTV kanallarına geç</button>
       <button id="todLogout" class="btn ghost wide">Çıkış</button>
@@ -110,7 +111,22 @@
         <button data-site="netflix" class="btn primary wide">Netflix'i aç</button>
         <button data-site="prime" class="btn primary wide">Prime Video'yu aç</button>
         <button data-site="disney" class="btn primary wide">Disney+'ı aç</button>
+      <button data-site="puhutv" class="btn primary wide">puhutv'yi aç</button>
       </div>
+      <details id="pwBox" class="pw-box">
+        <summary>🔒 Şifre değiştir</summary>
+        <form id="pwForm" autocomplete="off">
+          <label class="lbl" for="pwCurrent">Mevcut şifre</label>
+          <input id="pwCurrent" type="password">
+          <label class="lbl" for="pwNew">Yeni şifre (en az 4 karakter)</label>
+          <input id="pwNew" type="password">
+          <label class="lbl" for="pwNew2">Yeni şifre (tekrar)</label>
+          <input id="pwNew2" type="password">
+          <label class="switch"><input type="checkbox" id="pwShow"><span>Şifreleri göster</span></label>
+          <p id="pwMsg" class="small" role="status"></p>
+          <button id="pwSave" class="btn primary wide">Şifreyi değiştir</button>
+        </form>
+      </details>
       <button id="logoutBtn" class="btn ghost wide">Çıkış</button>
     </section>
     <section class="card">
