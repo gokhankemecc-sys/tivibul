@@ -16,7 +16,7 @@ Türkiye ve Avrupa'nın **herkese açık, ücretsiz yayın yapan** televizyon ka
 - Uygulama kurulduktan sonra yeni sürümleri **kendisi indirip kurar**.
 
 ### Android
-👉 **[BGTV Android'i indir](https://github.com/gokhankemecc-sys/tivibul/releases/download/android-v1.8.0/BGTV-Android-1.8.0.apk)** (APK, 6 MB)
+👉 **[BGTV Android'i indir](https://github.com/gokhankemecc-sys/tivibul/releases/download/android-v1.9.0/BGTV-Android-1.9.0.apk)** (APK, 6 MB)
 
 - Android 7.0 ve üzeri desteklenir.
 - APK'yı telefonda açın; "Bilinmeyen uygulamaları yükle" izni istenirse verin, Play Protect uyarısında **Yine de yükle** deyin.
@@ -30,6 +30,8 @@ Türkiye ve Avrupa'nın **herkese açık, ücretsiz yayın yapan** televizyon ka
 - Kanal sağlık kontrolü: çalışmayan kanalları önceden işaretleme
 - Kendi M3U / M3U8 listelerini ekleme (internet adresinden veya dosyadan)
 - Favoriler, arama, kategoriler, tam ekran
+- Kullanıcı hesapları: her kullanıcının kendi BGTV şifresi var; şifre **Ayarlar → Hesap**tan değiştirilebilir
+- Kendi üyeliklerinle TOD, TV+, Netflix, Prime Video, Disney+ ve **puhutv**: Windows'ta hepsi uygulamanın içinde açılır; Android'de TOD, TV+ ve puhutv uygulamanın içinde, ötekiler kendi uygulamalarında. Servis şifreleri BGTV'ye yazılmaz, oturumlar her kullanıcıda ayrı kalır
 - Ayarlar: koyu/açık tema, vurgu rengi, yazı boyutu, internet hız testi
 
 ## Kaynaklar
